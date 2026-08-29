@@ -1,6 +1,7 @@
-# Đại Nội Guide
+# Huế Guide
 
-A heritage audio guide for Đại Nội, Huế.
+A heritage audio guide to five destinations in Huế: Đại Nội, đường Lê Lợi,
+Chùa Thiên Mụ, Lăng Tự Đức and Lăng Minh Mạng.
 
 The visitor walks the route with the phone in a pocket. Arriving at a stop plays
 its story; answering a short **story check** about that story earns the stamp.
