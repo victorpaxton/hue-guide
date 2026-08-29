@@ -1,0 +1,233 @@
+# Adding a destination
+
+What to collect, what the code needs, and the rules the compiler cannot check
+for you. The authoritative types are in `types/heritage.ts` — if this file and
+that file ever disagree, that file wins.
+
+---
+
+## 1. What you actually need to collect
+
+Per **destination**:
+
+| Thing | Notes |
+| --- | --- |
+| Slug | kebab-case, unique. `thien-mu-hue`. Becomes the route id and the prefix of every stop id. |
+| Name (vi + en) | Shown on the destination picker. |
+| Hero photo | One landscape image, ~1200px wide. |
+| 6–10 stops | Fewer than 6 feels thin; more than 10 is a long walk. |
+
+Per **stop** — this is the list to fill in on site:
+
+| Thing | Notes |
+| --- | --- |
+| Slug | kebab-case, unique *within* the destination. `dien-thai-hoa`. |
+| Order | 1-based, in walking sequence. |
+| Name (vi + en) | Short. Appears on the card and the lock screen. |
+| Summary (vi + en) | One line for the route list. |
+| Story (vi + en) | **300–450 words each.** Roughly 2.5–3 minutes narrated. |
+| 2–3 facts (vi + en) | Label plus value. "Built", "1805". |
+| 2–3 suggested questions (vi + en) | Seeds the Ask the Guide screen. |
+| 2–3 quiz questions | See the rules below — this is where most content goes wrong. |
+| **Coordinates** | **Latitude/longitude, 6 decimals, captured standing there.** |
+| Photo | Optional but the card looks unfinished without one. |
+| Sources | Required for any real heritage claim — this is what the text rests on. |
+
+---
+
+## 2. Coordinates are the part that decides whether the app works
+
+Everything else is text you can fix from a desk. A coordinate that is wrong by
+100 m makes the stop unreachable and looks exactly like a broken app — this has
+already cost one field trip.
+
+- **Capture on site**, standing where the visitor will stand. A pin dropped on
+  a satellite map is good enough for sofa mode and nothing else.
+- Set `coordsVerified: true` **only** when it came from a real GPS fix on site.
+- **Six decimal places.** Five is ~1 m, four is ~11 m and starts to matter.
+- **No two stops closer than `2 × triggerRadiusM`.** At the default 35 m that
+  means **70 m minimum** between any pair — not just consecutive ones. Closer
+  than that and their trigger circles overlap: the visitor walks into two stops
+  at once and only the nearer one narrates.
+- `triggerRadiusM: 35` is the default. Raise it for a big open plaza, lower it
+  for tightly packed courtyards — but keep the 2× spacing rule true.
+
+`npm run simulate` reports the worst case for you — it cannot fail the build on
+overlap, because Đại Nội legitimately has some. Read the number. Run it
+before believing a route is walkable.
+
+---
+
+## 3. The schema
+
+```ts
+interface Route {
+  id: string;              // "thien-mu-hue"
+  name: Localized;
+  stops: Stop[];
+}
+
+interface Stop {
+  id: string;              // "thien-mu-hue.thap-phuoc-duyen"  <- MUST be prefixed
+  order: number;           // 1-based, walking order
+  name: Localized;
+  summary: Localized;      // one line
+  story: Localized;        // 300-450 words per language
+  facts: Fact[];
+  suggestedQuestions: Localized[];
+  quiz: QuizQuestion[];
+  coords: { latitude: number; longitude: number };
+  coordsVerified: boolean;
+  triggerRadiusM: number;
+  prediction?: Prediction;   // authored only — nothing renders it, see below
+  sources: Source[];
+}
+
+// Unused by the app. It backed a pre-story screen that intercepted every
+// arrival, so nothing ever auto-played into a pocket; the screen went, the
+// writing stayed. Intended to come back as spoken narration rather than a
+// screen, so `prompt` and `reveal` should still read aloud well.
+interface Prediction {
+  id: string;
+  prompt: Localized;
+  options: Localized[];
+  correctIndex: number;
+  reveal: Localized;         // one line of payoff, answering the prompt
+}
+
+type Localized = { vi: string; en: string };   // BOTH always required
+interface Fact   { label: Localized; value: Localized }
+interface Source { title: string; url?: string }
+
+interface QuizQuestion {
+  id: string;              // "tm-thap-q1" — short, unique
+  prompt: Localized;
+  options: Localized[];    // 3 is the house style
+  correctIndex: number;    // 0-based
+  hint: Localized;         // points at the line of the story that answers it
+}
+```
+
+**Stop ids are namespaced on purpose.** Stamps and listening progress persist
+under the stop id, so two destinations both using `ngo-mon` — plausible, the
+name recurs across Vietnamese citadels — would have one visitor's stamp
+silently satisfy the other.
+
+---
+
+## 4. Rules TypeScript will not catch
+
+- **Both languages, always.** A missing `vi` or `en` is a type error, but a
+  Vietnamese string left in English is not. Check every field.
+- **Every `"story"` quiz answer must be findable in that stop's own story.** A
+  question needing outside knowledge is a bad question, not a hard one. `hint`
+  exists to quote the line that answers it — if you cannot write the hint from
+  the story, the question is wrong.
+- **`why` is not optional in spirit.** It is shown after a *correct* answer, and
+  it is the only part of the check that teaches rather than tests. A question
+  someone gets right and learns nothing from has wasted their attention.
+- **`kind: "observation"` answers are found on the building, not in the audio.**
+  Write the `hint` to say *where to look*, not what the story said. These are
+  the best questions in the app and the easiest to fabricate: **never author one
+  from a photograph, a map, or a plausible guess.** Check it standing there, or
+  keep it to something the stop's `sources` already state outright. A wrong
+  observation question is worse than a dull recall one, because the visitor is
+  looking straight at the evidence that contradicts you.
+- **Spread the correct answers.** Do not leave `correctIndex` at 0 for
+  everything; the existing routes sit near 5/5/7 across three positions.
+- **The check is all-or-nothing and cannot be retaken.** One answer per
+  question, one attempt per stop, every answer right or no stamp — ever. A
+  question that is merely ambiguous therefore does not cost a point, it costs
+  the visitor that stamp permanently. Two clean questions beat four clever ones;
+  a distractor that could be argued for is a bug; and a question whose answer
+  depends on catching one word of narration is unfair rather than hard.
+- **Prefer fewer questions.** Every extra question multiplies the chance of
+  losing a stamp to a slip rather than to inattention. Two is a good number, and
+  every stop currently has exactly two.
+- **Ask what happened, not how many.** "How many ironwood columns?" and "how
+  many reliefs per urn?" test whether one figure survived three minutes of
+  narration — a memory test wearing a history costume, and a cruel one when a
+  wrong answer is final. Events, causes and consequences are what the stop is
+  about: who moved the palace, why three emperors had no altar, what was done
+  with the foundation that was dug up. A date is fine as *context* in the
+  prompt; it is a poor thing to make the answer.
+- **Every heritage claim goes in `sources`.** Write the text from the sources,
+  not the sources from the text. Inventing a plausible citation to make a
+  paragraph look researched is worse than shipping it uncited.
+- **The guide chat can only rephrase what is in the story.** If a fact is not
+  in the curated text, the chat will decline to answer — that is correct
+  behaviour, not a bug. Anything you want it to be able to say goes in `story`
+  or `facts`.
+- **Lora is never used below 20px** and neither font is Poppins — irrelevant to
+  content, but it is why long Vietnamese names still render cleanly.
+
+---
+
+## 5. Wiring a new destination in
+
+1. Create `data/routes/<slug>.ts` exporting a `Route` (template below).
+2. Register it in `data/routes/index.ts` — add to the `routes` array.
+3. Drop the hero photo at `assets/images/stops/<slug>.jpg` and register it in
+   `constants/images.ts` under `routePhotos`.
+4. Drop stop photos in the same folder and register them under `stopPhotos`,
+   keyed by the **full namespaced stop id**. A bare id silently matches nothing.
+5. If the photos are not yours, record author and licence in
+   `assets/images/stops/ATTRIBUTION.md`.
+6. Recorded narration is optional — register it under `stopAudio` if you have
+   it. Stops without a recording are read aloud by text-to-speech, which is a
+   supported path, not a fallback hack.
+
+---
+
+## 6. Template
+
+```ts
+import type { Route } from "@/types/heritage";
+
+export const thienMuHue: Route = {
+  id: "thien-mu-hue",
+  name: { vi: "Chùa Thiên Mụ", en: "Thien Mu Pagoda" },
+  stops: [
+    {
+      id: "thien-mu-hue.thap-phuoc-duyen",
+      order: 1,
+      name: { vi: "", en: "" },
+      summary: { vi: "", en: "" },
+      story: { vi: "", en: "" },
+      facts: [{ label: { vi: "", en: "" }, value: { vi: "", en: "" } }],
+      suggestedQuestions: [{ vi: "", en: "" }],
+      quiz: [
+        {
+          id: "tm-thap-q1",
+          prompt: { vi: "", en: "" },
+          options: [
+            { vi: "", en: "" },
+            { vi: "", en: "" },
+            { vi: "", en: "" },
+          ],
+          correctIndex: 0,
+          hint: { vi: "", en: "" },
+        },
+      ],
+      coords: { latitude: 0, longitude: 0 },
+      coordsVerified: false,
+      triggerRadiusM: 35,
+      sources: [],
+    },
+  ],
+};
+```
+
+---
+
+## 7. Before calling it done
+
+```bash
+npm run typecheck     # both languages present, shapes correct
+npm run lint
+npm run simulate      # every stop arrives once; checks trigger-circle spacing
+```
+
+`npm run simulate` picks up new routes automatically — it walks whatever is in
+`data/routes/index.ts`. Watch two columns: `max N in range` must be 1, and the
+arrival count must equal the stop count.

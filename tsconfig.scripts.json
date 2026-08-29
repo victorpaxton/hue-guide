@@ -1,0 +1,23 @@
+// Build config for the Node-run verification scripts only. The app is bundled
+// by Metro and never uses this. Kept separate because these scripts run in bare
+// Node: CommonJS, no JSX, no Expo ambient types, and no `@/*` alias.
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": ".scripts-build",
+    "rootDir": ".",
+    "types": ["node"],
+    // The app modules reach types via `@/`. Every such import is `import type`,
+    // so tsc resolves them here but emits no require — which is what lets the
+    // compiled output run under bare Node with no alias hook.
+    "baseUrl": ".",
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["scripts/simulate-walk.ts", "scripts/export-stories.ts", "scripts/build-asset-manifest.ts", "scripts/upload-cloudinary.ts", "lib/arrival.ts", "lib/geo.ts", "data/**/*.ts", "types/heritage.ts"]
+}

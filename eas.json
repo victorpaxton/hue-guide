@@ -1,0 +1,39 @@
+{
+  "cli": {
+    "version": ">= 22.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_ASSET_BASE_URL": "https://res.cloudinary.com/dwajaledd/{kind}/upload/ai-cultural"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_ASSET_BASE_URL": "https://res.cloudinary.com/dwajaledd/{kind}/upload/ai-cultural"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_ASSET_BASE_URL": "https://res.cloudinary.com/dwajaledd/{kind}/upload/ai-cultural"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

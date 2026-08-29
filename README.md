@@ -1,56 +1,107 @@
-# Welcome to your Expo app 👋
+# Đại Nội Guide
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A heritage audio guide for Đại Nội, Huế.
 
-## Get started
+The visitor walks the route with the phone in a pocket. Arriving at a stop plays
+its story; answering a short **story check** about that story earns the stamp.
+Stamps reward attention, not presence — that distinction is the product.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Running it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then open the project in Expo Go on a phone. Everything except background
+behaviour works there; see **Two devices, two jobs** below.
 
-### Other setup steps
+### Optional: the guide chat
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+`Ask about this stop` calls the Claude API. Without a key the screen says so and
+the composer stays shut — the rest of the app is unaffected.
 
-## Learn more
+```bash
+# .env
+EXPO_PUBLIC_ANTHROPIC_API_KEY=sk-ant-...
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+The guide may only rephrase the curated text in `data/route.ts`. If an answer is
+not in that reference it declines, which is correct behaviour rather than a bug.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Sofa mode
 
-## Join the community
+Sofa mode replays a synthetic walk along the route so the whole arrival flow can
+be exercised from a desk, without a trip to Huế. It is the default.
 
-Join our community of developers creating universal apps.
+On the route screen the sofa controls let you run, pause, restart, or jump
+straight to any stop — jumping drops you a leg back so the approach, and the
+arrival it triggers, happen for real.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Sofa mode also unlocks the story checks. Otherwise a single test pass costs
+about twenty minutes of narration across eight stops.
+
+Switch to **Real GPS** in Settings for an actual walk.
+
+## Narration
+
+Each stop is narrated from one of two sources, picked per stop and per language:
+
+- A **recording**, when `constants/images.ts` has one for that stop.
+- **Text-to-speech** reading `stop.story`, for everything else.
+
+Only `ngo-mon` has a recording today, and it is a machine-generated placeholder
+from `scripts/make-placeholder-audio.ps1` whose only job is to keep the recorded
+path exercised. Replace it with a real reading and drop further recordings into
+`stopAudio`; they take precedence automatically, with no code change.
+
+## Content is the boundary
+
+`data/route.ts` is the single source of truth for heritage content, and the
+limit of what the app may claim.
+
+Every stop is written against the sources listed in its own `sources`, and Đại
+Nội's eight are treated as final. There is no scaffolding route any more: the
+unsourced Bách Khoa test destination has been removed.
+
+Coordinates carry `coordsVerified`, which is still `false` on Đại Nội — those
+came from Google Places listings rather than an on-site GPS fix. Re-tag them
+standing there before trusting a real walk.
+
+Quiz answers must be findable in that stop's narration. A question needing
+outside knowledge is a bad question, not a hard one.
+
+## Why SDK 54
+
+Expo Go on the App Store is **54.0.2**, and Expo has not published a newer iOS
+build. On SDK 55+ an iPhone rejects the project with "requires a newer version
+of Expo Go", and the only ways round that are TestFlight or a paid Apple
+Developer account. SDK 54 keeps the iPhone loop free and instant, and it is
+still what `create-expo-app` generates. Do not upgrade the SDK.
+
+Android is not version-locked the same way: `npx expo start` installs a matching
+Expo Go APK itself.
+
+## Two devices, two jobs
+
+- **iPhone + Expo Go** — the day-to-day loop. Every screen, foreground
+  GPS, sofa mode, in-app audio, camera, and the chat.
+- **Android + EAS dev-client APK** — the only place background behaviour can be
+  verified at all.
+
+Both halves of "phone in pocket" are dev-build-only, for different reasons.
+Background location needs a dev build because TaskManager has no background
+execution in Expo Go. Background audio needs one because `enableBackgroundPlayback`
+is a config plugin requiring a native rebuild. Never diagnose pocket mode in
+Expo Go — the feature is absent there, not broken.
+
+## Before committing
+
+```bash
+npm run typecheck
+npm run lint
+```
+
+Run from a native Windows path, not `\\wsl$\...` — Metro's file watcher is
+unreliable across that bridge, and `node_modules` is not portable between WSL
+and Windows because `lightningcss` ships platform-specific binaries.
