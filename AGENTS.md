@@ -1,12 +1,19 @@
 # Expo HAS CHANGED
 
-Read the exact versioned docs at https://docs.expo.dev/versions/v54.0.0/ before writing any code.
+Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before writing any code.
 
-**The project is pinned to SDK 54 on purpose.** Expo Go on the App Store is
-54.0.2 and no newer iOS build is published, so SDK 55+ cannot be opened on an
-iPhone without TestFlight or a paid Apple Developer account. SDK 54 is also what
-`create-expo-app` still generates. Do not upgrade the SDK to chase a newer
-version — it costs the only device loop this project has.
+**The project was pinned to SDK 54, and is not any more.** That pin existed
+for one reason: Expo Go on the App Store was 54.0.2, so anything newer could not
+be opened on an iPhone without TestFlight or a paid Apple Developer account.
+Expo Go has since moved to SDK 57 only, which inverted the argument — staying on
+54 was what cost the iPhone loop. Upgraded 54 → 57 directly, skipping 55 and 56,
+which carry a Hermes V1 memory regression with `react-native-worklets`.
+
+**Expo Go is no longer the device loop.** It is a dev build on both platforms
+now: `npm run apk` for Android, `npx expo run:ios --device` from a Mac for
+iPhone (free Apple ID, 7-day certificate). That is a real cost — renewals, and
+a Mac in the loop — but it is also what makes the MapLibre map and background
+audio testable at all, neither of which Expo Go could ever run.
 
 ---
 
@@ -21,7 +28,7 @@ Full product plan: `~/.claude/plans/n-n-m-2025-hu-transient-nova.md`
 
 ## Tech Stack
 
-- Expo SDK 54 · React Native · TypeScript · Expo Router
+- Expo SDK 57 · React Native 0.86 · React 19.2 · TypeScript · Expo Router
 - NativeWind 5 (preview) / Tailwind CSS 4
 - Zustand + AsyncStorage persistence
 - expo-location, expo-audio, expo-camera

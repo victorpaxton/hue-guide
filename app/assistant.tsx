@@ -1,5 +1,5 @@
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
-import { useHeaderHeight } from "@react-navigation/elements";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -125,7 +125,7 @@ export default function AssistantScreen() {
        * `padding` on Android too, not just iOS.
        *
        * Android used to be left on `undefined`, trusting the system to shrink
-       * the window under `adjustResize`. Edge-to-edge — on by default in SDK 54
+       * the window under `adjustResize`. Edge-to-edge — on by default since SDK 54
        * — ends that: the app draws behind the system bars, the window no longer
        * resizes for the IME, and an inert KeyboardAvoidingView leaves the
        * composer underneath the keyboard.

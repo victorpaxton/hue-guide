@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { router, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -66,11 +66,16 @@ export default function RouteScreen() {
     activeRouteId && getRoute(activeRouteId) ? activeRouteId : routes[0].id;
 
   /**
-   * A stop reached while an earlier story was still talking.
+   * A stop reached while an earlier story was still talking. Held rather than
+   * acted on, and released when that story finishes.
    *
-   * Held rather than acted on, and released when that story finishes.
+   * A ref, not state: nothing renders it. Holding it in state meant clearing it
+   * with a setState inside the effect below, which React Compiler flags as a
+   * cascading render — correctly, since the write only resets a queue and
+   * changes nothing on screen. The effect already re-runs on every position fix
+   * and every playback transition, so a ref is released just as promptly.
    */
-  const [pendingStopId, setPendingStopId] = useState<string | null>(null);
+  const pendingStopId = useRef<string | null>(null);
 
   // Destructured rather than used through `narration`: the context object is
   // rebuilt on every progress tick, and depending on it would re-run the
@@ -89,7 +94,7 @@ export default function RouteScreen() {
        * place while the visitor is reading about another, so it waits.
        */
       if (overlaid) {
-        setPendingStopId(stop.id);
+        pendingStopId.current = stop.id;
         return;
       }
 
@@ -106,7 +111,7 @@ export default function RouteScreen() {
        * out. Each stop gets told in full, in the order they were walked.
        */
       if (narration.playing && narration.activeStopId && narration.activeStopId !== stop.id) {
-        setPendingStopId(stop.id);
+        pendingStopId.current = stop.id;
         return;
       }
 
@@ -133,17 +138,18 @@ export default function RouteScreen() {
    * them back to somewhere they have already left.
    */
   useEffect(() => {
-    if (!pendingStopId || overlaid) return;
+    const queued = pendingStopId.current;
+    if (!queued || overlaid) return;
     if (narration.playing || narration.starting) return;
 
-    const held = proximities.find((p) => p.stop.id === pendingStopId);
-    setPendingStopId(null);
+    const held = proximities.find((p) => p.stop.id === queued);
+    pendingStopId.current = null;
 
     if (!held || held.distanceM > held.stop.triggerRadiusM) return;
     if (listenedStopIds.includes(held.stop.id)) return;
 
     playStop(held.stop.id);
-  }, [pendingStopId, overlaid, narration.playing, narration.starting, listenedStopIds, proximities, playStop]);
+  }, [overlaid, narration.playing, narration.starting, listenedStopIds, proximities, playStop]);
 
   /**
    * Whether the simulated walker should be standing still.

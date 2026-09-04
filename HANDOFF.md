@@ -17,15 +17,19 @@ Stamps reward attention, not presence — that distinction is the product.
 ## Stack, and one hard constraint
 
 ```
-Expo SDK 54 · React Native 0.81.5 · expo-router 6 · NativeWind 5 + Tailwind 4
-Zustand + AsyncStorage · expo-audio + expo-speech · react-native-maps
+Expo SDK 57 · React Native 0.86.3 · React 19.2 · expo-router · NativeWind 5 + Tailwind 4
+Zustand + AsyncStorage · expo-audio + expo-speech · @maplibre/maplibre-react-native
 ```
 
-**Do not upgrade the Expo SDK.** Expo Go on the App Store is stuck at 54.0.2 and
-Expo has published no newer iOS build. SDK 55+ makes the project unopenable on
-an iPhone without TestFlight or a paid Apple Developer account. The project was
-deliberately rolled back 57 → 54 for exactly this reason. Android is not
-version-locked the same way.
+**The SDK is back on 57, and that pin is retired.** The rollback 57 → 54 was
+made because Expo Go on the App Store was 54.0.2 and nothing newer could open on
+an iPhone. Expo Go now ships SDK 57 only, so 54 had become the thing breaking the
+iPhone loop rather than the thing protecting it. 55 and 56 were skipped on the
+way back up — both carry a Hermes V1 memory regression affecting
+`react-native-worklets`, and `expo@57.0.9` is the first release clear of it.
+
+The loop is a dev build now, not Expo Go: `npm run apk` on Android, and
+`npx expo run:ios --device` from a Mac for iPhone (free Apple ID, 7-day cert).
 
 ## Current shape
 
@@ -95,9 +99,10 @@ of `lib/content.ts`. After changing that file the build must be regenerated or
 the checks silently validate code that no longer exists — this happened, and two
 "all checks passed" results were meaningless. Rebuild before trusting them.
 
-**`npm audit` shows ~25 vulnerabilities.** All four root causes are build-time
+**`npm audit` shows a pile of vulnerabilities.** The root causes are build-time
 tooling that never ships in the app. **Never run `npm audit fix --force`** — it
-would bump past SDK 54 and break Expo Go again.
+rewrites the dependency tree with no regard for what the SDK pins, and the
+NativeWind 5 preview / Tailwind 4 stack is the first thing it breaks.
 
 ## Verify with
 

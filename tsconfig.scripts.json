@@ -5,8 +5,12 @@
   "compilerOptions": {
     "strict": true,
     "target": "ES2020",
-    "module": "CommonJS",
-    "moduleResolution": "Node",
+    // node16 rather than the old "CommonJS"/"Node" pair, which TypeScript 6
+    // deprecates and TypeScript 7 drops. The root package.json has no "type"
+    // field, so node16 still emits CommonJS — the compiled output runs under
+    // bare `node` exactly as before.
+    "module": "node16",
+    "moduleResolution": "node16",
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -16,7 +20,8 @@
     // The app modules reach types via `@/`. Every such import is `import type`,
     // so tsc resolves them here but emits no require — which is what lets the
     // compiled output run under bare Node with no alias hook.
-    "baseUrl": ".",
+    // No baseUrl: TypeScript 6 deprecates it, and paths resolve relative to
+    // this file's directory without one.
     "paths": { "@/*": ["./*"] }
   },
   "include": ["scripts/simulate-walk.ts", "scripts/export-stories.ts", "scripts/build-asset-manifest.ts", "scripts/upload-cloudinary.ts", "lib/arrival.ts", "lib/geo.ts", "data/**/*.ts", "types/heritage.ts"]

@@ -94,13 +94,13 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
   // Not cosmetic: on Android, playback is killed after roughly three minutes
   // without an active lock-screen session, which is shorter than most stories.
   //
-  // Feature-detected because expo-audio's types are ahead of the runtime Expo
-  // Go ships: `setActiveForLockScreen` is declared on the native player at the
-  // exact version SDK 54 pins, but is undefined there, and calling it crashes
-  // the whole tree from a passive effect. Nothing is lost by skipping it in
-  // Expo Go — background playback needs `enableBackgroundPlayback`, a config
-  // plugin requiring a native rebuild, so lock-screen controls only do anything
-  // in a dev build, where the method exists.
+  // Feature-detected because expo-audio's types have run ahead of the runtime
+  // before: `setActiveForLockScreen` was declared on the native player while
+  // being undefined in the client actually running, and calling it crashes the
+  // whole tree from a passive effect. The guard costs nothing and survives that
+  // drift happening again. Lock-screen controls only do anything in a dev build
+  // regardless — background playback needs `enableBackgroundPlayback`, a config
+  // plugin requiring a native rebuild.
   useEffect(() => {
     if (!recording || !stop) return;
     if (typeof player.setActiveForLockScreen !== "function") return;
@@ -125,9 +125,12 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
   // The story has been heard to start, so the gap is over. Progress counts as
   // well as `playing`: a story paused a second after it began has plainly
   // started, and waiting on `playing` alone would leave the flag set.
-  useEffect(() => {
-    if (starting && (playing || progress > 0)) setStarting(false);
-  }, [starting, playing, progress]);
+  //
+  // Adjusted during render rather than in an effect. React re-runs this
+  // component immediately with the new value and never commits the stale one,
+  // so there is no extra frame — where an effect would have painted once with
+  // `starting` wrong and then again to correct it.
+  if (starting && (playing || progress > 0)) setStarting(false);
 
   const playStop = useCallback(
     (stopId: string) => {

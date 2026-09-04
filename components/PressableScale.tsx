@@ -49,7 +49,11 @@ export function PressableScale({
 }: PressableScaleProps) {
   const scale = useSharedValue(1);
 
-  const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  // `.get()`/`.set()` rather than `.value`, which React Compiler's immutability
+  // rule rejects: assigning to a field of a hook result looks like mutating
+  // state it is allowed to assume frozen. Reanimated added these accessors for
+  // exactly this, and they are the same shared value underneath.
+  const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
 
   return (
     <Pressable
@@ -60,10 +64,10 @@ export function PressableScale({
       accessibilityLabel={accessibilityLabel}
       onPressIn={() => {
         if (disabled) return;
-        scale.value = withSpring(scaleTo, motion.spring.press);
+        scale.set(withSpring(scaleTo, motion.spring.press));
       }}
       onPressOut={() => {
-        scale.value = withSpring(1, motion.spring.press);
+        scale.set(withSpring(1, motion.spring.press));
       }}
     >
       <Animated.View style={[style, animated]}>{children}</Animated.View>

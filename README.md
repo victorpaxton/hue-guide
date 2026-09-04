@@ -94,16 +94,18 @@ standing there before trusting a real walk.
 Quiz answers must be findable in that stop's narration. A question needing
 outside knowledge is a bad question, not a hard one.
 
-## Why SDK 54
+## Why SDK 57
 
-Expo Go on the App Store is **54.0.2**, and Expo has not published a newer iOS
-build. On SDK 55+ an iPhone rejects the project with "requires a newer version
-of Expo Go", and the only ways round that are TestFlight or a paid Apple
-Developer account. SDK 54 keeps the iPhone loop free and instant, and it is
-still what `create-expo-app` generates. Do not upgrade the SDK.
+The project sat on SDK 54 for as long as Expo Go on the App Store did — that
+client was the whole iPhone loop, and anything newer would have needed TestFlight
+or a paid Apple Developer account to run on a phone.
 
-Android is not version-locked the same way: `npx expo start` installs a matching
-Expo Go APK itself.
+Expo Go has since moved to SDK 57 only, which turned the pin from a protection
+into a liability, so the project went 54 → 57 in one step. 55 and 56 were skipped
+deliberately: both carry a Hermes V1 memory regression that bites anything using
+`react-native-worklets`, and `expo@57.0.9` is the first release clear of it.
+
+The loop is now a dev build rather than Expo Go — see below.
 
 ## Two devices, two jobs
 
