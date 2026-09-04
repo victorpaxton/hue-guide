@@ -154,7 +154,12 @@ export default function StopScreen() {
           label={s("askAbout", lang)}
           icon="chatbubble-ellipses-outline"
           variant="outline"
-          onPress={() => router.push(`/guide/${stop.id}`)}
+          // Only the stop's name travels, so "what am I looking at?" has an
+          // antecedent. None of the curated story or sources go with it — the
+          // assistant is not an authority on this monument.
+          onPress={() =>
+            router.push(`/assistant?place=${encodeURIComponent(t(stop.name, lang))}`)
+          }
         />
       </View>
 

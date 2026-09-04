@@ -3,6 +3,7 @@ import { Tabs } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AssistantFab } from "@/components/AssistantFab";
 import { MiniPlayer } from "@/components/MiniPlayer";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, radius, shadow, tabBar } from "@/constants/theme";
@@ -77,15 +78,22 @@ export default function TabsLayout() {
         />
       </Tabs>
 
-      {/* Outside the Tabs so it survives a tab switch, and inset to the same
-          margin so the two read as one stack of floating furniture. */}
+      {/* Outside the Tabs so both survive a tab switch, and inset to the same
+          margin so all of it reads as one stack of floating furniture.
+
+          A column, so the assistant button rides on top of the mini player
+          rather than needing to know how tall the player is — and drops back
+          down on its own when nothing is playing and MiniPlayer renders null. */}
       <View
         style={[
-          styles.player,
+          styles.floating,
           { bottom: barBottom + tabBar.height + tabBar.playerGap },
         ]}
         pointerEvents="box-none"
       >
+        <View style={styles.fabRow} pointerEvents="box-none">
+          <AssistantFab />
+        </View>
         <MiniPlayer />
       </View>
     </View>
@@ -97,9 +105,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.neutral.background,
   },
-  player: {
+  floating: {
     position: "absolute",
     left: tabBar.inset,
     right: tabBar.inset,
+    gap: tabBar.playerGap,
+  },
+  // Right-aligned so the button clears the mini player's title rather than
+  // sitting over the middle of it.
+  fabRow: {
+    alignItems: "flex-end",
   },
 });

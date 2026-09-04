@@ -27,7 +27,7 @@ Per **stop** — this is the list to fill in on site:
 | Summary (vi + en) | One line for the route list. |
 | Story (vi + en) | **300–450 words each.** Roughly 2.5–3 minutes narrated. |
 | 2–3 facts (vi + en) | Label plus value. "Built", "1805". |
-| 2–3 suggested questions (vi + en) | Seeds the Ask the Guide screen. |
+| 2–3 suggested questions (vi + en) | Optional. Nothing renders these since the chat became global — see `types/heritage.ts`. |
 | 2–3 quiz questions | See the rules below — this is where most content goes wrong. |
 | **Coordinates** | **Latitude/longitude, 6 decimals, captured standing there.** |
 | Photo | Optional but the card looks unfinished without one. |
@@ -154,10 +154,12 @@ silently satisfy the other.
 - **Every heritage claim goes in `sources`.** Write the text from the sources,
   not the sources from the text. Inventing a plausible citation to make a
   paragraph look researched is worse than shipping it uncited.
-- **The guide chat can only rephrase what is in the story.** If a fact is not
-  in the curated text, the chat will decline to answer — that is correct
-  behaviour, not a bug. Anything you want it to be able to say goes in `story`
-  or `facts`.
+- **The assistant chat no longer reads your text at all.** It used to be
+  per-stop and could only rephrase the curated content; it is now one global
+  ungrounded chatbot that is given none of it. So nothing you write here
+  reaches it, and nothing it says reaches a stop screen. What you author is
+  still the only thing the app itself claims — write it as though the chat did
+  not exist, because for your purposes it does not.
 - **Lora is never used below 20px** and neither font is Poppins — irrelevant to
   content, but it is why long Vietnamese names still render cleanly.
 

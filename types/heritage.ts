@@ -93,7 +93,18 @@ export interface Stop {
   /** Target 300-450 words once reviewed — roughly 2.5-3 minutes narrated. */
   story: Localized;
   facts: Fact[];
-  /** Seeds the Ask the Guide screen. */
+  /**
+   * Opening questions for a chat about this stop.
+   *
+   * **Nothing renders these today.** They seeded the per-stop guide chat, which
+   * could only rephrase the text below and had to decline anything absent from
+   * it. That chat was replaced by a single global assistant that answers
+   * anything and is given none of this content, so per-stop openers no longer
+   * have a screen to sit on — `constants/strings.ts` carries general ones now.
+   *
+   * Kept, like `prediction`, because the writing is sound and the screen may
+   * come back. If a stop-aware chat ever returns, this is the raw material.
+   */
   suggestedQuestions: Localized[];
   /**
    * Source material for a spoken hook, not something the app reads. See

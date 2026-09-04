@@ -22,6 +22,8 @@ interface PressableScaleProps {
   scaleTo?: number;
   hitSlop?: number;
   accessibilityRole?: "button" | "link" | "none";
+  /** Required in practice for an icon-only control, which announces nothing. */
+  accessibilityLabel?: string;
 }
 
 /**
@@ -43,6 +45,7 @@ export function PressableScale({
   scaleTo = 0.97,
   hitSlop,
   accessibilityRole = "button",
+  accessibilityLabel,
 }: PressableScaleProps) {
   const scale = useSharedValue(1);
 
@@ -54,6 +57,7 @@ export function PressableScale({
       disabled={disabled}
       hitSlop={hitSlop}
       accessibilityRole={accessibilityRole}
+      accessibilityLabel={accessibilityLabel}
       onPressIn={() => {
         if (disabled) return;
         scale.value = withSpring(scaleTo, motion.spring.press);

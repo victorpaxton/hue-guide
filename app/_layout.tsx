@@ -59,6 +59,22 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: colors.neutral.background },
           headerTintColor: colors.primary.indigo,
           headerShadowVisible: false,
+          /**
+           * Chevron only, no back text.
+           *
+           * iOS labels the back button with the previous route's title, and a
+           * route with no title falls back to its name — which is how the
+           * assistant and the settings screens came to offer a back button
+           * reading "(tabs)", the literal folder name of the group underneath.
+           *
+           * Titling that group would fix the label, but the label is not worth
+           * having: these titles are Vietnamese and long ("Kiểm tra câu
+           * chuyện"), and a back word plus a screen title competes for a header
+           * that has room for one of them. "minimal" also closes the whole
+           * class of bug rather than this one instance — `headerBackTitleVisible`
+           * is gone in native-stack 7, this is its replacement.
+           */
+          headerBackButtonDisplayMode: "minimal",
           headerTitleStyle: {
             fontFamily: fontFamily.semiBold,
             fontSize: 16,
@@ -72,10 +88,10 @@ export default function RootLayout() {
         {/* The stop screen carries its own title; the rest would otherwise
             present a blank header bar. */}
         <Stack.Screen name="stop/[id]" options={{ title: "" }} />
-        <Stack.Screen name="guide/[id]" options={{ title: s("guideTitle", lang) }} />
         <Stack.Screen name="check/[id]" options={{ title: s("checkTitle", lang) }} />
         <Stack.Screen name="photo/[id]" options={{ title: s("takePhoto", lang) }} />
         <Stack.Screen name="settings" options={{ title: s("settingsTitle", lang) }} />
+        <Stack.Screen name="assistant" options={{ title: s("assistantTitle", lang) }} />
       </Stack>
     </NarrationProvider>
   );

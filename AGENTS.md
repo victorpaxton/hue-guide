@@ -25,7 +25,7 @@ Full product plan: `~/.claude/plans/n-n-m-2025-hu-transient-nova.md`
 - NativeWind 5 (preview) / Tailwind CSS 4
 - Zustand + AsyncStorage persistence
 - expo-location, expo-audio, expo-camera
-- `@anthropic-ai/sdk` for the grounded guide chat
+- Gemini over plain `fetch` for the assistant chat — no SDK, see `lib/assistant.ts`
 
 Do not introduce new major libraries without asking first.
 
@@ -100,8 +100,18 @@ boundary of what the app may claim.
   destination is now cited heritage content — the unsourced Bách Khoa test
   route has been removed, so there is no longer a place in this repo where
   scaffolding prose is acceptable.
-- The guide chat may only rephrase a stop's curated text. If an answer is not
-  in the reference, it must decline. Declining is correct behaviour, not a bug.
+- **The assistant chat is outside this boundary, deliberately.** It is a
+  general chatbot: one global thread, ungrounded, given none of the curated
+  content, free to answer anything. It replaced a per-stop chat that could only
+  rephrase a stop's text and had to decline the rest.
+
+  That was a product decision, and it moves a burden onto the interface. The
+  rule above still governs everything *the app* says — stop screens, stories,
+  facts, quizzes. The assistant is the model talking, and it says so: every
+  reply carries the `assistantLabel` tag and the thread opens with
+  `assistantIntro`, "nội dung do AI tạo ra". **Do not quietly blur those two.**
+  If a future change lets assistant output feed a stop screen, a stamp, or a
+  quiz, the citation rule is broken and the label no longer saves it.
 - A `"story"` quiz answer must be findable in that stop's narration. A question
   needing outside knowledge is a bad question, not a hard one.
 - An `"observation"` answer is found on the thing itself, standing in front of
@@ -147,9 +157,11 @@ Expo Go — the feature is absent there, not broken.
 
 - `lightningcss` is pinned to `1.30.1` in `overrides`. Without it the Tailwind 4
   pipeline fails with `failed to deserialize; expected an object-like struct`.
-- `metro.config.js` resolves `node:*` imports to empty. The Anthropic SDK's
-  credential chain imports `node:fs`, which React Native cannot bundle; the
-  code path only runs when no explicit API key is passed.
+- `metro.config.js` resolves `node:*` imports to empty, except `node:async_hooks`
+  — expo-router renders routes in Node during a web export and needs a real
+  AsyncLocalStorage. The rule was added for the Anthropic SDK's credential
+  chain (`node:fs`); that SDK is gone, but the rule stays as a guard so a
+  dependency reaching for a Node module degrades rather than fails the bundle.
 - `types/css.d.ts` declares `*.css` — NativeWind 5 ships className types but no
   stylesheet module declaration.
 

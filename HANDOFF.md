@@ -131,8 +131,11 @@ old scratchpad and is worth rebuilding here too.
    so a worse fix than that explains any missed arrival.
 2. **Re-tag coordinates on site** and reconsider whether Đại Nội's Thế Miếu and
    Hiển Lâm Các should be one stop rather than two 15 m apart.
-3. **Set `EXPO_PUBLIC_ANTHROPIC_API_KEY` in `.env`** — the guide chat is built
-   and currently dark without it. `.env` is gitignored.
+3. ~~Set an API key for the guide chat.~~ **Done.** The chat runs on Gemini via
+   a plain `fetch` (`lib/guide.ts`, `EXPO_PUBLIC_GEMINI_API_KEY` in the
+   gitignored `.env`); `@anthropic-ai/sdk` has been removed. The key still has
+   to reach an EAS build separately — `eas.json` env is committed, so use
+   `eas env:create` rather than putting it there.
 4. An intro screen explaining *stamps reward attention, not presence*. The
    product's whole differentiator is never stated to a first-time user.
 

@@ -3,7 +3,9 @@ import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { ASSISTANT_FAB_STACK, AssistantFab } from "@/components/AssistantFab";
 import { GradientHeader } from "@/components/GradientHeader";
 import { HeroImage } from "@/components/HeroImage";
 import { OfflineBadge } from "@/components/OfflineBadge";
@@ -19,6 +21,7 @@ import {
   motion,
   radius,
   shadow,
+  tabBar,
 } from "@/constants/theme";
 import { routeProgress, routes, t } from "@/lib/content";
 import { useAppStore } from "@/store/appStore";
@@ -27,6 +30,17 @@ import type { Route } from "@/types/heritage";
 
 /** How far the progress card rides up over the header's bottom edge. */
 const CARD_OVERLAP = 44;
+
+/**
+ * Room under the last destination card for the floating assistant.
+ *
+ * Measures the button *and* its bubble, which is permanent — derived from the
+ * component rather than guessed, so resizing either cannot leave the last
+ * card's download row stranded underneath. The safe-area inset is added on top
+ * at the call site: this screen is outside the tabs, so nothing else is already
+ * clearing the bottom edge for it.
+ */
+const FAB_CLEARANCE = ASSISTANT_FAB_STACK + 24;
 
 /**
  * The way in.
@@ -45,6 +59,7 @@ export default function DestinationsScreen() {
   const totalStops = routes.reduce((sum, route) => sum + route.stops.length, 0);
 
   const assetStates = useAssetStates();
+  const insets = useSafeAreaInsets();
 
   const open = (route: Route) => {
     setActiveRoute(route.id);
@@ -56,7 +71,13 @@ export default function DestinationsScreen() {
       {/* The header paints behind the status bar, so its glyphs have to invert. */}
       <StatusBar style="light" />
 
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          { paddingBottom: insets.bottom + FAB_CLEARANCE },
+        ]}
+        showsVerticalScrollIndicator={false}
+      >
         <GradientHeader overlap={CARD_OVERLAP}>
           <View className="flex-row items-start justify-between gap-3">
             <View className="flex-1">
@@ -164,6 +185,16 @@ export default function DestinationsScreen() {
           </View>
         </View>
       </ScrollView>
+
+      {/* This screen sits outside the tabs, so it has no floating furniture to
+          stack against — it positions the button itself, at the same inset the
+          tab bar uses so the two agree wherever the visitor came from. */}
+      <View
+        style={[styles.fab, { bottom: insets.bottom + tabBar.gap }]}
+        pointerEvents="box-none"
+      >
+        <AssistantFab />
+      </View>
     </View>
   );
 }
@@ -189,11 +220,17 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.background,
   },
   scroll: {
-    paddingBottom: 48,
+    // paddingBottom is applied at the call site: it has to include the
+    // safe-area inset to clear the floating assistant button.
   },
   body: {
     paddingHorizontal: 16,
     gap: 20,
+  },
+  fab: {
+    position: "absolute",
+    right: tabBar.inset,
+    alignItems: "flex-end",
   },
   headerTitle: {
     fontFamily: fontFamily.bold,
