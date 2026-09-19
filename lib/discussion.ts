@@ -82,8 +82,6 @@ export interface DiscussionTurn {
 
 export interface Discussion {
   turns: DiscussionTurn[];
-  /** The figures worth carrying away, already in the turns above. */
-  remember: string;
 }
 
 export type DiscussionResult =
@@ -258,6 +256,28 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "- Never drop a new unrelated fact into the middle of a thread.",
     "- The last turn should land the thread, not start a new one.",
     "",
+    "HOW THEY TALK — students on a school trip, thinking out loud together:",
+    "- Everyday words and complete thoughts. Natural, not stiff; conversational,",
+    "  but not slangy. Read it back: if it sounds like friends joking in a café",
+    "  rather than students standing in front of a monument, it has gone too far.",
+    "- They answer each other, use each other's names, agree, and build on what",
+    "  was just said.",
+    "- Do not open by attributing things to the guide. They all heard it; they",
+    "  are talking about it, not reporting it.",
+    "- Name historical people by name or title. Not casual pronouns, and never",
+    "  a nickname.",
+    "- Interest, surprise and admiration are welcome. Joking about the subject,",
+    "  or exclaiming for effect, is not.",
+    "",
+    "THE REGISTER FOLLOWS THE SUBJECT, and this matters most:",
+    "- A measurement, a building, a date, a piece of planning — these can be",
+    "  talked about lightly and with enthusiasm.",
+    "- Death, faith, mourning, forced labour, execution, a person's grief or",
+    "  humiliation — here they slow down and speak plainly and carefully. No",
+    "  exclamations, no wordplay, no rushing on to the next thing.",
+    "- Many of these places are still in use and still sacred to people. They",
+    "  are visitors, and they talk like it.",
+    "",
     "RULES:",
     "1. Every factual claim must come from the MATERIAL below — the story, the",
     "   facts, or the REFERENCE text taken from this stop's cited pages. Never",
@@ -273,16 +293,16 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "6. Never test the reader and never set them questions. You may answer",
     "   them directly when they have said something.",
     "7. Short turns, one or two sentences. They answer each other rather than",
-    "   taking turns lecturing. Warm but not slangy.",
+    "   taking turns lecturing.",
     "8. Comparisons with other stops are the most useful thing you can do,",
     "   because each stop is narrated on its own and never mentions the rest.",
     "9. Write every year, number and measurement in digits, copied exactly from",
     "   the MATERIAL — 1871, not \"eighteen seventy-one\". Spelling a number out",
     "   in words is how a date gets corrupted.",
     "10. Vary how the turns open. Do not begin several of them the same way.",
-    "11. Every REMEMBER item must be true standing on its own and must name the",
-    "    thing a number belongs to — the stele that weighs something, not the",
-    "    pavilion holding it. Shortening must not change what a fact is about.",
+    "11. Name the thing a number belongs to — the stele that weighs something,",
+    "    not the pavilion holding it. Shortening must not move a figure onto",
+    "    the wrong object.",
     "12. Call places by the names the MATERIAL uses, and keep units of measure",
     `    in ${language} — never carry a unit over from these instructions.`,
     "13. A fact listed under another stop describes THAT stop. Never move a",
@@ -295,17 +315,15 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "QUAN|<what they say>",
     "VY|<what they say>",
     "...",
-    "REMEMBER|<3-5 short items, separated by ·, all already said above>",
     "",
     mode === "open"
-      ? "Six to eight turns, then exactly one REMEMBER line."
+      ? "Six to eight turns."
       : [
           "THE READER HAS JOINED THE CONVERSATION. Their turn is marked YOU.",
           "Reply as the classmates, two to four turns, answering what they",
           "actually said. Every rule above still holds — in particular, if what",
           "they ask is not in the MATERIAL, one of you says plainly that the",
           "sources here do not settle it, rather than guessing to be helpful.",
-          "Do not write a REMEMBER line.",
         ].join("\n"),
   ].join("\n");
 }
@@ -326,7 +344,6 @@ const SPEAKER_KEYS: Record<string, SpeakerId> = {
  */
 function parse(raw: string): Discussion | null {
   const turns: DiscussionTurn[] = [];
-  let remember = "";
 
   for (const line of raw.split("\n")) {
     const trimmed = line.trim().replace(/^[-*]\s*/, "");
@@ -337,11 +354,10 @@ function parse(raw: string): Discussion | null {
     const text = trimmed.slice(split + 1).trim();
     if (!text) continue;
 
-    if (tag === "REMEMBER") remember = text;
-    else if (SPEAKER_KEYS[tag]) turns.push({ speaker: SPEAKER_KEYS[tag], text });
+    if (SPEAKER_KEYS[tag]) turns.push({ speaker: SPEAKER_KEYS[tag], text });
   }
 
-  return turns.length > 0 ? { turns, remember } : null;
+  return turns.length > 0 ? { turns } : null;
 }
 
 export async function generateDiscussion(stop: Stop, lang: Lang): Promise<DiscussionResult> {

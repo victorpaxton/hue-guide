@@ -142,7 +142,6 @@ export default function DiscussionScreen() {
   const failed = entry?.phase === "failed" || keyMissing;
   const shown = turns?.slice(0, revealed) ?? [];
   const typing = Boolean(turns) && revealed < (turns?.length ?? 0);
-  const opening = entry?.openingCount ?? 0;
   const ready = entry?.phase === "ready" && !typing;
 
   const send = () => {
@@ -205,7 +204,7 @@ export default function DiscussionScreen() {
         ) : (
           <View className="gap-3">
             {shown.map((turn, index) => (
-              <View key={`${turn.speaker}-${index}`} className="gap-3">
+              <View key={`${turn.speaker}-${index}`}>
                 {turn.speaker === "you" ? (
                   <Animated.View
                     entering={FadeInDown.duration(motion.duration.base)}
@@ -230,21 +229,6 @@ export default function DiscussionScreen() {
                   </Animated.View>
                 )}
 
-                {/* Held until the opening thread has finished, so it reads as
-                    the note you write at the end — and it stays with the turns
-                    it summarises even after the reader asks something below. */}
-                {index === opening - 1 && !typing && entry?.discussion?.remember ? (
-                  <Animated.View
-                    entering={FadeInDown.duration(motion.duration.base)}
-                    style={styles.remember}
-                  >
-                    <View style={styles.rememberHead}>
-                      <Ionicons name="bookmark" size={14} color={colors.primary.indigo} />
-                      <Text style={styles.rememberTitle}>{s("discussionRemember", lang)}</Text>
-                    </View>
-                    <Text style={styles.rememberBody}>{entry.discussion.remember}</Text>
-                  </Animated.View>
-                ) : null}
               </View>
             ))}
 
@@ -365,28 +349,6 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: radius.pill,
     backgroundColor: colors.neutral.textSecondary,
-  },
-  remember: {
-    backgroundColor: colors.primary.indigoWash,
-    borderRadius: radius.card,
-    padding: 14,
-    gap: 6,
-  },
-  rememberHead: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  rememberTitle: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.caption,
-    color: colors.primary.indigoDeep,
-  },
-  rememberBody: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.bodyMd,
-    lineHeight: lineHeight.bodyMd,
-    color: colors.neutral.textPrimary,
   },
   errorBox: {
     flexDirection: "row",

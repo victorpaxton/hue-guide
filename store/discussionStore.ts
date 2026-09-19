@@ -35,14 +35,6 @@ export interface DiscussionEntry {
   /** A question from the reader is in flight. */
   asking?: boolean;
   /**
-   * How many turns the classmates opened with, before anyone joined in.
-   *
-   * The screen puts the "worth remembering" card after these and lets the
-   * reader's exchange continue below it, so a question asked later does not
-   * push the summary away from the conversation it summarises.
-   */
-  openingCount?: number;
-  /**
    * True only for the request that produced it, false once it has been read.
    *
    * The screen reveals turns one at a time the first time, so the conversation
@@ -85,12 +77,7 @@ export const useDiscussionStore = create<DiscussionState>((set, get) => ({
       byKey: {
         ...state.byKey,
         [key]: result.ok
-          ? {
-              phase: "ready",
-              discussion: result.discussion,
-              openingCount: result.discussion.turns.length,
-              fresh: true,
-            }
+          ? { phase: "ready", discussion: result.discussion, fresh: true }
           : { phase: "failed", error: result.reason, fresh: false },
       },
     }));
