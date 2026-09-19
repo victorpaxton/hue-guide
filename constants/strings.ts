@@ -96,7 +96,6 @@ const strings = {
     vi: "Ba bạn cùng lớp trao đổi về câu chuyện bạn vừa nghe",
     en: "Three classmates talking over the story you just heard",
   },
-  discussionLoading: { vi: "Các bạn đang trao đổi…", en: "The classmates are talking…" },
   discussionRemember: { vi: "Ghi nhớ", en: "Worth remembering" },
   // Says outright that a machine wrote this. It matters more here than on the
   // assistant screen: that one is plainly a chat, while this sits under the
@@ -110,6 +109,7 @@ const strings = {
     vi: "Chưa tải được cuộc thảo luận. Cần mạng để dựng.",
     en: "Could not load the discussion. It needs a network to build.",
   },
+  discussionJoin: { vi: "Nói gì đó với các bạn…", en: "Say something to them…" },
   retry: { vi: "Thử lại", en: "Try again" },
 
   // Story check

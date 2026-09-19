@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import { colors, fontFamily, fontSize, radius } from "@/constants/theme";
+import { colors, radius } from "@/constants/theme";
 import { speakers, type SpeakerId } from "@/lib/discussion";
 
 export interface SpeakerAvatarProps {
@@ -11,57 +11,61 @@ export interface SpeakerAvatarProps {
 }
 
 /**
- * One classmate's initial in a disc.
+ * One classmate's face.
  *
- * Three speakers have to be told apart and the palette has exactly one loud
- * colour, so they are separated by tone within indigo rather than by three
- * competing hues. Reaching for a second bright colour here would also spend the
- * one thing gold is reserved for — stamps and the passport.
+ * The face is an emoji rather than bundled art: illustrations would be asset
+ * files to licence, size and keep in two resolutions, and three colourful
+ * portraits would fight a palette built around a single loud colour. The disc
+ * behind it stays in the indigo family for that reason — the colour on this
+ * screen comes from the faces, which is enough, and does not spend what gold is
+ * reserved for.
+ *
+ * The expressions carry the personalities, which is why the screen needs no row
+ * introducing who these three are.
  */
-export function SpeakerAvatar({ id, size = 36, ringed = false }: SpeakerAvatarProps) {
-  const disc = {
-    width: size,
-    height: size,
-    borderRadius: radius.pill,
-    ...tone[id],
-    ...(ringed ? { borderWidth: 2, borderColor: colors.neutral.card } : null),
-  };
-
+export function SpeakerAvatar({ id, size = 38, ringed = false }: SpeakerAvatarProps) {
   return (
-    <View style={[styles.disc, disc]}>
-      <Text
-        style={[
-          styles.letter,
-          { fontSize: size < 30 ? fontSize.caption : fontSize.bodySm },
-          id === "vy" && styles.letterOnWash,
-        ]}
-      >
-        {speakers[id].name.charAt(0)}
+    <View
+      style={[
+        styles.disc,
+        tone[id],
+        { width: size, height: size, borderRadius: radius.pill },
+        ringed && styles.ringed,
+      ]}
+    >
+      {/* Emoji sit high in their line box; the nudge centres the face optically. */}
+      <Text style={[styles.face, { fontSize: Math.round(size * 0.52), lineHeight: size }]}>
+        {speakers[id].emoji}
       </Text>
     </View>
   );
 }
 
-const tone: Record<SpeakerId, { backgroundColor: string; borderColor?: string; borderWidth?: number }> = {
-  khoa: { backgroundColor: colors.primary.indigo },
-  quyen: { backgroundColor: colors.primary.indigoDeep },
-  vy: {
-    backgroundColor: colors.primary.indigoWash,
-    borderColor: colors.primary.indigo,
-    borderWidth: 1,
-  },
+/**
+ * One wash for all three, deliberately.
+ *
+ * Giving each classmate their own tinted disc was tempting and wrong: the only
+ * washes available are gold, which is reserved for stamps and the passport, and
+ * the semantic ones, which mean success and error. Spending either here would
+ * cost more than it bought, and the faces already tell the three apart.
+ */
+const tone: Record<SpeakerId, { backgroundColor: string }> = {
+  khoa: { backgroundColor: colors.primary.indigoWash },
+  quyen: { backgroundColor: colors.primary.indigoWash },
+  vy: { backgroundColor: colors.primary.indigoWash },
 };
 
 const styles = StyleSheet.create({
   disc: {
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
   },
-  letter: {
-    fontFamily: fontFamily.bold,
-    color: colors.neutral.onDark,
+  ringed: {
+    borderWidth: 2,
+    borderColor: colors.neutral.card,
   },
-  letterOnWash: {
-    color: colors.primary.indigoDeep,
+  face: {
+    textAlign: "center",
   },
 });

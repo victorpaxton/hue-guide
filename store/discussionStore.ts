@@ -1,6 +1,11 @@
 import { create } from "zustand";
 
-import { generateDiscussion, type Discussion } from "@/lib/discussion";
+import {
+  generateDiscussion,
+  replyInDiscussion,
+  type Discussion,
+  type DiscussionTurn,
+} from "@/lib/discussion";
 import type { Lang, Stop } from "@/types/heritage";
 
 /**
@@ -27,6 +32,16 @@ export interface DiscussionEntry {
   phase: DiscussionPhase;
   discussion?: Discussion;
   error?: "no-key" | "unreachable";
+  /** A question from the reader is in flight. */
+  asking?: boolean;
+  /**
+   * How many turns the classmates opened with, before anyone joined in.
+   *
+   * The screen puts the "worth remembering" card after these and lets the
+   * reader's exchange continue below it, so a question asked later does not
+   * push the summary away from the conversation it summarises.
+   */
+  openingCount?: number;
   /**
    * True only for the request that produced it, false once it has been read.
    *
@@ -41,6 +56,7 @@ export interface DiscussionEntry {
 interface DiscussionState {
   byKey: Record<string, DiscussionEntry>;
   load: (stop: Stop, lang: Lang) => Promise<void>;
+  ask: (stop: Stop, lang: Lang, question: string) => Promise<void>;
   markPlayed: (stopId: string, lang: Lang) => void;
   clear: () => void;
 }
@@ -69,10 +85,60 @@ export const useDiscussionStore = create<DiscussionState>((set, get) => ({
       byKey: {
         ...state.byKey,
         [key]: result.ok
-          ? { phase: "ready", discussion: result.discussion, fresh: true }
+          ? {
+              phase: "ready",
+              discussion: result.discussion,
+              openingCount: result.discussion.turns.length,
+              fresh: true,
+            }
           : { phase: "failed", error: result.reason, fresh: false },
       },
     }));
+  },
+
+  /**
+   * The reader says something and the classmates answer.
+   *
+   * Their turn is appended before the request goes out, so it appears the
+   * instant they send it rather than after a round trip. A failed reply leaves
+   * it standing — what they said is still part of the conversation, and
+   * deleting it would be stranger than an answer that never came.
+   */
+  ask: async (stop, lang, question) => {
+    const key = keyFor(stop.id, lang);
+    const entry = get().byKey[key];
+    if (!entry?.discussion || entry.asking) return;
+
+    const mine: DiscussionTurn = { speaker: "you", text: question };
+    const withMine = [...entry.discussion.turns, mine];
+
+    set((state) => ({
+      byKey: {
+        ...state.byKey,
+        [key]: { ...entry, asking: true, discussion: { ...entry.discussion!, turns: withMine } },
+      },
+    }));
+
+    const result = await replyInDiscussion(stop, lang, entry.discussion.turns, question);
+
+    set((state) => {
+      const latest = state.byKey[key];
+      if (!latest?.discussion) return state;
+      return {
+        byKey: {
+          ...state.byKey,
+          [key]: {
+            ...latest,
+            asking: false,
+            error: result.ok ? undefined : result.reason,
+            discussion: {
+              ...latest.discussion,
+              turns: result.ok ? [...latest.discussion.turns, ...result.turns] : latest.discussion.turns,
+            },
+          },
+        },
+      };
+    });
   },
 
   markPlayed: (stopId, lang) =>

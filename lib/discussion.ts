@@ -38,10 +38,17 @@ export interface Speaker {
   id: SpeakerId;
   /** Vietnamese given names, untranslated: these are Vietnamese students. */
   name: string;
-  /** What this classmate habitually does, shown as a badge under the name. */
-  role: Record<Lang, string>;
-  /** Full Ionicons glyph name, so callers never build one by template. */
-  icon: "information-circle-outline" | "help-circle-outline" | "library-outline";
+  /**
+   * The face, as an emoji.
+   *
+   * Drawn rather than bundled: art would mean asset files to licence, size and
+   * keep in two resolutions, and the palette here is deliberately one colour,
+   * so three illustrated portraits would fight it. An emoji carries its own
+   * colour, renders on both platforms, and costs nothing. Each one is also
+   * doing a job — the expression says who this person is, which is why the
+   * screen no longer needs a row explaining the cast.
+   */
+  emoji: string;
 }
 
 /**
@@ -57,25 +64,29 @@ export const speakers: Record<SpeakerId, Speaker> = {
   khoa: {
     id: "khoa",
     name: "Khoa",
-    role: { vi: "nêu điều vừa nghe", en: "recalls what was said" },
-    icon: "information-circle-outline",
+    emoji: "😃",
   },
   quyen: {
     id: "quyen",
     name: "Quyên",
-    role: { vi: "hỏi thêm", en: "asks further" },
-    icon: "help-circle-outline",
+    emoji: "🤔",
   },
   vy: {
     id: "vy",
     name: "Vy",
-    role: { vi: "đối chiếu nguồn", en: "checks the source" },
-    icon: "library-outline",
+    emoji: "🧐",
   },
 };
 
+/**
+ * Who is talking. `"you"` is the reader, who can join in — their turns are kept
+ * in the same list so the thread reads in order and travels back to the model
+ * as context on the next question.
+ */
+export type Voice = SpeakerId | "you";
+
 export interface DiscussionTurn {
-  speaker: SpeakerId;
+  speaker: Voice;
   text: string;
 }
 
@@ -87,6 +98,10 @@ export interface Discussion {
 
 export type DiscussionResult =
   | { ok: true; discussion: Discussion }
+  | { ok: false; reason: "no-key" | "unreachable" };
+
+export type ReplyResult =
+  | { ok: true; turns: DiscussionTurn[] }
   | { ok: false; reason: "no-key" | "unreachable" };
 
 interface ChatCompletion {
@@ -226,7 +241,7 @@ function material(stop: Stop, lang: Lang): string {
  * past it every day" is invented, while "I wonder whether he walked past it
  * every day" is honest, and warmer besides.
  */
-function systemPrompt(lang: Lang): string {
+function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
   const language = lang === "vi" ? "Vietnamese" : "English";
 
   return [
@@ -236,9 +251,22 @@ function systemPrompt(lang: Lang): string {
     `Write entirely in ${language}.`,
     "",
     "THE STUDENTS, always these three:",
-    "- KHOA states what was just heard, plainly.",
-    "- QUYEN reacts and asks a genuine follow-up question.",
-    "- VY answers it from the material, and compares with other stops.",
+    "- KHOA remembers what the guide said and is the one who brings things up.",
+    "- QUYEN is curious, says what she notices, and asks the questions.",
+    "- VY has read the sources, answers carefully, and is the one who compares",
+    "  this place with other stops.",
+    "",
+    "They are people, not three roles taking turns. Any of them may speak twice",
+    "in a row. One of them may say nothing at all.",
+    "",
+    "THE SHAPE OF THE CONVERSATION — this matters more than the facts:",
+    "- The whole thing is about ONE idea. It opens somewhere, goes deeper, and",
+    "  stops when that thread is done. Do not line up unrelated facts.",
+    "- Every turn must answer, extend, qualify or push back on the turn right",
+    "  before it. Picking up a word from it is the easiest way.",
+    "- When a question is asked, the very next turn answers THAT question.",
+    "- Never drop a new unrelated fact into the middle of a thread.",
+    "- The last turn should land the thread, not start a new one.",
     "",
     "RULES:",
     "1. Every factual claim must come from the MATERIAL below — the story, the",
@@ -252,8 +280,8 @@ function systemPrompt(lang: Lang): string {
     "4. If they reach something the sources do not settle, one of them says so.",
     "5. Nobody states anything false, not even to be corrected later. The",
     "   reader is a student who may remember the wrong sentence.",
-    "6. Never quiz the reader and never ask the reader a question. This is a",
-    "   conversation they overhear, not a test.",
+    "6. Never test the reader and never set them questions. You may answer",
+    "   them directly when they have said something.",
     "7. Short turns, one or two sentences. They answer each other rather than",
     "   taking turns lecturing. Warm but not slangy.",
     "8. Comparisons with other stops are the most useful thing you can do,",
@@ -279,7 +307,16 @@ function systemPrompt(lang: Lang): string {
     "...",
     "REMEMBER|<3-5 short items, separated by ·, all already said above>",
     "",
-    "Six to eight turns, then exactly one REMEMBER line.",
+    mode === "open"
+      ? "Six to eight turns, then exactly one REMEMBER line."
+      : [
+          "THE READER HAS JOINED THE CONVERSATION. Their turn is marked YOU.",
+          "Reply as the classmates, two to four turns, answering what they",
+          "actually said. Every rule above still holds — in particular, if what",
+          "they ask is not in the MATERIAL, one of you says plainly that the",
+          "sources here do not settle it, rather than guessing to be helpful.",
+          "Do not write a REMEMBER line.",
+        ].join("\n"),
   ].join("\n");
 }
 
@@ -328,7 +365,7 @@ export async function generateDiscussion(stop: Stop, lang: Lang): Promise<Discus
       body: JSON.stringify({
         model: process.env.EXPO_PUBLIC_GEMINI_MODEL || DEFAULT_MODEL,
         messages: [
-          { role: "system", content: systemPrompt(lang) },
+          { role: "system", content: systemPrompt(lang, "open") },
           { role: "user", content: `MATERIAL:\n${material(stop, lang)}` },
         ],
       }),
@@ -343,6 +380,53 @@ export async function generateDiscussion(stop: Stop, lang: Lang): Promise<Discus
     // An empty or unparseable reply is what a safety filter looks like from
     // here: the request succeeded and returned nothing usable.
     return discussion ? { ok: true, discussion } : { ok: false, reason: "unreachable" };
+  } catch {
+    return { ok: false, reason: "unreachable" };
+  }
+}
+
+/**
+ * The classmates answer something the reader has said.
+ *
+ * The thread so far travels back as one block rather than as alternating chat
+ * roles: these are three named people plus the reader, which the two-role shape
+ * of a chat completion cannot express. Flattening it keeps who-said-what
+ * legible to the model, and keeps this function's contract identical to the
+ * opening call's.
+ */
+export async function replyInDiscussion(
+  stop: Stop,
+  lang: Lang,
+  turns: DiscussionTurn[],
+  question: string
+): Promise<ReplyResult> {
+  const key = apiKey();
+  if (!key) return { ok: false, reason: "no-key" };
+
+  const transcript = [...turns, { speaker: "you" as const, text: question }]
+    .map((turn) => `${turn.speaker === "you" ? "YOU" : speakers[turn.speaker].name.toUpperCase()}|${turn.text}`)
+    .join("\n");
+
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model: process.env.EXPO_PUBLIC_GEMINI_MODEL || DEFAULT_MODEL,
+        messages: [
+          { role: "system", content: systemPrompt(lang, "reply") },
+          { role: "user", content: `MATERIAL:\n${material(stop, lang)}\n\nCONVERSATION SO FAR:\n${transcript}` },
+        ],
+      }),
+    });
+
+    if (!response.ok) return { ok: false, reason: "unreachable" };
+
+    const completion = (await response.json()) as ChatCompletion;
+    const text = completion.choices?.[0]?.message?.content?.trim();
+    const parsed = text ? parse(text) : null;
+
+    return parsed ? { ok: true, turns: parsed.turns } : { ok: false, reason: "unreachable" };
   } catch {
     return { ok: false, reason: "unreachable" };
   }

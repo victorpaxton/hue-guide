@@ -1,7 +1,17 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { useHeaderHeight } from "expo-router/react-navigation";
+import { useEffect, useRef, useState } from "react";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -12,6 +22,7 @@ import Animated, {
   withSequence,
   withTiming,
 } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { NotFound } from "@/components/NotFound";
 import { PrimaryButton } from "@/components/PrimaryButton";
@@ -33,6 +44,9 @@ import { keyFor, useDiscussionStore } from "@/store/discussionStore";
  */
 const TURN_DELAY_MS = 1100;
 
+/** The composer's own breathing room, and its floor on a home-button phone. */
+const COMPOSER_PAD = 12;
+
 /** Three dots that pulse in sequence, the way a chat app shows someone typing. */
 function TypingDots() {
   return (
@@ -50,7 +64,10 @@ function TypingDot({ index }: { index: number }) {
   useEffect(() => {
     opacity.value = withDelay(
       index * 160,
-      withRepeat(withSequence(withTiming(1, { duration: 320 }), withTiming(0.25, { duration: 320 })), -1)
+      withRepeat(
+        withSequence(withTiming(1, { duration: 320 }), withTiming(0.25, { duration: 320 })),
+        -1
+      )
     );
   }, [index, opacity]);
 
@@ -59,7 +76,8 @@ function TypingDot({ index }: { index: number }) {
 }
 
 /**
- * Three classmates talking over the stop the visitor has just heard.
+ * Three classmates talking over the stop the visitor has just heard — and the
+ * reader, who can join in.
  *
  * Opened deliberately from the stop screen, never on arrival: the walk's own
  * loop is narration into a pocket, and a conversation that started itself would
@@ -76,10 +94,15 @@ export default function DiscussionScreen() {
 
   const entry = useDiscussionStore((state) => state.byKey[keyFor(id, lang)]);
   const load = useDiscussionStore((state) => state.load);
+  const ask = useDiscussionStore((state) => state.ask);
   const markPlayed = useDiscussionStore((state) => state.markPlayed);
 
   /** How many turns are on screen. Grows on a timer the first time only. */
   const [revealed, setRevealed] = useState(0);
+  const [draft, setDraft] = useState("");
+  const scroller = useRef<ScrollView>(null);
+  const insets = useSafeAreaInsets();
+  const headerHeight = useHeaderHeight();
 
   const stop = getStop(id);
 
@@ -108,123 +131,157 @@ export default function DiscussionScreen() {
     return () => clearTimeout(timer);
   }, [turns, revealed, entry?.fresh, id, lang, markPlayed]);
 
+  // Anything the reader adds lands below the fold, so follow it down.
+  useEffect(() => {
+    if (revealed > 0) scroller.current?.scrollToEnd({ animated: true });
+  }, [revealed, entry?.asking]);
+
   if (!stop) return <NotFound what="stop" id={id} />;
 
   const keyMissing = !hasApiKey();
   const failed = entry?.phase === "failed" || keyMissing;
   const shown = turns?.slice(0, revealed) ?? [];
   const typing = Boolean(turns) && revealed < (turns?.length ?? 0);
+  const opening = entry?.openingCount ?? 0;
+  const ready = entry?.phase === "ready" && !typing;
+
+  const send = () => {
+    const text = draft.trim();
+    if (!text || !ready || entry?.asking) return;
+    setDraft("");
+    void ask(stop, lang, text);
+  };
 
   return (
-    <ScrollView
+    <KeyboardAvoidingView
       style={styles.screen}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={headerHeight}
     >
-      <View className="gap-1">
-        <Text className="h3">{t(stop.name, lang)}</Text>
-        <Text className="caption">{s("discussionOpenHint", lang)}</Text>
-      </View>
+      <ScrollView
+        ref={scroller}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View className="gap-1">
+          <Text className="h3">{t(stop.name, lang)}</Text>
+          <Text className="caption">{s("discussionOpenHint", lang)}</Text>
+        </View>
 
-      {/* Who is in the room, before anyone has spoken. */}
-      <View style={styles.cast}>
-        {(Object.keys(speakers) as SpeakerId[]).map((sid) => (
-          <View key={sid} style={styles.castMember}>
-            <SpeakerAvatar id={sid} />
-            <View className="flex-1">
-              <Text style={styles.castName}>{speakers[sid].name}</Text>
-              <View style={styles.badge}>
-                <Ionicons
-                  name={speakers[sid].icon}
-                  size={11}
-                  color={colors.neutral.textSecondary}
-                />
-                <Text style={styles.badgeLabel}>{t(speakers[sid].role, lang)}</Text>
-              </View>
+        <View style={styles.notice}>
+          <Ionicons name="sparkles-outline" size={14} color={colors.primary.indigo} />
+          <View className="flex-1 gap-0.5">
+            <Text style={styles.noticeLabel}>{s("discussionLabel", lang)}</Text>
+            <Text className="caption">{s("discussionGrounded", lang)}</Text>
+          </View>
+        </View>
+
+        {failed ? (
+          <View className="gap-3">
+            <View style={styles.errorBox}>
+              <Ionicons name="cloud-offline-outline" size={16} color={colors.semantic.error} />
+              <Text className="caption flex-1">
+                {keyMissing ? s("assistantNoKey", lang) : s("discussionFailed", lang)}
+              </Text>
             </View>
+            {!keyMissing && (
+              <PrimaryButton
+                label={s("retry", lang)}
+                icon="refresh"
+                variant="outline"
+                onPress={() => {
+                  useDiscussionStore.setState((state) => {
+                    const next = { ...state.byKey };
+                    delete next[keyFor(id, lang)];
+                    return { byKey: next };
+                  });
+                  setRevealed(0);
+                  void load(stop, lang);
+                }}
+              />
+            )}
           </View>
-        ))}
-      </View>
+        ) : (
+          <View className="gap-3">
+            {shown.map((turn, index) => (
+              <View key={`${turn.speaker}-${index}`} className="gap-3">
+                {turn.speaker === "you" ? (
+                  <Animated.View
+                    entering={FadeInDown.duration(motion.duration.base)}
+                    style={styles.mineRow}
+                  >
+                    <View style={[styles.mineBubble, shadow.card]}>
+                      <Text style={styles.mineText}>{turn.text}</Text>
+                    </View>
+                  </Animated.View>
+                ) : (
+                  <Animated.View
+                    entering={FadeInDown.duration(motion.duration.base)}
+                    style={styles.turn}
+                  >
+                    <SpeakerAvatar id={turn.speaker as SpeakerId} />
+                    <View className="flex-1 gap-1">
+                      <Text style={styles.turnName}>{speakers[turn.speaker as SpeakerId].name}</Text>
+                      <View style={[styles.bubble, shadow.card]}>
+                        <Text style={styles.bubbleText}>{turn.text}</Text>
+                      </View>
+                    </View>
+                  </Animated.View>
+                )}
 
-      <View style={styles.notice}>
-        <Ionicons name="sparkles-outline" size={14} color={colors.primary.indigo} />
-        <View className="flex-1 gap-0.5">
-          <Text style={styles.noticeLabel}>{s("discussionLabel", lang)}</Text>
-          <Text className="caption">{s("discussionGrounded", lang)}</Text>
-        </View>
-      </View>
+                {/* Held until the opening thread has finished, so it reads as
+                    the note you write at the end — and it stays with the turns
+                    it summarises even after the reader asks something below. */}
+                {index === opening - 1 && !typing && entry?.discussion?.remember ? (
+                  <Animated.View
+                    entering={FadeInDown.duration(motion.duration.base)}
+                    style={styles.remember}
+                  >
+                    <View style={styles.rememberHead}>
+                      <Ionicons name="bookmark" size={14} color={colors.primary.indigo} />
+                      <Text style={styles.rememberTitle}>{s("discussionRemember", lang)}</Text>
+                    </View>
+                    <Text style={styles.rememberBody}>{entry.discussion.remember}</Text>
+                  </Animated.View>
+                ) : null}
+              </View>
+            ))}
 
-      {failed ? (
-        <View className="gap-3">
-          <View style={styles.errorBox}>
-            <Ionicons name="cloud-offline-outline" size={16} color={colors.semantic.error} />
-            <Text className="caption flex-1">
-              {keyMissing ? s("assistantNoKey", lang) : s("discussionFailed", lang)}
-            </Text>
+            {(typing || entry?.phase === "loading" || entry?.asking) && (
+              <Animated.View entering={FadeIn} style={styles.turn}>
+                <SpeakerAvatar id={(turns?.[revealed]?.speaker as SpeakerId) ?? "khoa"} />
+                <TypingDots />
+              </Animated.View>
+            )}
           </View>
-          {!keyMissing && (
-            <PrimaryButton
-              label={s("retry", lang)}
-              icon="refresh"
-              variant="outline"
-              onPress={() => {
-                useDiscussionStore.setState((state) => {
-                  const next = { ...state.byKey };
-                  delete next[keyFor(id, lang)];
-                  return { byKey: next };
-                });
-                setRevealed(0);
-                void load(stop, lang);
-              }}
-            />
-          )}
-        </View>
-      ) : (
-        <View className="gap-3">
-          {shown.map((turn, index) => (
-            <Animated.View
-              key={`${turn.speaker}-${index}`}
-              entering={FadeInDown.duration(motion.duration.base)}
-              style={styles.turn}
-            >
-              <SpeakerAvatar id={turn.speaker} />
-              <View className="flex-1 gap-1">
-                <Text style={styles.turnName}>{speakers[turn.speaker].name}</Text>
-                <View style={[styles.bubble, shadow.card]}>
-                  <Text style={styles.bubbleText}>{turn.text}</Text>
-                </View>
-              </View>
-            </Animated.View>
-          ))}
+        )}
+      </ScrollView>
 
-          {(typing || entry?.phase === "loading") && (
-            <Animated.View entering={FadeIn} style={styles.turn}>
-              <SpeakerAvatar id={turns?.[revealed]?.speaker ?? "khoa"} />
-              <TypingDots />
-            </Animated.View>
-          )}
-
-          {entry?.phase === "loading" && (
-            <Text className="caption">{s("discussionLoading", lang)}</Text>
-          )}
-
-          {/* Held back until the talking stops, so it reads as the note you
-              write at the end rather than a summary you could skip to. */}
-          {!typing && entry?.discussion?.remember ? (
-            <Animated.View
-              entering={FadeInDown.duration(motion.duration.base)}
-              style={styles.remember}
-            >
-              <View style={styles.rememberHead}>
-                <Ionicons name="bookmark" size={14} color={colors.primary.indigo} />
-                <Text style={styles.rememberTitle}>{s("discussionRemember", lang)}</Text>
-              </View>
-              <Text style={styles.rememberBody}>{entry.discussion.remember}</Text>
-            </Animated.View>
-          ) : null}
+      {/* Only once the classmates have finished. A composer offered mid-thread
+          invites a question into a conversation that has not made its point. */}
+      {ready && !failed && (
+        <View style={[styles.composer, { paddingBottom: Math.max(insets.bottom, COMPOSER_PAD) }]}>
+          <TextInput
+            style={styles.input}
+            value={draft}
+            onChangeText={setDraft}
+            placeholder={s("discussionJoin", lang)}
+            placeholderTextColor={colors.neutral.textSecondary}
+            multiline
+            editable={!entry?.asking}
+          />
+          <TouchableOpacity
+            onPress={send}
+            disabled={!draft.trim() || Boolean(entry?.asking)}
+            style={[styles.send, (!draft.trim() || entry?.asking) && styles.sendOff]}
+            accessibilityLabel={s("send", lang)}
+          >
+            <Ionicons name="arrow-up" size={18} color={colors.neutral.onDark} />
+          </TouchableOpacity>
         </View>
       )}
-    </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -236,39 +293,7 @@ const styles = StyleSheet.create({
   content: {
     padding: 16,
     gap: 18,
-    paddingBottom: 56,
-  },
-  cast: {
-    flexDirection: "row",
-    gap: 10,
-    backgroundColor: colors.neutral.surface,
-    borderRadius: radius.card,
-    padding: 12,
-  },
-  castMember: {
-    flex: 1,
-    gap: 6,
-    alignItems: "center",
-  },
-  castName: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.caption,
-    color: colors.neutral.textPrimary,
-    textAlign: "center",
-  },
-  badge: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 3,
-    marginTop: 2,
-  },
-  badgeLabel: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.caption,
-    color: colors.neutral.textSecondary,
-    textAlign: "center",
-    flexShrink: 1,
+    paddingBottom: 32,
   },
   notice: {
     flexDirection: "row",
@@ -308,6 +333,23 @@ const styles = StyleSheet.create({
     lineHeight: lineHeight.bodyMd,
     color: colors.neutral.textPrimary,
   },
+  mineRow: {
+    alignItems: "flex-end",
+  },
+  mineBubble: {
+    maxWidth: "85%",
+    backgroundColor: colors.primary.indigo,
+    borderRadius: radius.card,
+    borderTopRightRadius: 4,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  mineText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.bodyMd,
+    lineHeight: lineHeight.bodyMd,
+    color: colors.neutral.onDark,
+  },
   typingBubble: {
     flexDirection: "row",
     alignItems: "center",
@@ -329,7 +371,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     padding: 14,
     gap: 6,
-    marginTop: 4,
   },
   rememberHead: {
     flexDirection: "row",
@@ -354,5 +395,37 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.errorWash,
     borderRadius: radius.card,
     padding: 12,
+  },
+  composer: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingTop: COMPOSER_PAD,
+    backgroundColor: colors.neutral.card,
+    borderTopWidth: 1,
+    borderTopColor: colors.neutral.border,
+  },
+  input: {
+    flex: 1,
+    maxHeight: 110,
+    backgroundColor: colors.neutral.surface,
+    borderRadius: radius.control,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.bodyMd,
+    color: colors.neutral.textPrimary,
+  },
+  send: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.primary.indigo,
+  },
+  sendOff: {
+    opacity: 0.4,
   },
 });
