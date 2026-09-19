@@ -89,6 +89,29 @@ const strings = {
     en: "No API key configured. See the README.",
   },
 
+  // Classmates' discussion
+  discussionTitle: { vi: "Các bạn thảo luận", en: "Classmates talking" },
+  discussionOpen: { vi: "Nghe các bạn bàn về điểm này", en: "Hear classmates discuss this stop" },
+  discussionOpenHint: {
+    vi: "Ba bạn cùng lớp trao đổi về câu chuyện bạn vừa nghe",
+    en: "Three classmates talking over the story you just heard",
+  },
+  discussionLoading: { vi: "Các bạn đang trao đổi…", en: "The classmates are talking…" },
+  discussionRemember: { vi: "Ghi nhớ", en: "Worth remembering" },
+  // Says outright that a machine wrote this. It matters more here than on the
+  // assistant screen: that one is plainly a chat, while this sits under the
+  // stop's cited story and is written in the voice of people.
+  discussionLabel: { vi: "Hội thoại do AI dựng", en: "Conversation built by AI" },
+  discussionGrounded: {
+    vi: "Dựa trên câu chuyện và nguồn của điểm dừng này.",
+    en: "Based on this stop's own story and sources.",
+  },
+  discussionFailed: {
+    vi: "Chưa tải được cuộc thảo luận. Cần mạng để dựng.",
+    en: "Could not load the discussion. It needs a network to build.",
+  },
+  retry: { vi: "Thử lại", en: "Try again" },
+
   // Story check
   startCheck: { vi: "Nhận con dấu", en: "Earn the stamp" },
   downloadOffline: { vi: "Tải về để dùng ngoại tuyến", en: "Download for offline" },

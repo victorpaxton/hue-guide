@@ -15,7 +15,8 @@
     "build-manifest": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/build-asset-manifest.js",
     "upload-assets": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/upload-cloudinary.js",
     "apk": "npx eas-cli build --platform android --profile preview",
-    "apk:dev": "npx eas-cli build --platform android --profile development"
+    "apk:dev": "npx eas-cli build --platform android --profile development",
+    "build-references": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/build-references.js"
   },
   "dependencies": {
     "@expo-google-fonts/be-vietnam-pro": "^0.4.1",

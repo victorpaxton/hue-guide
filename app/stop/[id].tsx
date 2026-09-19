@@ -7,6 +7,7 @@ import { HeroImage } from "@/components/HeroImage";
 import { useNarration } from "@/components/NarrationProvider";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { NotFound } from "@/components/NotFound";
+import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { getStopPhoto } from "@/constants/images";
 import { s } from "@/constants/strings";
 import {
@@ -114,6 +115,30 @@ export default function StopScreen() {
       </TouchableOpacity>
 
       <Text className="body-lg">{t(stop.story, lang)}</Text>
+
+      {/* Sits directly under the story because that is what it is about, and
+          reads as three people rather than as a button because that is what is
+          behind it. Never opens itself — see `app/discussion/[id].tsx`. */}
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => router.push(`/discussion/${stop.id}`)}
+        style={[styles.discussion, shadow.card]}
+      >
+        <View style={styles.avatarStack}>
+          {(["khoa", "quyen", "vy"] as const).map((sid, index) => (
+            <View key={sid} style={index > 0 ? styles.avatarOverlap : undefined}>
+              <SpeakerAvatar id={sid} size={30} ringed />
+            </View>
+          ))}
+        </View>
+
+        <View className="flex-1">
+          <Text style={styles.discussionTitle}>{s("discussionOpen", lang)}</Text>
+          <Text className="caption">{s("discussionOpenHint", lang)}</Text>
+        </View>
+
+        <Ionicons name="chevron-forward" size={16} color={colors.neutral.textSecondary} />
+      </TouchableOpacity>
 
       <View className="gap-2">
         <Text className="h3">{s("facts", lang)}</Text>
@@ -271,6 +296,28 @@ const styles = StyleSheet.create({
   fill: {
     height: 4,
     backgroundColor: colors.primary.gold,
+  },
+  discussion: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: colors.neutral.card,
+    borderRadius: radius.card,
+    padding: 14,
+  },
+  avatarStack: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  avatarOverlap: {
+    // Overlapping discs read as a group standing together; spaced out they read
+    // as three unrelated icons.
+    marginLeft: -10,
+  },
+  discussionTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.bodySm,
+    color: colors.neutral.textPrimary,
   },
   factBox: {
     backgroundColor: colors.neutral.card,

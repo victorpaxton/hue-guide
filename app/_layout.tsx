@@ -89,6 +89,7 @@ export default function RootLayout() {
             present a blank header bar. */}
         <Stack.Screen name="stop/[id]" options={{ title: "" }} />
         <Stack.Screen name="check/[id]" options={{ title: s("checkTitle", lang) }} />
+        <Stack.Screen name="discussion/[id]" options={{ title: s("discussionTitle", lang) }} />
         <Stack.Screen name="photo/[id]" options={{ title: s("takePhoto", lang) }} />
         <Stack.Screen name="settings" options={{ title: s("settingsTitle", lang) }} />
         <Stack.Screen name="assistant" options={{ title: s("assistantTitle", lang) }} />
