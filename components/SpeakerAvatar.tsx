@@ -1,7 +1,26 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Image } from "expo-image";
+import { StyleSheet, View } from "react-native";
 
 import { colors, radius } from "@/constants/theme";
-import { speakers, type SpeakerId } from "@/lib/discussion";
+import type { SpeakerId } from "@/lib/discussion";
+
+/**
+ * The three portraits.
+ *
+ * `require` rather than a path held in data, because Metro resolves these at
+ * build time and cannot follow a string — the same constraint that shapes
+ * `constants/images.ts`. They are not *in* that file because it is the bridge
+ * between bundled previews and downloaded heritage media, and these are UI
+ * chrome: they ship with the app, are never downloaded, and are never content.
+ *
+ * Stored at 144px for a disc drawn at 42 — enough for a three-times display
+ * without shipping the 500px originals, which were 764 KB between them.
+ */
+const faces: Record<SpeakerId, number> = {
+  khoa: require("@/assets/images/speakers/khoa.png"),
+  quan: require("@/assets/images/speakers/quan.png"),
+  vy: require("@/assets/images/speakers/vy.png"),
+};
 
 export interface SpeakerAvatarProps {
   id: SpeakerId;
@@ -10,62 +29,39 @@ export interface SpeakerAvatarProps {
   ringed?: boolean;
 }
 
-/**
- * One classmate's face.
- *
- * The face is an emoji rather than bundled art: illustrations would be asset
- * files to licence, size and keep in two resolutions, and three colourful
- * portraits would fight a palette built around a single loud colour. The disc
- * behind it stays in the indigo family for that reason — the colour on this
- * screen comes from the faces, which is enough, and does not spend what gold is
- * reserved for.
- *
- * The expressions carry the personalities, which is why the screen needs no row
- * introducing who these three are.
- */
-export function SpeakerAvatar({ id, size = 38, ringed = false }: SpeakerAvatarProps) {
+/** One classmate's face, clipped to a disc. */
+export function SpeakerAvatar({ id, size = 42, ringed = false }: SpeakerAvatarProps) {
   return (
     <View
       style={[
         styles.disc,
-        tone[id],
         { width: size, height: size, borderRadius: radius.pill },
-        ringed && styles.ringed,
+        ringed ? styles.ringed : styles.outlined,
       ]}
     >
-      {/* Emoji sit high in their line box; the nudge centres the face optically. */}
-      <Text style={[styles.face, { fontSize: Math.round(size * 0.52), lineHeight: size }]}>
-        {speakers[id].emoji}
-      </Text>
+      <Image source={faces[id]} style={styles.face} contentFit="cover" transition={160} />
     </View>
   );
 }
 
-/**
- * One wash for all three, deliberately.
- *
- * Giving each classmate their own tinted disc was tempting and wrong: the only
- * washes available are gold, which is reserved for stamps and the passport, and
- * the semantic ones, which mean success and error. Spending either here would
- * cost more than it bought, and the faces already tell the three apart.
- */
-const tone: Record<SpeakerId, { backgroundColor: string }> = {
-  khoa: { backgroundColor: colors.primary.indigoWash },
-  quyen: { backgroundColor: colors.primary.indigoWash },
-  vy: { backgroundColor: colors.primary.indigoWash },
-};
-
 const styles = StyleSheet.create({
   disc: {
-    alignItems: "center",
-    justifyContent: "center",
+    // The portraits are drawn on near-white, so on a white bubble row they
+    // would have no edge at all. The hairline is what separates them; it is not
+    // the bordered-card pattern the design system rules out.
     overflow: "hidden",
+    backgroundColor: colors.neutral.surface,
+  },
+  outlined: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.neutral.border,
   },
   ringed: {
     borderWidth: 2,
     borderColor: colors.neutral.card,
   },
   face: {
-    textAlign: "center",
+    width: "100%",
+    height: "100%",
   },
 });

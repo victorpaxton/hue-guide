@@ -32,23 +32,12 @@ const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/c
 /** Matches `lib/assistant.ts` — same key, same free-tier behaviour. */
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
-export type SpeakerId = "khoa" | "quyen" | "vy";
+export type SpeakerId = "khoa" | "quan" | "vy";
 
 export interface Speaker {
   id: SpeakerId;
   /** Vietnamese given names, untranslated: these are Vietnamese students. */
   name: string;
-  /**
-   * The face, as an emoji.
-   *
-   * Drawn rather than bundled: art would mean asset files to licence, size and
-   * keep in two resolutions, and the palette here is deliberately one colour,
-   * so three illustrated portraits would fight it. An emoji carries its own
-   * colour, renders on both platforms, and costs nothing. Each one is also
-   * doing a job — the expression says who this person is, which is why the
-   * screen no longer needs a row explaining the cast.
-   */
-  emoji: string;
 }
 
 /**
@@ -59,22 +48,23 @@ export interface Speaker {
  * names avoid every proper noun in the route data — no Minh (Minh Mạng, Minh
  * Lâu), no Hà (Hà Khê), no Linh (Linh Mụ), no Đức (Tự Đức, Hiển Đức) — because
  * a classmate sharing a name with a monument reads as a mistake.
+ *
+ * Overlapping a common noun is harmless by comparison: Khoa sits beside "y
+ * khoa" and Quân beside "quân đội" in the route text, and nobody reads a
+ * speaker label as the middle of a sentence.
  */
 export const speakers: Record<SpeakerId, Speaker> = {
   khoa: {
     id: "khoa",
     name: "Khoa",
-    emoji: "😃",
   },
-  quyen: {
-    id: "quyen",
-    name: "Quyên",
-    emoji: "🤔",
+  quan: {
+    id: "quan",
+    name: "Quân",
   },
   vy: {
     id: "vy",
     name: "Vy",
-    emoji: "🧐",
   },
 };
 
@@ -252,7 +242,7 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "",
     "THE STUDENTS, always these three:",
     "- KHOA remembers what the guide said and is the one who brings things up.",
-    "- QUYEN is curious, says what she notices, and asks the questions.",
+    "- QUAN is curious, notices things, and is the one who asks questions.",
     "- VY has read the sources, answers carefully, and is the one who compares",
     "  this place with other stops.",
     "",
@@ -302,7 +292,7 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "",
     "FORMAT — one turn per line, nothing else, no markdown:",
     "KHOA|<what they say>",
-    "QUYEN|<what they say>",
+    "QUAN|<what they say>",
     "VY|<what they say>",
     "...",
     "REMEMBER|<3-5 short items, separated by ·, all already said above>",
@@ -322,7 +312,7 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
 
 const SPEAKER_KEYS: Record<string, SpeakerId> = {
   KHOA: "khoa",
-  QUYEN: "quyen",
+  QUAN: "quan",
   VY: "vy",
 };
 

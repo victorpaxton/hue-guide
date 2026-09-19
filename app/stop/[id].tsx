@@ -125,7 +125,7 @@ export default function StopScreen() {
         style={[styles.discussion, shadow.card]}
       >
         <View style={styles.avatarStack}>
-          {(["khoa", "quyen", "vy"] as const).map((sid, index) => (
+          {(["khoa", "quan", "vy"] as const).map((sid, index) => (
             <View key={sid} style={index > 0 ? styles.avatarOverlap : undefined}>
               <SpeakerAvatar id={sid} size={30} ringed />
             </View>
