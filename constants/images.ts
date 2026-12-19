@@ -107,6 +107,8 @@ export function getStopPhoto(stopId: string): AssetSource | undefined {
 export function getStopAudio(stopId: string, lang: "vi" | "en"): AssetSource | undefined {
   const { routeId, slug } = split(stopId);
   // Use device speech until recordings match the revised scripts.
-  if (routeId === "dai-noi-hue" || routeId === "le-loi-hue") return undefined;
+  if (routeId === "dai-noi-hue" || routeId === "le-loi-hue" || routeId === "thien-mu-hue") {
+    return undefined;
+  }
   return localUri(routeId, rel.audio(slug, lang));
 }
