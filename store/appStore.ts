@@ -30,14 +30,6 @@ interface AppState {
   listenedStopIds: string[];
   /** Earned only by passing a stop's story check. Arriving earns nothing. */
   stamps: Record<string, Stamp>;
-  /**
-   * Stops whose story check was failed. There is no second attempt.
-   *
-   * Persisted rather than held on the check screen, because local state would
-   * make the rule cosmetic: backing out and re-entering the check would hand
-   * back an attempt that is supposed to be gone.
-   */
-  failedStopIds: string[];
 
   setLang: (lang: Lang) => void;
   setLocationMode: (mode: LocationMode) => void;
@@ -45,21 +37,10 @@ interface AppState {
   markListened: (stopId: string) => void;
   earnStamp: (stopId: string) => void;
   setPhoto: (stopId: string, photoFile: string) => void;
-  failCheck: (stopId: string) => void;
   resetProgress: () => void;
 }
 
-/**
- * Whether a stop's story check is open.
- *
- * The stamp is for attention, so the check stays shut until the story has
- * actually been heard. Sofa mode is already the "I am testing" switch, so it
- * doubles as the unlock — a full pass otherwise costs twenty minutes of
- * narration across eight stops.
- *
- * Distinct from "has heard the story", which is what the route list shows on a
- * card: in sofa mode every check is open, but nothing has been listened to yet.
- */
+/** Both location providers unlock checks through the same listening history. */
 export function canEarnStamp(
   listenedStopIds: string[],
   locationMode: LocationMode,
@@ -76,7 +57,6 @@ export const useAppStore = create<AppState>()(
       activeRouteId: null,
       listenedStopIds: [],
       stamps: {},
-      failedStopIds: [],
 
       setLang: (lang) => set({ lang }),
 
@@ -114,22 +94,15 @@ export const useAppStore = create<AppState>()(
           },
         })),
 
-      failCheck: (stopId) =>
-        set((state) =>
-          state.failedStopIds.includes(stopId)
-            ? state
-            : { failedStopIds: [...state.failedStopIds, stopId] }
-        ),
-
       resetProgress: () => {
         deleteAllPassportPhotos();
-        set({ listenedStopIds: [], stamps: {}, failedStopIds: [] });
+        set({ listenedStopIds: [], stamps: {} });
       },
     }),
     {
       name: "cultural-storage",
       storage: createJSONStorage(() => AsyncStorage),
-      version: 5,
+      version: 6,
 
       /**
        * Version 0 stored bare stop ids (`ngo-mon`), from when the app knew one
@@ -144,9 +117,6 @@ export const useAppStore = create<AppState>()(
        * survives, the souvenir does not, and the tile falls back to the stop's
        * own photograph instead of a broken image.
        *
-       * Version 3 predates the one-attempt story check. Nobody who upgrades has
-       * failed a check yet, so an empty list is both correct and generous.
-       *
        * Version 4 stored `predictions`, the answers to the pre-story guess.
        * That screen intercepted every arrival, so nothing ever auto-played into
        * a pocket; the guess is gone and its record with it. Deleted rather than
@@ -156,7 +126,8 @@ export const useAppStore = create<AppState>()(
       migrate: (persisted, version) => {
         const state = persisted as AppState;
 
-        if (version < 4) state.failedStopIds = state.failedStopIds ?? [];
+        // v6: attempts no longer lock the stop. Preserve stamps and listening history.
+        delete (state as { failedStopIds?: unknown }).failedStopIds;
         if (version < 5) delete (state as { predictions?: unknown }).predictions;
 
         if (version < 2) {

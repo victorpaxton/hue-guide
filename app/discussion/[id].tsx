@@ -98,7 +98,7 @@ export default function DiscussionScreen() {
   const markPlayed = useDiscussionStore((state) => state.markPlayed);
 
   /** How many turns are on screen. Grows on a timer the first time only. */
-  const [revealed, setRevealed] = useState(0);
+  const [animatedCount, setRevealed] = useState(0);
   const [draft, setDraft] = useState("");
   const scroller = useRef<ScrollView>(null);
   const insets = useSafeAreaInsets();
@@ -111,16 +111,10 @@ export default function DiscussionScreen() {
   }, [stop, lang, load]);
 
   const turns = entry?.discussion?.turns;
+  const revealed = entry?.fresh ? animatedCount : (turns?.length ?? 0);
 
   useEffect(() => {
-    if (!turns) return;
-
-    // Read before: the conversation is history now, so render it whole rather
-    // than making someone sit through it a second time.
-    if (!entry?.fresh) {
-      setRevealed(turns.length);
-      return;
-    }
+    if (!turns || !entry?.fresh) return;
 
     if (revealed >= turns.length) {
       markPlayed(id, lang);

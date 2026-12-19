@@ -50,6 +50,7 @@ export function useSpeechNarration(): SpeechNarration {
     const sentence = sentences.current[index];
 
     if (!sentence) {
+      cursor.current = 0;
       setSpeaking(false);
       setProgress(1);
       return;

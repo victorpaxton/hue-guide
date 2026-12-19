@@ -41,7 +41,6 @@ function earnedDate(isoDate: string, lang: Lang): string {
 export default function PassportScreen() {
   const lang = useAppStore((state) => state.lang);
   const stamps = useAppStore((state) => state.stamps);
-  const failedStopIds = useAppStore((state) => state.failedStopIds);
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
 
@@ -134,10 +133,6 @@ export default function PassportScreen() {
               <View style={styles.grid}>
                 {getStops(route.id).map((stop) => {
                   const stamp = stamps[stop.id];
-                  // A missed stamp is not a pending one. There is one attempt
-                  // per stop, so saying "not earned yet" about a spent one
-                  // would be a lie.
-                  const missed = !stamp && failedStopIds.includes(stop.id);
                   // Falls back on its own: a souvenir saved by an older build
                   // lived in the cache directory and may be gone, in which case
                   // the stop's own photograph shows through rather than a
@@ -185,11 +180,9 @@ export default function PassportScreen() {
                       ) : (
                         <View style={styles.lockIcon}>
                           <Ionicons
-                            name={missed ? "close-circle" : "lock-closed"}
-                            size={missed ? 17 : 15}
-                            color={
-                              missed ? colors.semantic.error : colors.neutral.textSecondary
-                            }
+                            name="lock-closed"
+                            size={15}
+                            color={colors.neutral.textSecondary}
                           />
                         </View>
                       )}
@@ -207,9 +200,7 @@ export default function PassportScreen() {
                         >
                           {stamp
                             ? `${s("earnedOn", lang)} ${earnedDate(stamp.earnedAt, lang)}`
-                            : missed
-                              ? s("stampMissed", lang)
-                              : s("notEarnedYet", lang)}
+                            : s("notEarnedYet", lang)}
                         </Text>
                       </View>
                     </PressableScale>

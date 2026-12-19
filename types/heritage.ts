@@ -4,11 +4,13 @@ export type Lang = "vi" | "en";
 export type Localized = Record<Lang, string>;
 
 export interface Fact {
+  sources?: Source[];
   label: Localized;
   value: Localized;
 }
 
 export interface Source {
+  publisher?: string;
   title: string;
   url?: string;
 }
@@ -39,6 +41,8 @@ export type QuestionKind = "story" | "observation";
  * been answered, and is shown whether the visitor was right or wrong.
  */
 export interface QuizQuestion {
+  category?: "history" | "place" | "meaning";
+  evidence?: Localized;
   id: string;
   /** Absent means `"story"`, which is the overwhelming majority. */
   kind?: QuestionKind;
@@ -90,7 +94,7 @@ export interface Stop {
   name: Localized;
   /** One line, shown in the route list. */
   summary: Localized;
-  /** Target 300-450 words once reviewed — roughly 2.5-3 minutes narrated. */
+  /** Narration in reading order, with blank lines between paragraphs. */
   story: Localized;
   facts: Fact[];
   /**
@@ -112,15 +116,7 @@ export interface Stop {
    * can carry them.
    */
   prediction?: Prediction;
-  /**
-   * Unlocks the stamp, and only on a clean run: one answer per question, one
-   * attempt per stop, every answer correct. A single wrong answer ends the
-   * check and closes that stamp permanently.
-   *
-   * That makes question quality load-bearing beyond the usual. An ambiguous or
-   * unfair question does not cost a point here — it costs the stamp outright,
-   * with no way back.
-   */
+  /** Reviewed bank. Short legacy banks use all their questions. */
   quiz: QuizQuestion[];
   coords: Coords;
   /**

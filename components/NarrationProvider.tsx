@@ -39,7 +39,7 @@ interface Narration {
    */
   starting: boolean;
   progress: number;
-  playStop: (stopId: string) => void;
+  playStop: (stopId: string, restart?: boolean) => void;
   toggle: (stopId: string) => void;
 }
 
@@ -133,13 +133,18 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
   if (starting && (playing || progress > 0)) setStarting(false);
 
   const playStop = useCallback(
-    (stopId: string) => {
+    (stopId: string, restart = false) => {
       setStarting(true);
 
       // Already loaded, so the source effect will not re-run — resume directly.
       if (activeStopId === stopId) {
-        if (recording) player.play();
-        else if (stop) speech.play(t(stop.story, lang), lang);
+        if (recording) {
+          if (restart) void player.seekTo(0);
+          player.play();
+        } else if (stop) {
+          if (restart) speech.stop();
+          speech.play(t(stop.story, lang), lang);
+        }
         return;
       }
 

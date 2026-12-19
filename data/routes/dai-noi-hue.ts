@@ -1,5 +1,7 @@
 import type { Route } from "@/types/heritage";
 
+import { ngoMon } from "./ngo-mon";
+
 /**
  * The Đại Nội walking route.
  *
@@ -43,133 +45,7 @@ export const daiNoiHue: Route = {
   id: "dai-noi-hue",
   name: { vi: "Đại Nội Huế", en: "Hue Imperial City" },
   stops: [
-    {
-      id: "dai-noi-hue.ngo-mon",
-      order: 1,
-      name: { vi: "Ngọ Môn", en: "Ngo Mon (Meridian Gate)" },
-      summary: {
-        vi: "Cổng chính phía nam của Hoàng thành, nơi vua Bảo Đại thoái vị năm 1945.",
-        en: "The main southern gate of the Imperial City, where Emperor Bao Dai abdicated in 1945.",
-      },
-      story: {
-        vi: "Ngọ Môn được xây dựng năm 1833 dưới triều vua Minh Mạng, thay cho cổng Nam Khuyết cũ dựng từ thời Gia Long. Phía trên nền đá là Lầu Ngũ Phụng — năm bộ mái xếp như năm con chim phượng đang xoè cánh, gồm chín bộ mái nhỏ hợp thành khi nhìn từ trên cao. Cổng có năm lối đi: lối giữa dành riêng cho vua, hai lối bên cho quan văn quan võ, hai lối ngoài cùng cho binh lính và voi ngựa. Vào lúc 4 giờ chiều ngày 30 tháng 8 năm 1945, chính tại lầu này, vua Bảo Đại trao ấn kiếm và tuyên bố thoái vị, khép lại 143 năm triều Nguyễn và cũng là chế độ quân chủ cuối cùng của Việt Nam. Ngọ Môn từng hư hại nặng qua các cuộc chiến 1947 và 1968, và trải qua đợt trùng tu lớn từ 2012 đến 2021 trước khi Lầu Ngũ Phụng mở cửa lại đầu năm 2021.",
-        en: "Ngo Mon was built in 1833 under Emperor Minh Mang, replacing the earlier Nam Khuyet gate that dated to Gia Long's reign. Above its stone base sits Lau Ngu Phung, the Belvedere of Five Phoenixes — five roof sections, made up of nine smaller roof planes seen from above, arranged like five birds with open wings. The gate has five passages: the central one reserved for the emperor alone, two flanking ones for civil and military mandarins, and two outer ones for soldiers, horses and elephants. At 4 p.m. on 30 August 1945, from this very belvedere, Emperor Bao Dai handed over the imperial seal and sword and announced his abdication — ending 143 years of the Nguyen dynasty and Vietnam's last monarchy. The gate was badly damaged in the fighting of 1947 and 1968, and underwent a major restoration from 2012 to 2021 before the upper pavilion reopened to visitors in early 2021.",
-      },
-      facts: [
-        {
-          label: { vi: "Năm xây dựng", en: "Built" },
-          value: { vi: "1833, triều Minh Mạng", en: "1833, reign of Minh Mang" },
-        },
-        { label: { vi: "Số lối đi", en: "Passages" }, value: { vi: "5", en: "5" } },
-        {
-          label: { vi: "Sự kiện", en: "Key event" },
-          value: {
-            vi: "Vua Bảo Đại thoái vị, 16h ngày 30/8/1945",
-            en: "Abdication of Bao Dai, 4pm on 30 Aug 1945",
-          },
-        },
-        {
-          label: { vi: "Trùng tu gần đây", en: "Recent restoration" },
-          value: { vi: "2012–2021, khoảng 80 tỷ đồng", en: "2012–2021, roughly VND 80 billion" },
-        },
-      ],
-      suggestedQuestions: [
-        { vi: "Vì sao cổng có năm lối đi?", en: "Why does the gate have five passages?" },
-        {
-          vi: "Lầu Ngũ Phụng có ý nghĩa gì?",
-          en: "What does the Belvedere of Five Phoenixes represent?",
-        },
-        { vi: "Chuyện gì xảy ra ở đây năm 1945?", en: "What happened here in 1945?" },
-      ],
-      prediction: {
-        id: "ngo-mon-predict",
-        prompt: {
-          vi: "Tầng lầu phía trên cổng tên là Lầu Ngũ Phụng, nghĩa là năm con phượng. Vì sao lại là năm?",
-          en: "The pavilion above the gate is called the Belvedere of Five Phoenixes. Why five?",
-        },
-        options: [
-          {
-            vi: "Vì có năm vị vua cùng góp tiền xây",
-            en: "Because five emperors paid to build it",
-          },
-          {
-            vi: "Vì năm bộ mái xếp như năm con chim đang xoè cánh",
-            en: "Because five roof sections sit like five birds with open wings",
-          },
-          {
-            vi: "Vì trên nóc có năm bức tượng chim phượng",
-            en: "Because five phoenix statues stand on the roof",
-          },
-        ],
-        correctIndex: 1,
-        reveal: {
-          vi: "Năm bộ mái ấy, nhìn từ trên cao, gồm chín bộ mái nhỏ hợp thành.",
-          en: "Those five roof sections are made up of nine smaller roof planes seen from above.",
-        },
-      },
-      quiz: [
-        {
-          id: "ngo-mon-q1",
-          prompt: {
-            vi: "Lối đi chính giữa Ngọ Môn dành riêng cho ai?",
-            en: "Who was the central passage of Ngo Mon reserved for?",
-          },
-          options: [
-            { vi: "Quan văn và quan võ", en: "Civil and military mandarins" },
-            { vi: "Nhà vua", en: "The emperor" },
-            { vi: "Binh lính, voi và ngựa", en: "Soldiers, elephants and horses" },
-          ],
-          correctIndex: 1,
-          hint: {
-            vi: "Cổng có năm lối đi, và lối ở giữa chỉ dành cho một người duy nhất.",
-            en: "The gate has five passages, and the middle one was for one person only.",
-          },
-          why: {
-            vi: "Năm lối đi không phải để cho tiện đi lại. Chúng buộc mỗi người bước vào phải đi đúng lối ứng với địa vị của mình, nên chỉ riêng việc qua cổng đã là một nghi lễ về thứ bậc.",
-            en: "The five passages were not about traffic. Each person had to enter by the passage matching their rank, so simply walking through the gate enacted the hierarchy.",
-          },
-        },
-        {
-          id: "ngo-mon-q2",
-          prompt: {
-            vi: "Điều gì đã diễn ra tại Lầu Ngũ Phụng ngày 30/8/1945?",
-            en: "What happened at the Belvedere of Five Phoenixes on 30 August 1945?",
-          },
-          options: [
-            { vi: "Lễ đăng quang của vua Bảo Đại", en: "The coronation of Bao Dai" },
-            { vi: "Khánh thành Ngọ Môn", en: "The inauguration of Ngo Mon" },
-            { vi: "Vua Bảo Đại tuyên bố thoái vị", en: "Bao Dai announced his abdication" },
-          ],
-          correctIndex: 2,
-          hint: {
-            vi: "Sự kiện này khép lại 143 năm triều Nguyễn.",
-            en: "The event ended 143 years of the Nguyen dynasty.",
-          },
-          why: {
-            vi: "Việc trao ấn kiếm tại đây khép lại 143 năm triều Nguyễn, và cũng là chế độ quân chủ cuối cùng của Việt Nam.",
-            en: "Handing over the seal and sword here ended 143 years of the Nguyen dynasty, and with it Vietnam's last monarchy.",
-          },
-        },
-      ],
-      // Google Places "Meridian Gate", place_id ChIJQxZMyTOhQTERv6zPXThS_UM
-      coords: { latitude: 16.4676928, longitude: 107.5791741 },
-      coordsVerified: false,
-      triggerRadiusM: 35,
-      sources: [
-        {
-          title: "Imperial City of Huế — Wikipedia",
-          url: "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF",
-        },
-        {
-          title: "August 30, 1945: King Bao Dai abdicates — Nhân Dân Online",
-          url: "https://en.nhandan.vn/august-30-1945-king-bao-dai-abdicates-post152325.html",
-        },
-        {
-          title: "Ngo Mon Gate, Hue — Hoi An Day Trip",
-          url: "https://hoiandaytrip.com/ngo-mon-gate-hue-vietnam/",
-        },
-      ],
-    },
+    ngoMon,
     {
       id: "dai-noi-hue.cau-trung-dao",
       order: 2,

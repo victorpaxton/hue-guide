@@ -145,6 +145,7 @@ function referenceFor(stop: Stop, lang: Lang): string {
 
   const scored: { score: number; text: string }[] = [];
   for (const source of stop.sources) {
+    if (!source.url) continue;
     const document = references[source.url];
     if (!document) continue;
 

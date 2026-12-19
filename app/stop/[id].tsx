@@ -1,13 +1,14 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { Fragment } from "react";
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Fragment, useRef } from "react";
+import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { HeroImage } from "@/components/HeroImage";
 import { useNarration } from "@/components/NarrationProvider";
 import { NotFound } from "@/components/NotFound";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
+import { StoryText } from "@/components/StoryText";
 import { getStopPhoto } from "@/constants/images";
 import { s } from "@/constants/strings";
 import {
@@ -21,13 +22,37 @@ import {
 } from "@/constants/theme";
 import { getStop, t } from "@/lib/content";
 import { canEarnStamp, useAppStore } from "@/store/appStore";
+import type { Lang, Source } from "@/types/heritage";
+
+interface SourceLinkProps {
+  source: Source;
+  lang: Lang;
+  compact?: boolean;
+}
+
+function SourceLink({ source, lang, compact }: SourceLinkProps) {
+  const { url, title, publisher } = source;
+  const label = compact && publisher ? publisher : title;
+  if (!url) return <Text className="caption">{label}</Text>;
+  return (
+    <Text
+      accessibilityRole="link"
+      accessibilityLabel={title}
+      className="caption text-indigo py-1"
+      onPress={() => Linking.openURL(url).catch(() => Alert.alert(s("linkError", lang)))}
+    >
+      {label} ↗
+    </Text>
+  );
+}
 
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const lang = useAppStore((state) => state.lang);
   const stamps = useAppStore((state) => state.stamps);
   const listenedStopIds = useAppStore((state) => state.listenedStopIds);
-  const failedStopIds = useAppStore((state) => state.failedStopIds);
+  const scroll = useRef<ScrollView>(null);
+  const storyTop = useRef(0);
   const locationMode = useAppStore((state) => state.locationMode);
   const narration = useNarration();
 
@@ -40,15 +65,13 @@ export default function StopScreen() {
   const isActive = narration.activeStopId === stop.id;
   const isPlaying = isActive && narration.playing;
   const isStamped = Boolean(stamps[stop.id]);
-  // One attempt per stop: a failed check closes this stop's stamp for good, so
-  // the button has to stop inviting a retry it will not honour.
-  const isMissed = !isStamped && failedStopIds.includes(stop.id);
   const percent = isActive ? Math.round(narration.progress * 100) : 0;
 
   const onPlayPress = () => narration.toggle(stop.id);
 
   return (
     <ScrollView
+      ref={scroll}
       style={styles.screen}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
@@ -114,7 +137,14 @@ export default function StopScreen() {
         )}
       </TouchableOpacity>
 
-      <Text className="body-lg">{t(stop.story, lang)}</Text>
+      <View onLayout={(event) => { storyTop.current = event.nativeEvent.layout.y; }}>
+        <StoryText
+          key={stop.id + lang}
+          lang={lang}
+          story={t(stop.story, lang)}
+          onCollapse={() => scroll.current?.scrollTo({ y: storyTop.current, animated: true })}
+        />
+      </View>
 
       {/* Sits directly under the story because that is what it is about, and
           reads as three people rather than as a button because that is what is
@@ -146,10 +176,20 @@ export default function StopScreen() {
           {stop.facts.map((fact, index) => (
             <Fragment key={t(fact.label, "en")}>
               {index > 0 && <View style={styles.divider} />}
-              <View className="flex-row gap-3 items-baseline">
-                <Text className="caption flex-1">{t(fact.label, lang)}</Text>
-                <Text style={styles.factValue}>{t(fact.value, lang)}</Text>
-              </View>
+              {fact.sources?.length ? (
+                <View className="gap-1">
+                  <Text className="h4">{t(fact.label, lang)}</Text>
+                  <Text className="body-sm">{t(fact.value, lang)}</Text>
+                  {fact.sources.map((source) => (
+                    <SourceLink key={source.title} source={source} lang={lang} compact />
+                  ))}
+                </View>
+              ) : (
+                <View className="flex-row gap-3 items-baseline">
+                  <Text className="caption flex-1">{t(fact.label, lang)}</Text>
+                  <Text style={styles.factValue}>{t(fact.value, lang)}</Text>
+                </View>
+              )}
             </Fragment>
           ))}
         </View>
@@ -157,18 +197,12 @@ export default function StopScreen() {
 
       <View className="gap-3">
         <PrimaryButton
-          label={
-            isStamped
-              ? s("alreadyStamped", lang)
-              : isMissed
-                ? s("checkMissed", lang)
-                : s("startCheck", lang)
-          }
-          icon={isStamped ? "checkmark-circle" : isMissed ? "close-circle" : "ribbon"}
+          label={s(isStamped ? "alreadyStamped" : "startCheck", lang)}
+          icon={isStamped ? "checkmark-circle" : "ribbon"}
           onPress={() => router.push(`/check/${stop.id}`)}
-          disabled={isStamped || isMissed || !canCheck}
+          disabled={isStamped || !canCheck}
         />
-        {!canCheck && !isStamped && !isMissed && (
+        {!canCheck && !isStamped && (
           <View style={styles.lockedNote}>
             <Ionicons name="lock-closed" size={13} color={colors.neutral.textSecondary} />
             <Text className="caption flex-1">{s("checkLocked", lang)}</Text>
@@ -194,10 +228,7 @@ export default function StopScreen() {
           <Text className="caption">{s("noSources", lang)}</Text>
         ) : (
           stop.sources.map((source) => (
-            <View key={source.title} className="flex-row gap-2">
-              <Text className="caption">•</Text>
-              <Text className="caption flex-1">{source.title}</Text>
-            </View>
+            <SourceLink key={source.title} source={source} lang={lang} />
           ))
         )}
       </View>

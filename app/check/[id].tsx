@@ -1,43 +1,43 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 
+import { useNarration } from "@/components/NarrationProvider";
 import { NotFound } from "@/components/NotFound";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { QuizOption, type OptionState } from "@/components/QuizOption";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, gradients, motion, radius, shadow } from "@/constants/theme";
 import { getStop, t } from "@/lib/content";
-import { useAppStore } from "@/store/appStore";
+import { drawAttempt } from "@/lib/storyCheck";
+import { canEarnStamp, useAppStore } from "@/store/appStore";
+import type { Stop } from "@/types/heritage";
 
-/**
- * The story check.
- *
- * Nothing is marked while the check is running. The visitor answers every
- * question without knowing how they are doing, and the whole verdict arrives at
- * the end. That stops the check from becoming a slot machine judged tap by tap,
- * and stops a first wrong answer from announcing that the rest no longer count.
- *
- * One attempt per stop, and every answer has to be right. A failed check is
- * final, so the failure is written to the store rather than held here: screen
- * state would make the rule cosmetic, since backing out and re-entering would
- * hand back the attempt that is supposed to be gone.
- *
- * Because nothing is explained inline any more, the outcome screen carries all
- * of it — every question, what was chosen, the right answer, the reason, and
- * where it was said. That review is now the only teaching in the flow, so it is
- * not optional decoration.
- */
 export default function StoryCheckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const stop = getStop(id);
+  const unlocked = useAppStore((state) =>
+    Boolean(state.stamps[id]) || canEarnStamp(state.listenedStopIds, state.locationMode, id)
+  );
+  if (!stop) return <NotFound what="stop" id={id} />;
+  if (!unlocked) return <Redirect href={`/stop/${stop.id}`} />;
+  return <StoryCheck key={stop.id} stop={stop} />;
+}
+
+interface StoryCheckProps {
+  stop: Stop;
+}
+
+function StoryCheck({ stop }: StoryCheckProps) {
   const lang = useAppStore((state) => state.lang);
   const earnStamp = useAppStore((state) => state.earnStamp);
-  const failCheck = useAppStore((state) => state.failCheck);
-  const failedStopIds = useAppStore((state) => state.failedStopIds);
-  const stamps = useAppStore((state) => state.stamps);
+  const stamped = useAppStore((state) => Boolean(state.stamps[stop.id]));
+  const narration = useNarration();
+  const [attempt, setAttempt] = useState(() => drawAttempt(stop.quiz));
+  const { questions } = attempt;
 
   const [index, setIndex] = useState(0);
   /** The current question's choice, changeable until it is committed. */
@@ -46,20 +46,18 @@ export default function StoryCheckScreen() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<"passed" | "failed" | null>(null);
 
-  const stop = getStop(id);
-  if (!stop) return <NotFound what="stop" id={id} />;
+  const settled = stamped ? "passed" : result;
+  const question = questions[index];
+  const isLast = index === questions.length - 1;
+  const correctCount = answers.filter((a, i) => a === questions[i].correctIndex).length;
 
-  // Reached by deep link, by the back button, or by a second tap from the stop
-  // screen. Whichever it was, a decided check does not reopen.
-  const settled: "passed" | "failed" | null = stamps[stop.id]
-    ? "passed"
-    : failedStopIds.includes(stop.id)
-      ? "failed"
-      : result;
-
-  const question = stop.quiz[index];
-  const isLast = index === stop.quiz.length - 1;
-  const correctCount = answers.filter((a, i) => a === stop.quiz[i].correctIndex).length;
+  const retry = () => {
+    setAttempt(drawAttempt(stop.quiz, attempt.history));
+    setAnswers([]);
+    setPicked(null);
+    setIndex(0);
+    setResult(null);
+  };
 
   const advance = () => {
     if (picked === null) return;
@@ -73,23 +71,14 @@ export default function StoryCheckScreen() {
       return;
     }
 
-    if (committed.every((a, i) => a === stop.quiz[i].correctIndex)) {
+    if (committed.every((a, i) => a === questions[i].correctIndex)) {
       earnStamp(stop.id);
       setResult("passed");
     } else {
-      failCheck(stop.id);
       setResult("failed");
     }
   };
 
-  /**
-   * Only ever "selected" — never a verdict.
-   *
-   * The choice stays changeable until the button commits it. That is not a
-   * second attempt: nothing has been revealed, so changing your mind is
-   * finishing the thought rather than being marked and trying again. It also
-   * means a mis-tap is recoverable, which matters when the result is final.
-   */
   const optionState = (optionIndex: number): OptionState =>
     picked === optionIndex ? "selected" : "idle";
 
@@ -98,7 +87,7 @@ export default function StoryCheckScreen() {
     <View className="gap-3 w-full">
       <Text className="h3">{s("reviewTitle", lang)}</Text>
 
-      {stop.quiz.map((q, i) => {
+      {questions.map((q, i) => {
         const given = answers[i];
         const right = given === q.correctIndex;
 
@@ -144,7 +133,12 @@ export default function StoryCheckScreen() {
 
             {q.why && <Text className="body-sm mt-2">{t(q.why, lang)}</Text>}
 
-            {!right && (
+            {q.evidence ? (
+              <View style={styles.hintBlock}>
+                <Text style={styles.hintLabel}>{s("excerpt", lang)}</Text>
+                <Text className="body-sm mt-1">“{t(q.evidence, lang)}”</Text>
+              </View>
+            ) : !right && (
               <View style={styles.hintBlock}>
                 <Text style={styles.hintLabel}>{s("whereToFind", lang)}</Text>
                 <Text className="body-sm mt-1">{t(q.hint, lang)}</Text>
@@ -161,6 +155,7 @@ export default function StoryCheckScreen() {
 
     return (
       <ScrollView
+        key="result"
         style={styles.screen}
         contentContainerStyle={styles.outcome}
         showsVerticalScrollIndicator={false}
@@ -205,7 +200,7 @@ export default function StoryCheckScreen() {
           <View style={styles.scoreChip}>
             <Text style={styles.scoreLabel}>{s("answersCorrect", lang)}</Text>
             <Text style={styles.scoreValue}>
-              {correctCount}/{stop.quiz.length}
+              {correctCount}/{questions.length}
             </Text>
           </View>
         )}
@@ -219,6 +214,20 @@ export default function StoryCheckScreen() {
         {result !== null && <View style={styles.reviewWrap}>{review}</View>}
 
         <View className="w-full gap-3 mt-8">
+          {!passed && (
+            <>
+              <PrimaryButton label={s("retry", lang)} icon="refresh" onPress={retry} />
+              <PrimaryButton
+                label={s("listenAgain", lang)}
+                icon="headset-outline"
+                variant="outline"
+                onPress={() => {
+                  narration.playStop(stop.id, true);
+                  router.dismissTo(`/stop/${stop.id}`);
+                }}
+              />
+            </>
+          )}
           {passed && (
             <PrimaryButton
               label={s("takePhoto", lang)}
@@ -228,7 +237,7 @@ export default function StoryCheckScreen() {
           )}
           <PrimaryButton
             label={s("backToRoute", lang)}
-            variant={passed ? "outline" : "solid"}
+            variant="ghost"
             // Not dismissAll: the first screen in the stack is Destinations, so
             // that would send someone who just earned a stamp back to the home
             // list rather than to the route they are walking.
@@ -241,6 +250,7 @@ export default function StoryCheckScreen() {
 
   return (
     <ScrollView
+      key={question.id}
       style={styles.screen}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
@@ -250,7 +260,7 @@ export default function StoryCheckScreen() {
             colouring them by correctness would leak the result this whole
             screen is built to withhold. */}
         <View className="flex-row items-center gap-2">
-          {stop.quiz.map((q, i) => (
+          {questions.map((q, i) => (
             <View
               key={q.id}
               style={[
@@ -260,7 +270,7 @@ export default function StoryCheckScreen() {
             />
           ))}
           <Text className="caption ml-1">
-            {s("questionOf", lang)} {index + 1}/{stop.quiz.length}
+            {s("questionOf", lang)} {index + 1}/{questions.length}
           </Text>
         </View>
 

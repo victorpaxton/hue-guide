@@ -23,7 +23,7 @@ const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
 const RADIUS_STROKE = "rgba(23, 107, 104, 0.38)";
 const RADIUS_FILL = "rgba(23, 107, 104, 0.10)";
 
-type GL = typeof import("maplibre-gl").default;
+type GL = typeof import("maplibre-gl");
 
 /**
  * Web version of the route map, using MapLibre GL JS.
@@ -48,7 +48,7 @@ export function RouteMap({
   const onSelectRef = useRef(onSelectStop);
   const [ready, setReady] = useState(false);
 
-  onSelectRef.current = onSelectStop;
+  useEffect(() => { onSelectRef.current = onSelectStop; }, [onSelectStop]);
 
   const routeLine = useMemo<GeoJSON.Feature>(
     () => ({
