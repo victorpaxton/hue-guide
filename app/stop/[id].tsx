@@ -5,8 +5,8 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-nati
 
 import { HeroImage } from "@/components/HeroImage";
 import { useNarration } from "@/components/NarrationProvider";
-import { PrimaryButton } from "@/components/PrimaryButton";
 import { NotFound } from "@/components/NotFound";
+import { PrimaryButton } from "@/components/PrimaryButton";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { getStopPhoto } from "@/constants/images";
 import { s } from "@/constants/strings";

@@ -97,8 +97,17 @@ export function hydrate(routeIds: string[]): void {
 }
 
 /** Synchronous lookup. `undefined` means "not downloaded", not "error". */
+// export function localUri(routeId: string, relativePath: string): string | undefined {
+//   return index.get(key(routeId, relativePath));
+// }
+
 export function localUri(routeId: string, relativePath: string): string | undefined {
-  return index.get(key(routeId, relativePath));
+  const local = index.get(key(routeId, relativePath));
+  if (local) return local;                       // downloaded copy first
+
+  const base = baseUrl();
+  if (base && relativePath.endsWith(".mp3")) return assetUrl(base, routeId, relativePath);
+  return undefined;
 }
 
 export function isDownloaded(routeId: string): boolean {

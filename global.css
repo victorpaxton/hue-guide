@@ -7,59 +7,56 @@
 @theme {
   /* ==============================
      PRIMARY COLORS
+     ============================== */
 
-     Indigo, after chàm — the indigo dye Vietnamese textile work has used for
-     centuries, so the app reads as modern without reading as generic. Gold
-     survives from the previous palette but is demoted to a single job: it
-     marks a stamp, and nothing else. A reward colour used for ordinary
-     furniture stops meaning "reward".
+  /* Keep the existing names — only values are changed. */
+  --color-indigo: #9D342D;
+  --color-indigo-deep: #762620;
+  --color-indigo-wash: #F5D9D3;
 
-     Each hue carries a wash — the same colour at a fraction of its strength —
-     so no screen has to invent a one-off tint.
-  ============================== */
-  --color-indigo: #2b4a9b;
-  --color-indigo-deep: #1c3269;
-  --color-indigo-wash: #eef2fc;
-  --color-gold: #c08a2e;
-  --color-gold-wash: #fbf3e4;
+  --color-gold: #A9781F;
+  --color-gold-wash: #F8F1DE;
+
 
   /* ==============================
      SEMANTIC COLORS
-     Success is a cooled green so it sits beside indigo rather than fighting it.
-  ============================== */
-  --color-success: #10805f;
-  --color-success-wash: #e7f5f0;
-  --color-warning: #c08a2e;
-  --color-error: #d64545;
-  --color-error-wash: #fdeded;
+     ============================== */
+
+  --color-success: #2E7A3A;
+  --color-success-wash: #E8F3E9;
+
+  --color-warning: #A9781F;
+
+  --color-error: #C83D35;
+  --color-error-wash: #FBE9E7;
+
 
   /* ==============================
      NEUTRAL COLORS
+     ============================== */
 
-     Cool greys on a near-white page. Three depths, and mixing them up is the
-     usual styling bug: `surface` is inset (pills, wells, panels), `background`
-     is the page, `card` is raised. Cards lift with a shadow now rather than a
-     border — a hairline border on every card is what made the old screens read
-     as a form rather than an app.
-  ============================== */
-  --color-text-primary: #161c2e;
-  --color-text-secondary: #5b6478;
-  --color-border: #dfe4ee;
-  --color-surface: #eef1f7;
-  --color-background: #f8f9fc;
-  --color-card: #ffffff;
+  --color-text-primary: #4A382C;
+  --color-text-secondary: #766A60;
+
+  --color-border: #E6DCC9;
+
+  --color-surface: #F5E9D1;
+  --color-background: #FBF7EC;
+  --color-card: #FDFCF7;
+
+
+  /* ==============================
+     SECONDARY / HERITAGE COLORS
+     ============================== */
+
+  --color-crimson: #9D342D;
+  --color-crimson-deep: #762620;
+
 
   /* ==============================
      FONT FAMILY
+     ============================== */
 
-     One face: Be Vietnam Pro, across every size. It is Vietnamese-native — the
-     `vietnamese` subset is the whole reason neither this nor its predecessor is
-     Poppins, which ships no Vietnamese glyphs and drops tone-marked characters
-     (ế ộ ữ) into a fallback face mid-sentence.
-
-     There is no serif any more, and with it goes the old rule about never
-     setting Lora below 20px. A single sans has no size floor to police.
-  ============================== */
   --font-bvp: "BeVietnamPro_400Regular";
   --font-bvp-medium: "BeVietnamPro_500Medium";
   --font-bvp-semibold: "BeVietnamPro_600SemiBold";
@@ -85,7 +82,7 @@
   font-weight: 700;
   line-height: 40px;
   letter-spacing: -0.6px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* h1 — 26px · Bold · 1.31 */
@@ -95,7 +92,7 @@
   font-weight: 700;
   line-height: 34px;
   letter-spacing: -0.4px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* h2 — screen and stop titles: 21px · SemiBold · 1.38 */
@@ -105,7 +102,7 @@
   font-weight: 600;
   line-height: 29px;
   letter-spacing: -0.2px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* h3 — section headings: 17px · SemiBold · 1.41 */
@@ -114,7 +111,7 @@
   font-size: 17px;
   font-weight: 600;
   line-height: 24px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* h4 — card titles: 15px · SemiBold · 1.47 */
@@ -123,7 +120,7 @@
   font-size: 15px;
   font-weight: 600;
   line-height: 22px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* body-lg — narration: 17px · Regular · 1.76
@@ -134,7 +131,7 @@
   font-size: 17px;
   font-weight: 400;
   line-height: 30px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* body-md — body text: 15px · Regular · 1.73 */
@@ -143,7 +140,7 @@
   font-size: 15px;
   font-weight: 400;
   line-height: 26px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* body-sm — supporting text: 13px · Regular · 1.69 */
@@ -152,7 +149,7 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 22px;
-  color: #161c2e;
+  color: #4a382c;
 }
 
 /* caption — labels, meta: 12px · Medium · 1.42 */
@@ -161,7 +158,7 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 17px;
-  color: #5b6478;
+  color: #706459;
 }
 
 /* overline — small uppercase label above a heading */
@@ -172,7 +169,7 @@
   line-height: 16px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: #5b6478;
+  color: #706459;
 }
 
 /* ==============================
@@ -181,14 +178,14 @@
 
 /* card — raised white, lifted by shadow rather than outlined by a border */
 @utility card {
-  background-color: #ffffff;
+  background-color: #fdfcf7;
   border-radius: 20px;
   padding: 16px;
 }
 
 /* pill — compact rounded control */
 @utility pill {
-  background-color: #eef1f7;
+  background-color: #f5e9d1;
   border-radius: 999px;
   padding-left: 14px;
   padding-right: 14px;

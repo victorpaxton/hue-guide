@@ -51,3 +51,6 @@ example
 
 # Media staged for upload by npm run build-manifest
 .asset-dist/
+
+# Local Netlify folder
+.netlify

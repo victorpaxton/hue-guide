@@ -2,8 +2,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { deleteAllPassportPhotos } from "@/lib/photos";
 import type { LocationMode } from "@/lib/location/types";
+import { deleteAllPassportPhotos } from "@/lib/photos";
 import type { Lang } from "@/types/heritage";
 
 /** The only destination that existed when progress used bare stop ids. */
@@ -65,7 +65,7 @@ export function canEarnStamp(
   locationMode: LocationMode,
   stopId: string
 ): boolean {
-  return listenedStopIds.includes(stopId) || locationMode === "sofa";
+  return listenedStopIds.includes(stopId);
 }
 
 export const useAppStore = create<AppState>()(

@@ -1,4 +1,4 @@
-# Huế Guide
+# Hue Guide
 
 A heritage audio guide to five destinations in Huế: Đại Nội, đường Lê Lợi,
 Chùa Thiên Mụ, Lăng Tự Đức and Lăng Minh Mạng.

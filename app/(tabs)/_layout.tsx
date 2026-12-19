@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AssistantFab } from "@/components/AssistantFab";
@@ -24,7 +24,8 @@ export default function TabsLayout() {
   const lang = useAppStore((state) => state.lang);
   const insets = useSafeAreaInsets();
 
-  const barBottom = insets.bottom + tabBar.gap;
+const barBottom = insets.bottom + tabBar.gap;
+const isWeb = Platform.OS === "web";
 
   return (
     <View style={styles.root}>
@@ -33,25 +34,25 @@ export default function TabsLayout() {
           headerShown: false,
           tabBarActiveTintColor: colors.primary.indigo,
           tabBarInactiveTintColor: colors.neutral.textSecondary,
-          tabBarLabelStyle: {
-            fontFamily: fontFamily.semiBold,
-            fontSize: 11,
-            marginTop: 2,
-          },
+tabBarLabelStyle: {
+  fontFamily: fontFamily.semiBold,
+  fontSize: 11,
+  lineHeight: 12,
+  marginTop: 2,
+},
           tabBarItemStyle: { paddingTop: 8 },
-          tabBarStyle: {
-            position: "absolute",
-            left: tabBar.inset,
-            right: tabBar.inset,
-            bottom: barBottom,
-            height: tabBar.height,
-            paddingBottom: 8,
-            backgroundColor: colors.neutral.card,
-            borderRadius: radius.card,
-            // The default hairline draws across the floating card's top edge.
-            borderTopWidth: 0,
-            ...shadow.floating,
-          },
+tabBarStyle: {
+  position: "absolute",
+  left: tabBar.inset,
+  right: tabBar.inset,
+  bottom: barBottom,
+  height: tabBar.height + (isWeb ? 16 : 0),
+  paddingBottom: isWeb ? 12 : 8,
+  backgroundColor: colors.neutral.card,
+  borderRadius: radius.card,
+  borderTopWidth: 0,
+  ...shadow.floating,
+},
         }}
       >
         <Tabs.Screen

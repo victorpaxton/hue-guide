@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { s } from "@/constants/strings";
 import { colors, fontFamily, radius, shadow } from "@/constants/theme";
@@ -48,12 +48,20 @@ export default function SettingsScreen() {
   const setLocationMode = useAppStore((state) => state.setLocationMode);
   const resetProgress = useAppStore((state) => state.resetProgress);
 
-  // Every stamp and passport photo, gone on one tap, with no way back.
-  const confirmReset = () =>
-    Alert.alert(s("resetProgress", lang), s("resetWarning", lang), [
-      { text: s("cancel", lang), style: "cancel" },
-      { text: s("resetProgress", lang), style: "destructive", onPress: resetProgress },
-    ]);
+// Every stamp and passport photo, gone on one tap, with no way back.
+const confirmReset = () => {
+  // Alert.alert with buttons is a no-op on web, so use the browser's own confirm there.
+  if (Platform.OS === "web") {
+    if (window.confirm(`${s("resetProgress", lang)}\n\n${s("resetWarning", lang)}`)) {
+      resetProgress();
+    }
+    return;
+  }
+  Alert.alert(s("resetProgress", lang), s("resetWarning", lang), [
+    { text: s("cancel", lang), style: "cancel" },
+    { text: s("resetProgress", lang), style: "destructive", onPress: resetProgress },
+  ]);
+};
 
   return (
     <ScrollView

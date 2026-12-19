@@ -5,9 +5,9 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 
+import { NotFound } from "@/components/NotFound";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { QuizOption, type OptionState } from "@/components/QuizOption";
-import { NotFound } from "@/components/NotFound";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, gradients, motion, radius, shadow } from "@/constants/theme";
 import { getStop, t } from "@/lib/content";

@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geo test</title>
+<body style="font:15px/1.5 -apple-system,sans-serif;padding:16px">
+<h3>Geolocation test</h3>
+<button id="go" style="font-size:18px;padding:12px 18px">Chạy thử</button>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<script>
+const out = document.getElementById("out");
+const log = (m) => out.textContent += new Date().toLocaleTimeString() + "  " + m + "\n";
+log("standalone: " + (navigator.standalone === true) + " | https: " + isSecureContext);
+if (navigator.permissions) {
+  navigator.permissions.query({ name: "geolocation" })
+    .then((p) => log("permission: " + p.state))
+    .catch((e) => log("permissions API: " + e.message));
+}
+function once(label, opts) {
+  const t0 = Date.now();
+  log(label + ": đang hỏi...");
+  navigator.geolocation.getCurrentPosition(
+    (p) => log(label + ": OK " + p.coords.latitude.toFixed(5) + "," + p.coords.longitude.toFixed(5) +
+      " ±" + Math.round(p.coords.accuracy) + "m sau " + (Date.now() - t0) + "ms"),
+    (e) => log(label + ": LỖI " + e.code + " " + e.message + " sau " + (Date.now() - t0) + "ms"),
+    opts
+  );
+}
+document.getElementById("go").onclick = () => {
+  once("thường", { enableHighAccuracy: false, timeout: 20000 });
+  setTimeout(() => once("cao", { enableHighAccuracy: true, timeout: 20000 }), 500);
+  navigator.geolocation.watchPosition(
+    (p) => log("watch: OK ±" + Math.round(p.coords.accuracy) + "m"),
+    (e) => log("watch: LỖI " + e.code + " " + e.message),
+    { enableHighAccuracy: false }
+  );
+};
+</script>

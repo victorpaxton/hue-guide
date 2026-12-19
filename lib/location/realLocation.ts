@@ -1,6 +1,7 @@
 import * as Location from "expo-location";
 
 import type { FixListener, LocationProvider } from "./types";
+import { Platform } from "react-native";
 
 /**
  * Foreground GPS. Background geofencing is a later upgrade and lands behind
@@ -16,7 +17,7 @@ export class RealLocationProvider implements LocationProvider {
 
     this.subscription = await Location.watchPositionAsync(
       {
-        accuracy: Location.Accuracy.High,
+        accuracy: Platform.OS === "web" ? Location.Accuracy.Balanced : Location.Accuracy.High,
         timeInterval: 3000,
         distanceInterval: 5,
       },

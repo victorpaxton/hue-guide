@@ -1,17 +1,17 @@
 import {
-  Camera,
-  GeoJSONSource,
-  Layer,
-  Map,
-  Marker,
+    Camera,
+    GeoJSONSource,
+    Layer,
+    Map,
+    Marker,
 } from "@maplibre/maplibre-react-native";
 import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
+import type { RouteMapProps } from "@/components/RouteMap";
 import { colors, fontFamily, radius } from "@/constants/theme";
 import { t } from "@/lib/content";
 import { boundsFor, circleRing } from "@/lib/geo";
-import type { RouteMapProps } from "@/components/RouteMap";
 
 
 /**
@@ -31,8 +31,8 @@ const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
 // Alpha variants of the indigo token. The palette is flat hex because every
 // other surface is opaque; map geometry is the one place that has to show the
 // ground through it.
-const RADIUS_STROKE = "rgba(43, 74, 155, 0.38)";
-const RADIUS_FILL = "rgba(43, 74, 155, 0.10)";
+const RADIUS_STROKE = "rgba(23, 107, 104, 0.38)";
+const RADIUS_FILL = "rgba(23, 107, 104, 0.10)";
 
 /**
  * The walk, seen from above.
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.card,
     borderWidth: 2,
     borderColor: colors.neutral.card,
-    shadowColor: "#0f1729",
+    shadowColor: "#4A382C",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 4,
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.semantic.success,
     borderWidth: 3.5,
     borderColor: colors.neutral.onDark,
-    shadowColor: "#0f1729",
+    shadowColor: "#4A382C",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.35,
     shadowRadius: 3,

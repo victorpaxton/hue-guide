@@ -4,8 +4,8 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { PrimaryButton } from "@/components/PrimaryButton";
 import { NotFound } from "@/components/NotFound";
+import { PrimaryButton } from "@/components/PrimaryButton";
 import { s } from "@/constants/strings";
 import { colors, radius } from "@/constants/theme";
 import { getStop, t } from "@/lib/content";
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary.indigo,
     borderWidth: 5,
     borderColor: colors.neutral.card,
-    shadowColor: "#0f1729",
+    shadowColor: "#4A382C",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 10,
