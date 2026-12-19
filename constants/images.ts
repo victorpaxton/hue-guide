@@ -106,7 +106,7 @@ export function getStopPhoto(stopId: string): AssetSource | undefined {
  */
 export function getStopAudio(stopId: string, lang: "vi" | "en"): AssetSource | undefined {
   const { routeId, slug } = split(stopId);
-  // All eight Đại Nội scripts changed. Ignore older cached recordings until replaced.
-  if (routeId === "dai-noi-hue") return undefined;
+  // Use device speech until recordings match the revised scripts.
+  if (routeId === "dai-noi-hue" || routeId === "le-loi-hue") return undefined;
   return localUri(routeId, rel.audio(slug, lang));
 }

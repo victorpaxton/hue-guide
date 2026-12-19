@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 
 import { routes } from "../data/routes";
 import { daiNoiHue } from "../data/routes/dai-noi-hue";
+import { leLoiHue } from "../data/routes/le-loi-hue";
 import { ngoMon } from "../data/routes/ngo-mon";
 import { drawAttempt } from "../lib/storyCheck";
 import { validateBank } from "./quiz-validation";
@@ -9,13 +10,15 @@ import { validateBank } from "./quiz-validation";
 const reviewed = routes.flatMap((route) => route.stops).filter((stop) =>
   stop.quiz.some((question) => question.category !== undefined)
 );
-assert.equal(daiNoiHue.stops.length, 8);
-assert.equal(new Set(daiNoiHue.stops.map((stop) => stop.id)).size, 8);
-daiNoiHue.stops.forEach((stop, index) => {
-  assert.equal(stop.order, index + 1);
-  assert.ok(reviewed.includes(stop), stop.id);
-  assert.equal(stop.facts.length, 3, stop.id);
-});
+for (const [route, count] of [[daiNoiHue, 8], [leLoiHue, 6]] as const) {
+  assert.equal(route.stops.length, count, route.id);
+  assert.equal(new Set(route.stops.map((stop) => stop.id)).size, count, route.id);
+  route.stops.forEach((stop, index) => {
+    assert.equal(stop.order, index + 1, stop.id);
+    assert.ok(reviewed.includes(stop), stop.id);
+    assert.equal(stop.facts.length, 3, stop.id);
+  });
+}
 for (const stop of reviewed) {
   assert.ok(stop.sources.length, stop.id);
   for (const source of stop.sources) {
