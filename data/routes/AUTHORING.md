@@ -25,13 +25,38 @@ Per **stop** — this is the list to fill in on site:
 | Order | 1-based, in walking sequence. |
 | Name (vi + en) | Short. Appears on the card and the lock screen. |
 | Summary (vi + en) | One line for the route list. |
-| Story (vi + en) | **300–450 words each.** Roughly 2.5–3 minutes narrated. |
-| 2–3 facts (vi + en) | Label plus value. "Built", "1805". |
+| Story (vi + en) | Aim for 3–5 minutes; never pad thin evidence. |
+| 2–3 facts (vi + en) | Label, value and links to the exact supporting sources. |
 | 2–3 suggested questions (vi + en) | Optional. Nothing renders these since the chat became global — see `types/heritage.ts`. |
-| 2–3 quiz questions | See the rules below — this is where most content goes wrong. |
+| Reviewed question bank | For revised stops, 15 bilingual questions when supported. See the rules below. |
 | **Coordinates** | **Latitude/longitude, 6 decimals, captured standing there.** |
 | Photo | Optional but the card looks unfinished without one. |
-| Sources | Required for any real heritage claim — this is what the text rests on. |
+| Sources | Required for all heritage claims. See the policy below. |
+
+### Visitor-facing sources
+
+Apply this policy to each new or revised stop. Older entries are not precedents.
+
+1. **Read before writing.** Open the exact public article, verify its publisher,
+   and read the passages supporting the claims. A successful HTTP status, search
+   snippet, homepage, or empty JavaScript shell is not proof. For dynamic sites,
+   check the rendered article or its public article data and link the reader page.
+2. **Prefer current institutional publications.** Start with Huế city
+   (`hue.gov.vn`), the national archives (`luutru.gov.vn`), Cục Di sản Văn hóa,
+   live Huế Monuments Conservation Centre articles, the Ministry of Culture,
+   national museums and UNESCO. Historical records published by a live archive
+   institution are welcome. Do not use Wayback Machine snapshots or mirror links.
+3. **Supplement selectively.** Use Nhân Dân, Vietnam News Agency, institutional
+   exhibitions (credit the publishing institution), or peer-reviewed scholarship
+   for specific claims. Do not cite Wikipedia, travel blogs or commercial tours.
+4. **Check both languages.** Verify dates, numbers, spatial descriptions and
+   ceremonies against the precise passages. Do not silently resolve conflicting
+   accounts or turn a conjecture into a quiz answer. Omit unsupported details.
+5. **Publish direct links.** Use the article title, publisher and canonical URL.
+   Reuse the same source objects in each fact's `sources` and the stop list.
+   Recheck links before publication. If a page fails, find a verified alternative
+   or remove the dependent claims, questions, explanations and excerpts.
+   `npm run test:quiz` checks structure, not availability or historical accuracy.
 
 ---
 
@@ -133,24 +158,13 @@ silently satisfy the other.
   keep it to something the stop's `sources` already state outright. A wrong
   observation question is worse than a dull recall one, because the visitor is
   looking straight at the evidence that contradicts you.
-- **Spread the correct answers.** Do not leave `correctIndex` at 0 for
-  everything; the existing routes sit near 5/5/7 across three positions.
-- **The check is all-or-nothing and cannot be retaken.** One answer per
-  question, one attempt per stop, every answer right or no stamp — ever. A
-  question that is merely ambiguous therefore does not cost a point, it costs
-  the visitor that stamp permanently. Two clean questions beat four clever ones;
-  a distractor that could be argued for is a bug; and a question whose answer
-  depends on catching one word of narration is unfair rather than hard.
-- **Prefer fewer questions.** Every extra question multiplies the chance of
-  losing a stamp to a slip rather than to inattention. Two is a good number, and
-  every stop currently has exactly two.
-- **Ask what happened, not how many.** "How many ironwood columns?" and "how
-  many reliefs per urn?" test whether one figure survived three minutes of
-  narration — a memory test wearing a history costume, and a cruel one when a
-  wrong answer is final. Events, causes and consequences are what the stop is
-  about: who moved the palace, why three emperors had no altar, what was done
-  with the foundation that was dug up. A date is fine as *context* in the
-  prompt; it is a poor thing to make the answer.
+- **Story checks are retryable.** The app shuffles answer positions and selects
+  up to three questions per attempt. A perfect attempt earns the stamp.
+  For revised banks use five questions each on history, place and meaning,
+  four distinct choices, one unambiguous answer and a verbatim bilingual
+  excerpt. Use `buildStory` in `data/story.ts` to share evidence with narration.
+- **Prefer understanding to trivia.** Ask about events, causes and consequences
+  rather than making visitors memorize isolated dates or measurements.
 - **Every heritage claim goes in `sources`.** Write the text from the sources,
   not the sources from the text. Inventing a plausible citation to make a
   paragraph look researched is worse than shipping it uncited.

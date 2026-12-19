@@ -1,16 +1,42 @@
 import assert from "node:assert/strict";
 
 import { routes } from "../data/routes";
+import { daiNoiHue } from "../data/routes/dai-noi-hue";
 import { ngoMon } from "../data/routes/ngo-mon";
 import { drawAttempt } from "../lib/storyCheck";
 import { validateBank } from "./quiz-validation";
 
-const bank = validateBank(ngoMon.quiz, ngoMon.story);
-assert.equal(bank.length, 15);
-for (const fact of ngoMon.facts) {
-  assert.ok(fact.sources?.length);
-  for (const source of fact.sources) assert.ok(source.url && ngoMon.sources.includes(source));
+const reviewed = routes.flatMap((route) => route.stops).filter((stop) =>
+  stop.quiz.some((question) => question.category !== undefined)
+);
+assert.equal(daiNoiHue.stops.length, 8);
+assert.equal(new Set(daiNoiHue.stops.map((stop) => stop.id)).size, 8);
+daiNoiHue.stops.forEach((stop, index) => {
+  assert.equal(stop.order, index + 1);
+  assert.ok(reviewed.includes(stop), stop.id);
+  assert.equal(stop.facts.length, 3, stop.id);
+});
+for (const stop of reviewed) {
+  assert.ok(stop.sources.length, stop.id);
+  for (const source of stop.sources) {
+    assert.ok(source.publisher?.trim() && source.title.trim() && source.url, stop.id);
+    const url = new URL(source.url);
+    assert.equal(url.protocol, "https:");
+    assert.doesNotMatch(url.hostname, /(^|\.)(archive\.org|wikipedia\.org)$/i);
+    assert.notEqual(url.pathname, "/", "Link to the publication, not the homepage");
+  }
+  const bank = validateBank(stop.quiz, stop.story);
+  assert.equal(bank.length, 15);
+  for (const category of ["history", "place", "meaning"]) {
+    assert.equal(bank.filter((q) => q.category === category).length, 5);
+  }
+  for (const fact of stop.facts) {
+    assert.ok(fact.sources?.length);
+    for (const source of fact.sources) assert.ok(source.url && stop.sources.includes(source));
+  }
 }
+
+const bank = ngoMon.quiz;
 for (const invalid of [
   { evidence: { vi: "Không có trong bài", en: "Not in this story" } },
   { correctIndex: -1 },
@@ -35,7 +61,7 @@ for (const stop of routes.flatMap((route) => route.stops)) {
       assert.ok(q.options[q.correctIndex]);
       assert.equal(q.options[q.correctIndex], source.options[source.correctIndex]);
     }
-    if (stop === ngoMon) {
+    if (reviewed.includes(stop)) {
       assert.equal(new Set(questions.map((q) => q.category)).size, 3);
       assert.ok(questions.every((q) => !history.slice(-3).includes(q.id)));
       assert.equal(attempt.history.length, Math.min(15, (i + 1) * 3));

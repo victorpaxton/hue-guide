@@ -1,22 +1,7 @@
-import type { Localized, QuizQuestion, Source, Stop } from "@/types/heritage";
+import type { Localized, QuizQuestion, Stop } from "@/types/heritage";
 
-const pair = (vi: string, en: string): Localized => ({ vi, en });
-
-const heritage: Source = {
-  publisher: "Cục Di sản Văn hóa",
-  title: "Cục Di sản Văn hóa — Quần thể kiến trúc Cố đô Huế",
-  url: "https://dsvh.gov.vn/di-tich-lich-su-va-kien-truc-nghe-thuat-quan-the-kien-truc-co-do-hue-2944",
-};
-const archives: Source = {
-  publisher: "Cục Văn thư và Lưu trữ Nhà nước",
-  title: "Cục Văn thư và Lưu trữ Nhà nước — Điện Thái Hòa, cung điện một thuở vàng son",
-  url: "https://luutru.gov.vn/cong-bo-gioi-thieu-tai-lieu/dien-thai-hoa-cung-dien-mot-thuo-vang-son.htm",
-};
-const newspaper: Source = {
-  publisher: "Báo Nhân Dân",
-  title: "Nhân Dân — August 30, 1945: King Bao Dai abdicates",
-  url: "https://en.nhandan.vn/august-30-1945-king-bao-dai-abdicates-post152325.html",
-};
+import { archives, heritage, newspaper } from "../dai-noi-sources";
+import { buildStory, pair } from "../story";
 
 // Each question points to the passage heard in both languages, not a paraphrase.
 const passages = {
@@ -92,21 +77,7 @@ const passages = {
   ),
 };
 
-function story(lang: keyof Localized) {
-  return Object.values(passages).map((paragraph) => paragraph[lang]).join("\n\n");
-}
-
-// Author the correct option first. The attempt builder shuffles all four.
-function question(
-  category: NonNullable<QuizQuestion["category"]>,
-  passage: keyof typeof passages,
-  prompt: Localized,
-  options: [Localized, Localized, Localized, Localized],
-  why: Localized
-): QuizQuestion {
-  const evidence = passages[passage];
-  return { id: `ngo-mon-${passage}`, category, prompt, options, correctIndex: 0, why, evidence, hint: evidence };
-}
+const { story, question } = buildStory("ngo-mon", passages);
 
 const palace = pair("Điện Thái Hòa", "Thái Hòa Palace");
 const pavilion = pair("Lầu Ngũ Phụng", "Ngũ Phụng Pavilion");
@@ -166,7 +137,7 @@ export const ngoMon: Stop = {
   order: 1,
   name: pair("Ngọ Môn", "Ngọ Môn (Meridian Gate)"),
   summary: pair("Cổng chính phía Nam của Hoàng thành, nơi vua Bảo Đại thoái vị năm 1945.", "The main southern gate of the Imperial City, where Emperor Bảo Đại abdicated in 1945."),
-  story: pair(story("vi"), story("en")),
+  story,
   facts: [
     {
       label: pair("Một vạn binh lính", "Ten thousand soldiers"),

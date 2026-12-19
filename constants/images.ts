@@ -105,8 +105,8 @@ export function getStopPhoto(stopId: string): AssetSource | undefined {
  * text-to-speech, which is the same path every un-recorded stop already uses.
  */
 export function getStopAudio(stopId: string, lang: "vi" | "en"): AssetSource | undefined {
-  // The existing downloaded files predate the revised bilingual script.
-  if (stopId === "dai-noi-hue.ngo-mon") return undefined;
   const { routeId, slug } = split(stopId);
+  // All eight Đại Nội scripts changed. Ignore older cached recordings until replaced.
+  if (routeId === "dai-noi-hue") return undefined;
   return localUri(routeId, rel.audio(slug, lang));
 }

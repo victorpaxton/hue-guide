@@ -100,8 +100,13 @@ where the bar starts: every screen inside `(tabs)` must pad its scroll view with
 
 ## Content rules
 
-`data/route.ts` is the single source of truth for heritage content, and the
-boundary of what the app may claim.
+`data/routes/` is the single source of truth for heritage content. For every
+new or rewritten stop, follow the **Visitor-facing sources** policy in
+`data/routes/AUTHORING.md`. Open and read the exact live publication before
+citing it. Prefer Huế city and national authorities. Do not publish archive
+mirrors, tourism blogs, commercial tours, Wikipedia or unverified links.
+If a source fails, replace it or remove the unsupported claim and dependent
+questions in both languages; never invent a citation.
 
 - Every heritage claim must be traceable to that stop's `sources`. Every
   destination is now cited heritage content — the unsourced Bách Khoa test
