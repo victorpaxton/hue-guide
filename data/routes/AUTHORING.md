@@ -46,9 +46,14 @@ Apply this policy to each new or revised stop. Older entries are not precedents.
    live Huế Monuments Conservation Centre articles, the Ministry of Culture,
    national museums and UNESCO. Historical records published by a live archive
    institution are welcome. Do not use Wayback Machine snapshots or mirror links.
-3. **Supplement selectively.** Use Nhân Dân, Vietnam News Agency, institutional
-   exhibitions (credit the publishing institution), or peer-reviewed scholarship
-   for specific claims. Do not cite Wikipedia, travel blogs or commercial tours.
+3. **Use news only to find leads.** Do not cite general reporting (e.g. Dân trí,
+   Thanh Niên, Tuổi Trẻ), state news outlets or wire services. Republication on
+   Vietnam.vn or a government domain does not change the original source.
+   Follow references to primary records, scholarly editions, museum catalogues,
+   institutional exhibitions, conservation reports or peer-reviewed research.
+   Read and cite the underlying work directly. Check the document, not just the
+   domain: a decision establishes what was approved, not that work was completed.
+   Do not cite Wikipedia, travel blogs or commercial tours.
 4. **Check both languages.** Verify dates, numbers, spatial descriptions and
    ceremonies against the precise passages. Do not silently resolve conflicting
    accounts or turn a conjecture into a quiz answer. Omit unsupported details.
@@ -160,7 +165,8 @@ silently satisfy the other.
   looking straight at the evidence that contradicts you.
 - **Story checks are retryable.** The app shuffles answer positions and selects
   up to three questions per attempt. A perfect attempt earns the stamp.
-  For revised banks use five questions each on history, place and meaning,
+  For revised banks aim for five questions each on history, place and meaning.
+  Keep categories balanced with at least two each for varied retries. Use
   four distinct choices, one unambiguous answer and a verbatim bilingual
   excerpt. Use `buildStory` in `data/story.ts` to share evidence with narration.
 - **Prefer understanding to trivia.** Ask about events, causes and consequences

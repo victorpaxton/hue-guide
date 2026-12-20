@@ -1,67 +1,38 @@
 import type { Source } from "@/types/heritage";
 
-export const treasures: Source = {
-  publisher: "Cục Di sản văn hóa",
-  title: "Cục Di sản văn hóa — Bảo vật quốc gia (44, 180)",
-  url: "https://dsvh.gov.vn/bao-vat-quoc-gia-1758",
+export const inscriptions: Source = {
+  publisher: "Tạp chí Sông Hương",
+  title: "Phan Hứa Thụy — Chùa Thiên Mụ qua một số bài văn bia",
+  url: "https://tapchisonghuong.com.vn/tin-tuc/p2/c15/n6714/Chua-Thien-Mu-qua-mot-so-bai-van-bia.html",
 };
 
-export const conservation: Source = {
-  publisher: "Báo Điện tử Chính phủ",
-  title: "Báo Điện tử Chính phủ — Gần 100 triệu đồng tu bổ, phục hồi chùa Thiên Mụ",
-  url: "https://baochinhphu.vn/gan-100-trieu-dong-tu-bo-phuc-hoi-chua-thien-mu-10219168.htm",
-};
-
-export const grounds: Source = {
-  publisher: "Giáo dục và Thời đại",
-  title: "Giáo dục và Thời đại — Kiến trúc độc đáo của ngôi chùa cổ hơn 400 năm tuổi ở xứ Huế",
-  url: "https://giaoducthoidai.vn/kien-truc-doc-dao-cua-ngoi-chua-co-hon-400-nam-tuoi-o-xu-hue-post672442.html",
+export const temple: Source = {
+  publisher: "Tạp chí Sông Hương",
+  title: "Minh Đức Triều Tâm Ảnh — Chùa Linh Mụ một miền tâm thức và tình cảm của người dân Huế",
+  url: "https://tapchisonghuong.com.vn/tin-tuc/p2/c15/n3135/Chua-Linh-Mu-mot-mien-tam-thuc-va-tinh-cam-cua-nguoi-dan-Hue.html",
 };
 
 export const bell: Source = {
-  publisher: "VTC News · Vietnam.vn",
-  title: "VTC News — Mục sở thị bảo vật quốc gia trong đệ nhất cổ tự ở cố đô Huế",
-  url: "https://www.vietnam.vn/muc-so-thi-bao-vat-quoc-gia-trong-de-nhat-co-tu-o-co-do-hue",
+  publisher: "Bảo tàng Cổ vật Cung đình Huế",
+  title: "Đại Hồng Chung chùa Thiên Mụ",
+  url: "https://hueworldheritage.org.vn/tabid/48/language/vi-VN/Default.aspx/tid/Dai-Hong-Chung-chua-Thien-Mu.html/pid/2687/cid/126",
 };
 
-export const sketch: Source = {
-  publisher: "Thanh Niên",
-  title: "Thanh Niên — Góc ký họa: Chùa Thiên Mụ",
-  url: "https://thanhnien.vn/goc-ky-hoa-chua-thien-mu-185240323211700744.htm",
+export const stele: Source = {
+  publisher: "Bảo tàng Cổ vật Cung đình Huế",
+  title: "Bia “Ngự kiến Thiên Mụ Tự” của chúa Nguyễn Phúc Chu",
+  url: "https://hueworldheritage.org.vn/tabid/48/language/vi-VN/Default.aspx/tid/Bia-%e2%80%9cNgu-kien-Thien-Mu-Tu%e2%80%9d-cua-chua-Nguyen-Phuc-Chu.html/pid/507/cid/126",
 };
 
-export const legend: Source = {
-  publisher: "Thanh Niên",
-  title: "Thanh Niên — Truyền thuyết chùa Thiên Mụ - thủ thuật chính trị của chúa Nguyễn Hoàng?",
-  url: "https://thanhnien.vn/truyen-thuyet-chua-thien-mu-thu-thuat-chinh-tri-cua-chua-nguyen-hoang-1851397138.htm",
+export const archives: Source = {
+  publisher: "Trung tâm Lưu trữ quốc gia IV",
+  title: "Hòa thượng Thích Quảng Đức tự thiêu – Góc nhìn từ hồ sơ lưu trữ",
+  url: "https://mocban.vn/hoa-thuong-thich-quang-duc-tu-thieu-goc-nhin-tu-ho-so-luu-tru/",
 };
 
-export const gate: Source = {
-  publisher: "Dân trí",
-  title: "Dân trí — “Bí ẩn” bức tranh rồng bị che khuất trên cổng chùa Thiên Mụ ở cố đô Huế",
-  url: "https://dantri.com.vn/van-hoa/bi-an-buc-tranh-rong-bi-che-khuat-tren-cong-chua-thien-mu-o-co-do-hue-20211012172158163.htm",
-};
-
-export const austin: Source = {
-  publisher: "Tuổi Trẻ",
-  title: "Tuổi Trẻ — Chiếc xe đưa Bồ tát Thích Quảng Đức đến nơi vị pháp thiêu thân",
-  url: "https://tuoitre.vn/ngam-chiec-xe-bao-vat-dua-bo-tat-thich-quang-duc-den-diem-vi-phap-thieu-than-20250508162811404.htm",
-};
-
-export const display: Source = {
-  publisher: "VietNamNet · Vietnam.vn",
-  title: "VietNamNet — Chiếc xe đưa Bồ tát Thích Quảng Đức đến nơi vị pháp thiêu thân",
-  url: "https://www.vietnam.vn/chiec-xe-dua-bo-tat-thich-quang-duc-den-noi-vi-phap-thieu-than",
-};
-
-export const life: Source = {
-  publisher: "Giác Ngộ",
-  title: "Giác Ngộ — Thừa Thiên Huế: Tưởng niệm 30 năm Đại lão Hòa thượng Thích Đôn Hậu viên tịch",
-  url: "https://giacngo.vn/thua-thien-hue-tuong-niem-30-nam-dai-lao-hoa-thuong-thich-don-hau-vien-tich-post61618.html",
-};
-
-export const memorial: Source = {
-  publisher: "Giác Ngộ",
-  title: "Giác Ngộ — Huế: Lễ tưởng niệm húy nhật Đại lão Hòa thượng Thích Đôn Hậu tại chùa Thiên Mụ",
-  url: "https://giacngo.vn/hue-le-tuong-niem-huy-nhat-dai-lao-hoa-thuong-thich-don-hau-tai-chua-thien-mu-post75507.html",
+// Site directory for locating and identifying displays, not historical provenance.
+export const guide: Source = {
+  publisher: "Khám Phá Huế (HueCIT)",
+  title: "Thanh Thi — Chùa Thiên Mụ",
+  url: "https://khamphahue.com.vn/Du-lich/Chi-tiet/tid/Chua-Thien-Mu.html/pid/7243/cid/165",
 };

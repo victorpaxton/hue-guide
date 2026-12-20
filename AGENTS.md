@@ -103,8 +103,10 @@ where the bar starts: every screen inside `(tabs)` must pad its scroll view with
 `data/routes/` is the single source of truth for heritage content. For every
 new or rewritten stop, follow the **Visitor-facing sources** policy in
 `data/routes/AUTHORING.md`. Open and read the exact live publication before
-citing it. Prefer Huế city and national authorities. Do not publish archive
-mirrors, tourism blogs, commercial tours, Wikipedia or unverified links.
+citing it. Use primary records, heritage institutions and scholarly research for
+history. General news (including state media and republications) is a lead,
+not a citation. Do not publish archive mirrors, tourism blogs, commercial
+tours, Wikipedia or unverified links.
 If a source fails, replace it or remove the unsupported claim and dependent
 questions in both languages; never invent a citation.
 

@@ -1,6 +1,6 @@
 import type { Localized, QuizQuestion, Stop } from "@/types/heritage";
 
-import { archives, heritage, newspaper } from "../dai-noi-sources";
+import { archives, gate as gateSource, heritage } from "../dai-noi-sources";
 import { buildStory, pair } from "../story";
 
 // Each question points to the passage heard in both languages, not a paraphrase.
@@ -55,12 +55,12 @@ const passages = {
     "But one ceremony at Ngọ Môn was very different from all those that came before. It was the abdication of Bảo Đại, the last emperor of the Nguyễn dynasty."
   ),
   decree: pair(
-    "Vào lúc bốn giờ chiều ngày 30 tháng 8 năm 1945, trước sự chứng kiến của hàng vạn người dân, vua Bảo Đại mặc triều phục và đọc Chiếu thoái vị.",
-    "At four in the afternoon on August 30, 1945, before tens of thousands of people, Bảo Đại stood in his imperial robes and read out his decree of abdication."
+    "Ngày 30 tháng 8 năm 1945, vua Bảo Đại lên lầu Ngũ Phụng đọc Chiếu thoái vị trước sự chứng kiến của hàng vạn người.",
+    "On August 30, 1945, Bảo Đại read his abdication decree from Ngũ Phụng Pavilion before tens of thousands of people."
   ),
   transfer: pair(
-    "Nhà vua bày tỏ nguyện vọng được trở thành một người dân của nước Việt Nam độc lập, đồng thời trao lại ấn vàng và thanh kiếm của triều đình cho ông Trần Huy Liệu, trưởng đoàn đại biểu của Chính phủ lâm thời.",
-    "He expressed his wish to become a citizen of an independent Vietnam. He then handed the imperial gold seal and sword to Trần Huy Liệu, who headed the delegation of the Provisional Government."
+    "Cũng tại đây, vua Bảo Đại trao ấn và kiếm của triều đình cho Chính phủ lâm thời. Nếu bạn vừa đi qua lối cổng bên dưới, hãy nhìn lên lầu một lần nữa để hình dung nơi diễn ra cuộc chuyển giao.",
+    "Here Bảo Đại handed the imperial seal and sword to the Provisional Government. If you’ve just passed through the gateway below, look up again to picture where that handover took place."
   ),
   flag: pair(
     "Trong buổi lễ ấy, lá cờ của chế độ quân chủ được hạ xuống, nhường chỗ cho lá cờ đỏ sao vàng.",
@@ -97,7 +97,7 @@ const quiz: QuizQuestion[] = [
   question("history", "troops", pair("Theo Đại Nam thực lục, triều đình đã huy động lực lượng nào cho các công trình này?", "Which group did the imperial chronicles say the court mobilized for these projects?"),
     [pair("Binh lính", "Soldiers"), pair("Thương nhân", "Merchants"), pair("Học trò", "Students"), pair("Quan văn", "Civil officials")],
     pair("Một vạn binh lính được điều động cho cả nhóm công trình, không riêng Ngọ Môn.", "The ten thousand soldiers worked on the combined projects, not just the gate.")),
-  question("history", "decree", pair("Chiều ngày 30 tháng 8 năm 1945, vua Bảo Đại đọc văn bản nào?", "What did Bảo Đại read aloud on August 30, 1945?"),
+  question("history", "decree", pair("Ngày 30 tháng 8 năm 1945, vua Bảo Đại đọc văn bản nào?", "What did Bảo Đại read aloud on August 30, 1945?"),
     [pair("Chiếu thoái vị", "His abdication decree"), pair("Chiếu lên ngôi", "An accession decree"), pair("Lịch năm mới", "The new calendar"), pair("Lệnh xây dựng", "A construction order")],
     pair("Nhà vua đọc Chiếu thoái vị trước hàng vạn người dân.", "Tens of thousands heard the emperor read his abdication decree.")),
   question("history", "flag", pair("Lá cờ nào được kéo lên trong lễ thoái vị?", "Which flag went up during the abdication?"),
@@ -122,8 +122,8 @@ const quiz: QuizQuestion[] = [
     [pair("Lễ thoái vị", "An abdication"), coronation, review, calendar],
     pair("Thoái vị nghĩa là từ bỏ ngôi vua.", "To abdicate is to give up the throne.")),
   question("meaning", "transfer", pair("Vua Bảo Đại trao những vật gì cho đại diện Chính phủ lâm thời?", "What did Bảo Đại hand to the Provisional Government’s representative?"),
-    [pair("Ấn vàng và thanh kiếm", "The gold seal and sword"), pair("Ấn vàng và triều phục", "The gold seal and robes"), pair("Thanh kiếm và lá cờ", "The sword and flag"), pair("Triều phục và lá cờ", "The robes and flag")],
-    pair("Ông Trần Huy Liệu nhận ấn vàng và thanh kiếm của triều đình.", "Trần Huy Liệu received the imperial gold seal and sword.")),
+    [pair("Ấn và thanh kiếm", "The seal and sword"), pair("Ấn vàng và triều phục", "The gold seal and robes"), pair("Thanh kiếm và lá cờ", "The sword and flag"), pair("Triều phục và lá cờ", "The robes and flag")],
+    pair("Bảo Đại trao ấn và kiếm cho Chính phủ lâm thời.", "Bảo Đại handed the seal and sword to the Provisional Government.")),
   question("meaning", "ending", pair("Lễ thoái vị năm 1945 đánh dấu sự kết thúc của điều gì?", "What came to an end with the 1945 abdication?"),
     [pair("Chế độ quân chủ ở Việt Nam", "The monarchy in Vietnam"), pair("Việc xây dựng Ngọ Môn", "Construction of Ngọ Môn"), pair("Việc dời điện Thái Hòa", "Relocation of Thái Hòa Palace"), pair("Triều vua Minh Mạng", "Minh Mạng’s reign")],
     pair("Sự kiện khép lại chế độ quân chủ, không chỉ một triều vua.", "The ceremony ended the monarchy, not just one reign.")),
@@ -147,12 +147,12 @@ export const ngoMon: Stop = {
     {
       label: pair("112 năm lịch sử", "112 years of history"),
       value: pair("Từ năm xây dựng Ngọ Môn (1833) đến năm vua Bảo Đại thoái vị (1945) là 112 năm.", "The year of Bảo Đại’s abdication (1945) came 112 years after the year Ngọ Môn was built (1833)."),
-      sources: [heritage, newspaper],
+      sources: [heritage, gateSource],
     },
     {
       label: pair("Chiếu thoái vị", "The abdication decree"),
-      value: pair("Chiếu thoái vị được viết ngày 25 tháng 8 năm 1945, năm ngày trước khi vua Bảo Đại đọc tại Ngọ Môn.", "The decree was written on August 25, 1945, five days before Bảo Đại read it at Ngọ Môn."),
-      sources: [newspaper],
+      value: pair("Ngày 30 tháng 8 năm 1945, vua Bảo Đại đọc Chiếu thoái vị trên lầu Ngũ Phụng.", "On August 30, 1945, Bảo Đại read his abdication decree from Ngũ Phụng Pavilion."),
+      sources: [gateSource],
     },
   ],
   suggestedQuestions: [quiz[0].prompt, quiz[7].prompt, quiz[13].prompt],
@@ -160,5 +160,5 @@ export const ngoMon: Stop = {
   coords: { latitude: 16.4676928, longitude: 107.5791741 },
   coordsVerified: false,
   triggerRadiusM: 35,
-  sources: [heritage, archives, newspaper],
+  sources: [heritage, archives, gateSource],
 };

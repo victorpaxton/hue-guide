@@ -7,11 +7,6 @@ const study: Source = {
   title: "Tạp chí Sông Hương — Đài Chiến sĩ trận vong - một kiến trúc nghệ thuật bên bờ sông Hương",
   url: "https://tapchisonghuong.com.vn/tap-chi/c371/n25392/Dai-Chie-n-si-tran-vong-mot-kien-truc-nghe-thuat-ben-bo-song-Huong.html",
 };
-const report: Source = {
-  publisher: "Thanh Niên",
-  title: "Thanh Niên — Trùng tu Bia Quốc học Huế",
-  url: "https://thanhnien.vn/trung-tu-bia-quoc-hoc-hue-185607994.htm",
-};
 
 const { story, question } = buildStory("bia-quoc-hoc", {
   site: pair(
@@ -153,12 +148,12 @@ export const biaQuocHoc: Stop = {
     {
       label: pair("Hai bình phong", "Two screens"),
       value: pair("Trường có bình phong Long Mã riêng. Đài bên sông tưởng niệm người mất trong Thế chiến thứ nhất.", "The school has its own Long Mã screen. The riverside memorial commemorates the First World War dead."),
-      sources: [study, report],
+      sources: [study],
     },
     {
       label: pair("Đồ án đoạt giải", "The winning design"),
       value: pair("Giáo viên hội họa Tôn Thất Sa của Trường Bá Công thắng cuộc thi thiết kế.", "Tôn Thất Sa, a drawing teacher at Bá Công, won the design competition."),
-      sources: [study, report],
+      sources: [study],
     },
     {
       label: pair("Hai mặt đài", "Two faces"),
@@ -175,5 +170,5 @@ export const biaQuocHoc: Stop = {
   coords: { latitude: 16.460945, longitude: 107.582534 },
   coordsVerified: false,
   triggerRadiusM: 30,
-  sources: [study, report],
+  sources: [study],
 };
