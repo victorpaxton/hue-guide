@@ -142,6 +142,7 @@ export default function StopScreen() {
           key={stop.id + lang}
           lang={lang}
           story={t(stop.story, lang)}
+          citations={stop.storyCitations}
           onCollapse={() => scroll.current?.scrollTo({ y: storyTop.current, animated: true })}
         />
       </View>

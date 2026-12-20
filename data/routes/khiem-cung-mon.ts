@@ -1,32 +1,35 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex } from "../tu-duc-sources";
 
-const { story, question } = buildStory("khiem-cung-mon", {
+const { story, storyCitations, question } = buildStory("khiem-cung-mon", {
   steps: pair(
     "Từ hồ Lưu Khiêm, mời bạn nhìn lên phía Khiêm Cung Môn. Trước khi ngắm tầng trên, hãy bắt đầu ở chân cổng. Ba dãy tam cấp bằng đá thanh dẫn lên lối vào. Hãy thử lần theo những đường bậc đá bằng mắt, từ dưới lên trên.",
     "From Lưu Khiêm Lake, look up towards Khiêm Cung Gate. Before looking at the upper floor, start at the foot of the gate. Three flights of stone steps lead up to the entrance. Trace their lines with your eyes from bottom to top."
   ),
-  gate: pair(
-    "Nhìn từ đây, bạn có thể hiểu vì sao Trung tâm Bảo tồn Di tích Cố đô Huế mô tả cổng có dáng một vọng lâu. Công trình có hai tầng, đối diện với khoảng hồ rộng phía trước. Nếu đi lên, bạn nhớ dừng ở một chỗ an toàn để nhìn ngược lại về phía hồ.",
-    "From here you can see why the Huế Monuments Conservation Centre compares the gate to a lookout tower. Its two storeys face the wide expanse of lake. If you go up, stop somewhere safe to look back towards the water."
+  gate: cited(
+    "Với hai tầng nhìn ra khoảng hồ rộng, Khiêm Cung Môn có dáng một vọng lâu.[] Nếu đi lên, bạn nhớ chọn chỗ đứng an toàn rồi nhìn ngược ra hồ để thấy con đường vừa qua từ một góc khác.",
+    "With its two storeys facing the broad lake, Khiêm Cung Gate resembles a lookout tower.[] If you go up, choose a safe place to look back over the water and see the route you just walked from another angle.",
+    complex
   ),
   work: pair(
     "Nếu trở lại đây khi vua Tự Đức còn sống và muốn biết nơi ông làm việc, cái tên cần nhớ là điện Hòa Khiêm. Chúng ta vừa đi qua hồ sen và chỗ ngồi làm thơ. Ngay trong khu nghỉ ngơi ấy, nhà vua vẫn dành riêng một ngôi điện cho công việc.",
     "If we could visit in Tự Đức’s lifetime and ask where he worked, the name to remember would be Hòa Khiêm Hall. We’ve just come from the lotus lake and the pavilion where he wrote poetry. Here in the same retreat he had a hall for work."
   ),
-  change: pair(
-    "Sau khi vua qua đời, Hòa Khiêm trở thành nơi thờ vua Tự Đức và Hoàng hậu Lệ Thiên Anh. Cùng một ngôi điện, nhưng nếu đọc danh sách công trình ở hai thời điểm khác nhau, bạn có thể gặp hai lời giới thiệu khác hẳn nhau.",
-    "After his death, Hòa Khiêm became a place of worship dedicated to Tự Đức and Empress Lệ Thiên Anh. Look up the same hall at two different moments in its history and you might find quite different descriptions."
+  change: cited(
+    "Sau khi vua qua đời, Hòa Khiêm trở thành nơi thờ vua Tự Đức và Hoàng hậu Lệ Thiên Anh. Cùng một ngôi điện, nhưng nếu đọc danh sách công trình ở hai thời điểm khác nhau, bạn có thể gặp hai lời giới thiệu khác hẳn nhau.[]",
+    "After his death, Hòa Khiêm became a place of worship dedicated to Tự Đức and Empress Lệ Thiên Anh. Look up the same hall at two different moments in its history and you might find quite different descriptions.[]",
+    complex
   ),
   layout: pair(
     "Hai bên điện Hòa Khiêm có Pháp Khiêm Vu và Lễ Khiêm Vu dành cho các quan văn võ theo hầu. Bạn hãy hình dung mình đi tiếp theo đường giữa, qua khỏi Hòa Khiêm để đến ngôi điện phía sau.",
     "On either side of Hòa Khiêm stood Pháp Khiêm Vu and Lễ Khiêm Vu for the attending civil and military officials. Picture continuing straight past Hòa Khiêm to the hall behind it."
   ),
-  rest: pair(
-    "Còn nơi nhà vua nghỉ ngơi lại là điện Lương Khiêm. Về sau, điện này dùng để thờ bà Từ Dũ, mẹ vua Tự Đức. Hai tên điện chỉ khác nhau ở tiếng đầu, Hòa và Lương, nhưng lại giúp ta nhớ đến những thành viên khác nhau trong gia đình.",
-    "For rest the emperor used another hall, Lương Khiêm. Later it was dedicated to his mother, Từ Dũ. The names of the two halls differ only in the first syllable, Hòa and Lương, but lead us to different members of the family."
+  rest: cited(
+    "Còn nơi nhà vua nghỉ ngơi lại là điện Lương Khiêm. Về sau, điện này dùng để thờ bà Từ Dũ, mẹ vua Tự Đức. Hai tên điện chỉ khác nhau ở tiếng đầu, Hòa và Lương, nhưng lại giúp ta nhớ đến những thành viên khác nhau trong gia đình.[]",
+    "For rest the emperor used another hall, Lương Khiêm. Later it was dedicated to his mother, Từ Dũ. The names of the two halls differ only in the first syllable, Hòa and Lương, but lead us to different members of the family.[]",
+    complex
   ),
   storage: pair(
     "Lấy điện Lương Khiêm làm mốc, bạn sẽ dễ nhớ hai tòa nhà bên cạnh. Bên phải là Ôn Khiêm Đường, nơi cất đồ ngự dụng. Còn bên trái, vua dành một không gian cho những buổi diễn. Đó là nhà hát Minh Khiêm, điểm dừng tiếp theo của chúng ta.",
@@ -67,6 +70,7 @@ export const khiemCungMon: Stop = {
   name: pair("Khiêm Cung Môn", "Khiêm Cung Gate"),
   summary: pair("Qua cổng hai tầng, tìm nơi vua làm việc và nơi ông nghỉ.", "Beyond the two-storey gate, find where the emperor worked and rested."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Vọng lâu", "Tower"),

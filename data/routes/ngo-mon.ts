@@ -1,7 +1,7 @@
 import type { Localized, QuizQuestion, Stop } from "@/types/heritage";
 
 import { archives, gate as gateSource, heritage } from "../dai-noi-sources";
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 
 // Each question points to the passage heard in both languages, not a paraphrase.
 const passages = {
@@ -17,9 +17,10 @@ const passages = {
     "Để hiểu rõ hơn về vị trí của Ngọ Môn, trước hết chúng ta hãy cùng tìm hiểu cách người xưa tổ chức kinh đô Huế.",
     "To understand where Ngọ Môn fits into the old capital, it helps to picture the layout of Huế."
   ),
-  city: pair(
-    "Kinh thành Huế nằm bên bờ Bắc sông Hương, quay mặt về hướng Nam. Bên trong hệ thống thành lũy ấy là Hoàng thành, nơi tập trung nhiều công trình phục vụ các hoạt động của triều đình. Sâu hơn nữa là Tử Cấm Thành, khu vực dành cho đời sống sinh hoạt của nhà vua và hoàng gia.",
-    "The Citadel of Huế stands on the north bank of the Perfume River, facing south. Within its walls lies the Imperial City, with the buildings where the court conducted its affairs. Further inside is the Forbidden Purple City, the private living quarters of the emperor and his family."
+  city: cited(
+    "Kinh thành Huế nằm bên bờ Bắc sông Hương, quay mặt về hướng Nam. Bên trong hệ thống thành lũy ấy là Hoàng thành, nơi tập trung nhiều công trình phục vụ các hoạt động của triều đình. Sâu hơn nữa là Tử Cấm Thành, khu vực dành cho đời sống sinh hoạt của nhà vua và hoàng gia.[]",
+    "The Citadel of Huế stands on the north bank of the Perfume River, facing south. Within its walls lies the Imperial City, with the buildings where the court conducted its affairs. Further inside is the Forbidden Purple City, the private living quarters of the emperor and his family.[]",
+    heritage
   ),
   entrance: pair("Ngọ Môn chính là lối vào chính từ phía Nam của Hoàng thành.", "Ngọ Môn is the main entrance to the Imperial City from the south."),
   building: pair(
@@ -30,9 +31,10 @@ const passages = {
     "Cũng trong năm ấy, vua Minh Mạng cho xây dựng Đại Cung Môn và di chuyển điện Thái Hòa về phía Nam, với quy mô rộng lớn hơn trước.",
     "That same year, Minh Mạng ordered the construction of Đại Cung Môn, the Great Palace Gate, and had Thái Hòa Palace moved further south and rebuilt on a larger scale."
   ),
-  troops: pair(
-    "Một chi tiết thú vị được ghi lại trong bộ sử Đại Nam thực lục là triều đình đã huy động tới một vạn binh lính, tức khoảng mười nghìn người, để tham gia xây dựng các công trình này. Con số ấy phần nào giúp chúng ta hình dung được quy mô của công việc kiến thiết Hoàng thành dưới thời vua Minh Mạng.",
-    "The imperial chronicles, Đại Nam thực lục, record a striking detail. The court called up ten thousand soldiers to work on these projects. That figure gives us a sense of the scale of construction in the Imperial City under Minh Mạng."
+  troops: cited(
+    "Đại Nam thực lục ghi rằng triều đình huy động tới một vạn binh lính cho cả đợt xây dựng.[] Khi đi từ cổng này qua điện Thái Hòa rồi đến Đại Cung Môn, bạn sẽ có dịp hình dung quy mô công việc ấy.",
+    "The imperial chronicle Đại Nam thực lục records that the court called up ten thousand soldiers for the whole project.[] As you walk from this gate past Thái Hòa Palace to Đại Cung Môn, you’ll get a sense of the scale of the undertaking.",
+    archives
   ),
   pavilion: pair(
     "Bây giờ, bạn hãy hướng mắt lên phía trên cổng. Công trình mà bạn đang nhìn thấy có tên gọi là lầu Ngũ Phụng. Đây là một phần quan trọng trong tổng thể kiến trúc Ngọ Môn, nơi gắn liền với những hoạt động nghi lễ của triều đình.",
@@ -54,9 +56,10 @@ const passages = {
     "Thế nhưng, có một buổi lễ diễn ra tại Ngọ Môn mang ý nghĩa rất khác với những nghi lễ trước đó. Đó là lễ thoái vị của vua Bảo Đại, vị hoàng đế cuối cùng của triều Nguyễn.",
     "But one ceremony at Ngọ Môn was very different from all those that came before. It was the abdication of Bảo Đại, the last emperor of the Nguyễn dynasty."
   ),
-  decree: pair(
-    "Ngày 30 tháng 8 năm 1945, vua Bảo Đại lên lầu Ngũ Phụng đọc Chiếu thoái vị trước sự chứng kiến của hàng vạn người.",
-    "On August 30, 1945, Bảo Đại read his abdication decree from Ngũ Phụng Pavilion before tens of thousands of people."
+  decree: cited(
+    "Ngày 30 tháng 8 năm 1945, vua Bảo Đại lên lầu Ngũ Phụng đọc Chiếu thoái vị trước sự chứng kiến của hàng vạn người.[]",
+    "On August 30, 1945, Bảo Đại read his abdication decree from Ngũ Phụng Pavilion before tens of thousands of people.[]",
+    gateSource
   ),
   transfer: pair(
     "Cũng tại đây, vua Bảo Đại trao ấn và kiếm của triều đình cho Chính phủ lâm thời. Nếu bạn vừa đi qua lối cổng bên dưới, hãy nhìn lên lầu một lần nữa để hình dung nơi diễn ra cuộc chuyển giao.",
@@ -77,7 +80,7 @@ const passages = {
   ),
 };
 
-const { story, question } = buildStory("ngo-mon", passages);
+const { story, storyCitations, question } = buildStory("ngo-mon", passages);
 
 const palace = pair("Điện Thái Hòa", "Thái Hòa Palace");
 const pavilion = pair("Lầu Ngũ Phụng", "Ngũ Phụng Pavilion");
@@ -138,6 +141,7 @@ export const ngoMon: Stop = {
   name: pair("Ngọ Môn", "Ngọ Môn (Meridian Gate)"),
   summary: pair("Cổng chính phía Nam của Hoàng thành, nơi vua Bảo Đại thoái vị năm 1945.", "The main southern gate of the Imperial City, where Emperor Bảo Đại abdicated in 1945."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Một vạn binh lính", "Ten thousand soldiers"),

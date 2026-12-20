@@ -1,28 +1,31 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, centre, study } from "../minh-mang-sources";
 
-const { story, question } = buildStory("mm-hien-duc-mon", {
+const { story, storyCitations, question } = buildStory("mm-hien-duc-mon", {
   gate: pair(
     "Mời bạn dừng trước Hiển Đức Môn. Từ Đại Hồng Môn đến đây, ta đã đi qua sân chầu và nhà bia. Cánh cổng trước mặt bạn đánh dấu một khoảng không gian khác, khu tẩm điện. Phía trên cổng còn có một vọng lâu.",
     "Pause before Hiển Đức Gate. Since Đại Hồng Gate we’ve passed the ceremonial court and the stele pavilion. This gateway marks the beginning of a different space, the worship precinct. Above the gate is a lookout pavilion."
   ),
-  shape: pair(
-    "Nếu có thể nhìn từ trên cao, bạn sẽ thấy một vòng tường hình vuông bao lấy khu này. Trần Đức Anh Sơn giải thích hình vuông ấy theo quan niệm trời tròn, đất vuông. Trong cách đọc này, bốn cạnh tường gợi hình ảnh mặt đất.",
-    "From above you would see a square enclosure around this precinct. Trần Đức Anh Sơn interprets it through the traditional image of a round sky and a square earth. In this reading the four sides of the wall stand for the earth."
+  shape: cited(
+    "Nhìn từ trên cao, bạn sẽ thấy một vòng tường vuông bao quanh khu tẩm điện. Với Trần Đức Anh Sơn, bốn cạnh tường gợi hình ảnh mặt đất trong quan niệm trời tròn, đất vuông.[]",
+    "From above, a square wall encloses the worship precinct. To Trần Đức Anh Sơn, those four sides evoke the earth in the traditional idea of a round sky and a square earth.[]",
+    centre
   ),
   royals: pair(
     "Ở giữa là điện Sùng Ân. Nơi đây thờ bài vị của vua Minh Mạng và bà Tá Thiên Nhân Hoàng hậu. Bạn có nhớ ở nhà bia chúng ta vừa nghe lời người con viết về cha không? Đến đây, câu chuyện của gia đình được kể qua hai bài vị cùng thờ trong điện.",
     "At the centre stands Sùng Ân Hall. It houses the memorial tablets of Minh Mạng and Empress Tá Thiên Nhân. At the stele pavilion we heard about a son writing of his father. Here the family story takes the form of two memorial tablets honoured in the same hall."
   ),
-  bays: pair(
-    "Mời bạn nhìn ngôi điện theo chiều ngang. Mai Khắc Ứng mô tả hai nếp nhà nối nhau: tiền điện bảy gian, chính điện năm gian. Nếu chỉ nhìn mặt trước, bạn sẽ dễ bỏ qua sự thay đổi số gian từ trước ra sau.",
-    "Look across the width of the hall. Mai Khắc Ứng describes two connected buildings: a front hall with seven bays and a main hall with five. From the façade alone it’s easy to miss that change in width from front to back."
+  bays: cited(
+    "Mời bạn nhìn ngôi điện theo chiều ngang. Mai Khắc Ứng mô tả hai nếp nhà nối nhau: tiền điện bảy gian, chính điện năm gian. Nếu chỉ nhìn mặt trước, bạn sẽ dễ bỏ qua sự thay đổi số gian từ trước ra sau.[]",
+    "Look across the width of the hall. Mai Khắc Ứng describes two connected buildings: a front hall with seven bays and a main hall with five. From the façade alone it’s easy to miss that change in width from front to back.[]",
+    study
   ),
-  record: pair(
-    "Mộc bản Đại Nam thực lục ghi chép việc xây Hiếu Lăng dưới triều Thiệu Trị còn cho ta một cách nhìn khác. Lấy điện Sùng Ân làm tâm, phía trước có nhà ở hai bên đông và tây, phía sau cũng có hai viện tương ứng.",
-    "The woodblocks of the imperial chronicle Đại Nam thực lục offer another view in their account of work under Thiệu Trị. Take Sùng Ân as the centre. Buildings stood to the east and west in front of it, with a corresponding pair behind."
+  record: cited(
+    "Mộc bản Đại Nam thực lục ghi chép việc xây Hiếu Lăng dưới triều Thiệu Trị còn cho ta một cách nhìn khác. Lấy điện Sùng Ân làm tâm, phía trước có nhà ở hai bên đông và tây, phía sau cũng có hai viện tương ứng.[]",
+    "The woodblocks of the imperial chronicle Đại Nam thực lục offer another view in their account of work under Thiệu Trị. Take Sùng Ân as the centre. Buildings stood to the east and west in front of it, with a corresponding pair behind.[]",
+    archives
   ),
   exit: pair(
     "Hãy nối hai cổng với nhau bằng một đường tưởng tượng qua giữa điện. Hiển Đức Môn mở đầu, Hoằng Trạch Môn khép lại khu thờ tự. Qua cổng sau, đường trục vẫn tiếp tục, nhưng thay cho sân và tường, bạn sẽ gặp mặt nước và những cây cầu.",
@@ -63,6 +66,7 @@ export const hienDucMon: Stop = {
   name: pair("Hiển Đức Môn và điện Sùng Ân", "Hiển Đức Gate and Sùng Ân Hall"),
   summary: pair("Hai cổng, một ngôi điện và những cặp nhà đối xứng quanh sân.", "Two gates frame a hall and pairs of buildings around its courtyards."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Bài vị", "Memorial tablets"),

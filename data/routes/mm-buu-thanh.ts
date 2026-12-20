@@ -1,32 +1,36 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, centre, study } from "../minh-mang-sources";
 
-const { story, question } = buildStory("mm-buu-thanh", {
-  steps: pair(
-    "Từ đầu cầu phía Bửu Thành, nếu thuận tiện, bạn có thể nhìn theo những bậc cấp đi lên. Trung tâm Bảo tồn Di tích Cố đô Huế ghi nhận có ba mươi ba bậc từ phía cầu đến nơi an nghỉ của nhà vua. Không cần lên hết các bậc để nghe câu chuyện cuối cùng này.",
-    "From the Bửu Thành end of the bridge, look up the steps if it’s comfortable to do so. The conservation centre counts thirty-three steps on the approach from the bridge to the emperor’s resting place. You don’t need to climb them all to hear this last story."
+const { story, storyCitations, question } = buildStory("mm-buu-thanh", {
+  steps: cited(
+    "Nếu thuận tiện, từ đầu cầu phía Bửu Thành bạn hãy nhìn theo ba mươi ba bậc cấp dẫn lên nơi an nghỉ của nhà vua.[] Bạn không cần lên hết những bậc ấy để nghe câu chuyện cuối cùng này.",
+    "If it’s comfortable, look from the Bửu Thành end of the bridge up the thirty-three steps towards the emperor’s resting place.[] You don’t have to climb them to hear this last story.",
+    centre
   ),
-  wall: pair(
-    "Bạn còn nhớ vòng tường vuông quanh điện Sùng Ân không? Đến Bửu Thành, hình khép kín quanh đồi mộ là một đường tròn. Theo khảo tả của Mai Khắc Ứng, chu vi vòng thành này là hai trăm bảy mươi mét. Đỉnh đồi nằm trên chính đường Thần đạo mà ta đã theo từ cổng vào.",
-    "Remember the square wall around Sùng Ân Hall? Here the burial hill is enclosed by a circle. Mai Khắc Ứng gives the circumference of this wall as two hundred and seventy metres. The summit lies on the central axis we’ve followed from the entrance."
+  wall: cited(
+    "Bạn còn nhớ vòng tường vuông quanh điện Sùng Ân không? Đến Bửu Thành, hình khép kín quanh đồi mộ là một đường tròn. Theo khảo tả của Mai Khắc Ứng, chu vi vòng thành này là hai trăm bảy mươi mét. Đỉnh đồi nằm trên chính đường Thần đạo mà ta đã theo từ cổng vào.[]",
+    "Remember the square wall around Sùng Ân Hall? Here the burial hill is enclosed by a circle. Mai Khắc Ứng gives the circumference of this wall as two hundred and seventy metres. The summit lies on the central axis we’ve followed from the entrance.[]",
+    study
   ),
   burial: pair(
     "Người chọn đất và duyệt họa đồ không sống đến ngày hoàn thành công trình. Vua Minh Mạng mất đầu năm 1841. Cũng trong năm ấy, dưới triều Thiệu Trị, nhà vua được an táng ở Hiếu Lăng.",
     "The emperor who chose the site and approved the plans did not live to see the work completed. Minh Mạng died early in 1841. Later that year, during Thiệu Trị’s reign, he was buried at Hiếu Lăng."
   ),
-  finish: pair(
-    "Phải đến đầu năm 1843, theo Trần Đức Anh Sơn, việc xây lăng mới hoàn tất. Và câu chuyện về công việc ở đây vẫn còn một đoạn nữa. Tư liệu Trung tâm Lưu trữ quốc gia IV giới thiệu ghi rằng năm 1844, Thiệu Trị lại giao Tạ Quang Cự và Hà Duy Phiên tu bổ Hiếu Lăng.",
-    "Trần Đức Anh Sơn dates completion of the tomb to early 1843. The record of work here continues beyond that point. National Archives Centre IV notes that in 1844 Thiệu Trị assigned Tạ Quang Cự and Hà Duy Phiên to carry out repairs at Hiếu Lăng."
+  finish: cited(
+    "Theo Trần Đức Anh Sơn, việc xây lăng kéo dài đến đầu năm 1843 mới hoàn tất.[] Dù vậy, đến năm 1844, Thiệu Trị vẫn giao Tạ Quang Cự và Hà Duy Phiên tu bổ Hiếu Lăng.[]",
+    "Trần Đức Anh Sơn dates the completion of the tomb to early 1843.[] Work didn’t end there, though: in 1844 Thiệu Trị assigned Tạ Quang Cự and Hà Duy Phiên to carry out repairs at Hiếu Lăng.[]",
+    centre, archives
   ),
   time: pair(
     "Vậy nếu có người hỏi lăng được hoàn thành trước hay sau khi vua được an táng, bạn đã có thể phân biệt hai mốc ấy. Khi nhà vua được đưa qua Đại Hồng Môn, công việc xây dựng ở khu lăng vẫn chưa kết thúc.",
     "So if someone asks whether the emperor was buried before or after construction ended, you can separate the two dates. When his coffin passed through Đại Hồng Gate, work on the grounds was still under way."
   ),
-  image: pair(
-    "Để khép lại, mời bạn hình dung toàn bộ đường đi như hình một người nằm nghỉ. Trong cách ví của Trần Đức Anh Sơn, núi Kim Phụng là chỗ gối đầu, hai nửa hồ Trừng Minh như hai cánh tay buông xuôi, chân duỗi về phía ngã ba sông. Bạn vừa đi dọc theo dáng người ấy từ phía chân lên đầu. Cảm ơn bạn đã cùng tôi đi qua Hiếu Lăng.",
-    "To end our walk, picture the whole site as a reclining figure. In Trần Đức Anh Sơn’s comparison, Kim Phụng Mountain supports the head, the two halves of Trừng Minh Lake form relaxed arms, and the feet stretch towards the river junction. You’ve just walked along that figure from feet towards head. Thank you for joining me at Hiếu Lăng."
+  image: cited(
+    "Để khép lại, mời bạn hình dung toàn bộ đường đi như hình một người nằm nghỉ. Trong cách ví của Trần Đức Anh Sơn, núi Kim Phụng là chỗ gối đầu, hai nửa hồ Trừng Minh như hai cánh tay buông xuôi, chân duỗi về phía ngã ba sông. Bạn vừa đi dọc theo dáng người ấy từ phía chân lên đầu. Cảm ơn bạn đã cùng tôi đi qua Hiếu Lăng.[]",
+    "To end our walk, picture the whole site as a reclining figure. In Trần Đức Anh Sơn’s comparison, Kim Phụng Mountain supports the head, the two halves of Trừng Minh Lake form relaxed arms, and the feet stretch towards the river junction. You’ve just walked along that figure from feet towards head. Thank you for joining me at Hiếu Lăng.[]",
+    centre
   ),
 });
 
@@ -63,6 +67,7 @@ export const buuThanh: Stop = {
   name: pair("Bửu Thành", "Bửu Thành Enclosure"),
   summary: pair("Vòng tường tròn khép lại hành trình từ Đại Hồng Môn.", "The circular enclosure at the end of the walk from Đại Hồng Gate."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Vòng thành", "Enclosure"),

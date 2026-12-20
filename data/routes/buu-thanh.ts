@@ -1,32 +1,35 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex, cyark, stele } from "../tu-duc-sources";
 
-const { story, question } = buildStory("buu-thanh", {
+const { story, storyCitations, question } = buildStory("buu-thanh", {
   lake: pair(
     "Từ Bi Đình đến Bửu Thành, mời bạn nhớ lại hai trụ biểu và khoảng nước cong như vầng trăng non sau nhà bia. Hồ này có tên là Tiểu Khiêm. Chúng ta đã rời hồ Lưu Khiêm với hai nhà tạ và đảo Tịnh Khiêm từ trước khi vào khu tẩm điện.",
     "On the way from the stele pavilion to Bửu Thành, recall the two pillars and the curve of water like a young moon beyond the pavilion. This is Tiểu Khiêm Lake. We left Lưu Khiêm Lake, with its two pavilions and island, before entering the palace precinct."
   ),
-  water: pair(
-    "Hồ Tiểu Khiêm hứng nước mưa. Theo cách lý giải của Trung tâm Bảo tồn Di tích Cố đô Huế, nước hồ mang ý nghĩa gột rửa lỗi lầm cho linh hồn nhà vua. Bạn thử đặt hình ảnh ấy cạnh lời tự nhận lỗi của vua trong bài ký vừa nghe. Một bên là lời viết trên đá, bên kia là một cách hiểu về cảnh quan.",
-    "Tiểu Khiêm collects rainwater. The Huế Monuments Conservation Centre interprets the water as symbolically washing away the emperor’s faults after death. Think of that image alongside his admission of mistakes in the inscription. One is a statement carved in stone, the other an interpretation of the landscape."
+  water: cited(
+    "Hồ Tiểu Khiêm hứng nước mưa, nhưng mặt nước ấy còn có thể gợi một cách hiểu khác: gột rửa lỗi lầm cho linh hồn nhà vua.[] Đặt hình ảnh đó cạnh lời tự nhận lỗi trong bài ký vừa nghe, bạn sẽ thấy một bên là lời vua khắc trên đá, còn bên kia là cách diễn giải cảnh quan.",
+    "Tiểu Khiêm collects rainwater, but the water can also be read as a symbol of washing away the emperor’s faults after death.[] Set that image beside his admission of mistakes: one is the emperor’s account carved in stone, the other an interpretation of the landscape.",
+    complex
   ),
-  enclosure: pair(
-    "Bên trong Bửu Thành là công trình bằng đá mà Trung tâm mô tả là nơi yên nghỉ của vua. Từ không gian thu lại quanh công trình ấy, giờ bạn hãy thử mở rộng tầm nhìn ra cả thung lũng.",
-    "Inside Bửu Thành is the stone structure the centre describes as the emperor’s resting place. From this enclosed space, imagine widening your view to take in the whole valley."
+  enclosure: cited(
+    "Bên trong Bửu Thành là công trình bằng đá được mô tả là nơi yên nghỉ của vua.[] Từ khoảng không gian khép kín ấy, giờ bạn hãy thử mở rộng tầm nhìn ra cả thung lũng.",
+    "Inside Bửu Thành is a stone structure described as the emperor’s resting place.[] From this enclosed space, imagine widening your view to take in the whole valley.",
+    complex
   ),
   hills: pair(
     "Trong cách gọi của người xưa về thế đất của cả khu lăng, núi Giáng Khiêm ở phía trước, còn núi Dương Xuân ở phía sau. Bạn không cần nhận ra từng ngọn núi từ chỗ đứng. Điều đáng chú ý là cách người ta đưa cả những gì ngoài vòng thành vào bố cục bên trong.",
     "In the traditional description of the wider site, Giáng Khiêm Hill lies in front and Dương Xuân Hill behind. You don’t need to identify each hill from here. Notice how the plan takes account of land beyond the enclosing wall."
   ),
   terms: pair(
-    "Bạn có thể gặp hai chữ tiền án và hậu chẩm trong sách giới thiệu lăng. Tiền án giống như tấm bình phong phía trước. Hậu chẩm là chỗ tựa phía sau. Hai ngọn núi vừa kể giữ hai vai trò ấy.",
-    "You may come across the terms tiền án and hậu chẩm in descriptions of the tomb. The first is like a screen in front. The second is a support at the back. Those are the roles assigned to the two hills."
+    "Hai ngọn núi giữ hai vai trò trong thế đất: Giáng Khiêm là tiền án, như tấm bình phong phía trước, còn Dương Xuân là hậu chẩm, như chỗ tựa phía sau.",
+    "The two hills play different roles: Giáng Khiêm is the tiền án, like a screen in front, while Dương Xuân is the hậu chẩm, like a support behind."
   ),
-  account: pair(
-    "Trong bài Khiêm Cung Ký soạn năm 1871, chính Tự Đức cũng mời người đọc hình dung một tầm nhìn từ trên cao. Ông nhắc đến đàn Nam Giao phía trước và chùa Linh Mụ phía sau. Đó là cách ông đặt nơi yên nghỉ của mình trong mối liên hệ với những nơi khác ở Huế, chứ không phải chỉ dẫn rằng từ đây bạn có thể trông thấy tất cả.",
-    "In the Khiêm Cung Ký, written in 1871, Tự Đức himself invites the reader to imagine a view from high ground. He names the Nam Giao altar in front and Linh Mụ Pagoda behind. This is how he related his resting place to other sites in Huế, not a promise that you can see them all from here."
+  account: cited(
+    "Trong bài Khiêm Cung Ký soạn năm 1871, chính Tự Đức cũng mời người đọc hình dung một tầm nhìn từ trên cao. Ông nhắc đến đàn Nam Giao phía trước và chùa Linh Mụ phía sau. Đó là cách ông đặt nơi yên nghỉ của mình trong mối liên hệ với những nơi khác ở Huế, chứ không phải chỉ dẫn rằng từ đây bạn có thể trông thấy tất cả.[]",
+    "In the Khiêm Cung Ký, written in 1871, Tự Đức himself invites the reader to imagine a view from high ground. He names the Nam Giao altar in front and Linh Mụ Pagoda behind. This is how he related his resting place to other sites in Huế, not a promise that you can see them all from here.[]",
+    stele
   ),
   death: pair(
     "Vua Tự Đức mất năm 1883. Từ đó, nơi ông từng lui tới dưới tên Khiêm Cung mang tên Khiêm Lăng. Khu điện từng đón nhà vua và đoàn tùy tùng trở thành nơi thờ phụng.",
@@ -67,6 +70,7 @@ export const buuThanh: Stop = {
   name: pair("Bửu Thành", "Bửu Thành Enclosure"),
   summary: pair("Phân biệt hai hồ nước và nghe cách vua Tự Đức tả thế đất quanh lăng.", "Distinguish the two lakes and hear how Tự Đức described the wider landscape."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Trăng non", "Crescent"),

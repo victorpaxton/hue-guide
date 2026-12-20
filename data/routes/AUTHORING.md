@@ -33,6 +33,21 @@ Per **stop** — this is the list to fill in on site:
 | Photo | Optional but the card looks unfinished without one. |
 | Sources | Required for all heritage claims. See the policy below. |
 
+### Write for the ear
+
+Use `cited(vi, en, source)` from `data/story.ts` for an inline reference.
+Put `[]` immediately after the claim or sentence it supports in each
+language. For two citations, use two markers in the same source order.
+Reuse the exact objects in the stop's `sources` list. The reader sees a
+clickable publisher credit in brackets; speech, duration estimates and
+quiz excerpts use the plain text without the citation.
+
+Keep publishing institutions out of the spoken prose unless they took
+part in the story. Name a relevant author or publication when it helps
+distinguish an interpretation, a legend or a primary account from fact.
+Read paragraphs aloud in both languages: connect related thoughts and
+give a short sentence room to land instead of stacking several in a row.
+
 ### Visitor-facing sources
 
 Apply this policy to each new or revised stop. Older entries are not precedents.

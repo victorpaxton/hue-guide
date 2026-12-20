@@ -7,6 +7,7 @@ import { langTuDuc } from "../data/routes/lang-tu-duc";
 import { leLoiHue } from "../data/routes/le-loi-hue";
 import { ngoMon } from "../data/routes/ngo-mon";
 import { thienMuHue } from "../data/routes/thien-mu-hue";
+import { buildStory, cited, pair } from "../data/story";
 import { drawAttempt } from "../lib/storyCheck";
 import { validateBank } from "./quiz-validation";
 import { acceptedSource } from "./source-policy";
@@ -46,6 +47,16 @@ for (const stop of reviewed) {
     assert.doesNotMatch(url.hostname, /(^|\.)(archive\.org|wikipedia\.org)$/i);
     assert.notEqual(url.pathname, "/", "Link to the publication, not the homepage");
   }
+  const citations = stop.storyCitations ?? [];
+  assert.ok(citations.length, `${stop.id}: no inline story references`);
+  for (const [index, citation] of citations.entries()) {
+    assert.ok(citation.source.url && stop.sources.includes(citation.source), stop.id);
+    for (const lang of ["vi", "en"] as const) {
+      assert.ok(citation.offset[lang] > 0 && citation.offset[lang] <= stop.story[lang].length, stop.id);
+      assert.ok(citation.offset[lang] >= (citations[index - 1]?.offset[lang] ?? 0), stop.id);
+      assert.ok(!stop.story[lang].includes("[]"), stop.id);
+    }
+  }
   const bank = validateBank(stop.quiz, stop.story);
   const perCategory = bank.length / 3;
   assert.ok(perCategory >= 2, stop.id);
@@ -57,6 +68,21 @@ for (const stop of reviewed) {
     for (const source of fact.sources) assert.ok(source.url && stop.sources.includes(source));
   }
 }
+
+const firstSource = ngoMon.sources[0];
+const secondSource = ngoMon.sources[1];
+const fixture = buildStory("fixture", {
+  opening: pair("Mở đầu.", "Opening."),
+  claim: cited("Một câu.[] Tiếp theo.[]", "A sentence.[] Then another.[]", firstSource, secondSource),
+});
+assert.deepEqual(fixture.story, pair("Mở đầu.\n\nMột câu. Tiếp theo.", "Opening.\n\nA sentence. Then another."));
+assert.deepEqual(fixture.storyCitations, [
+  { source: firstSource, offset: { vi: "Mở đầu.\n\nMột câu.".length, en: "Opening.\n\nA sentence.".length } },
+  { source: secondSource, offset: { vi: fixture.story.vi.length, en: fixture.story.en.length } },
+]);
+const excerpt = fixture.question("history", "claim", pair("?", "?"), [pair("1", "1"), pair("2", "2"), pair("3", "3"), pair("4", "4")], pair("!", "!"));
+assert.deepEqual(excerpt.evidence, pair("Một câu. Tiếp theo.", "A sentence. Then another."));
+assert.throws(() => cited("Một câu.[]", "A sentence.", firstSource));
 
 const bank = ngoMon.quiz;
 for (const invalid of [

@@ -1,36 +1,40 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { school, sculpture } from "../le-loi-sources";
 
-const { story, question } = buildStory("hai-ba-trung", {
+const { story, storyCitations, question } = buildStory("hai-ba-trung", {
   intro: pair(
     "Mời bạn dừng trên vỉa hè, chừa lối ra vào cho học sinh. Tấm biển trước mặt bạn mang tên Hai Bà Trưng. Nhưng trong hồ sơ về buổi lễ khởi đầu ngôi trường này, bạn sẽ gặp một tên khác, trường nữ học Đồng Khánh.",
     "Stay on the pavement and leave the entrance clear for students. The school bears the name Hai Bà Trưng. In the records of the ceremony that marked its beginnings, though, you’ll find another name: Đồng Khánh girls’ school."
   ),
-  stone: pair(
-    "Ngày 15 tháng 7 năm 1917, vua Khải Định và Toàn quyền Đông Dương Albert Sarraut có mặt tại lễ đặt viên đá đầu tiên. Hãy để ý, đây là ngày đặt đá xây trường. Từ viên đá đầu tiên đến một mái trường còn là cả một quãng thời gian.",
-    "On 15 July 1917, Emperor Khải Định and Governor-General Albert Sarraut attended the laying of the foundation stone. Notice what the date marks. There was still some way to go from that first stone to a finished school."
+  stone: cited(
+    "Ngày 15 tháng 7 năm 1917, vua Khải Định và Toàn quyền Đông Dương Albert Sarraut có mặt tại lễ đặt viên đá đầu tiên. Hãy để ý, đây là ngày đặt đá xây trường. Từ viên đá đầu tiên đến một mái trường còn là cả một quãng thời gian.[]",
+    "On 15 July 1917, Emperor Khải Định and Governor-General Albert Sarraut attended the laying of the foundation stone. Notice what the date marks. There was still some way to go from that first stone to a finished school.[]",
+    school
   ),
-  archive: pair(
-    "Chúng ta biết đến buổi lễ qua một tờ biểu văn đặt viên đá thứ nhất. Trung tâm Lưu trữ quốc gia IV giới thiệu văn bản này trong hồ sơ 4491 thuộc phông Khâm sứ Trung Kỳ. Tư liệu cho ta biết cả giờ làm lễ, năm giờ chiều, trên khu đất bên bờ nam sông Hương.",
-    "One way to revisit that afternoon is through a formal document prepared for the laying of the first stone. National Archives Centre IV presents it in file 4491 of the records of the Resident Superior of Annam. The account even gives the hour of the ceremony: five in the afternoon, on the south bank of the Perfume River."
+  archive: cited(
+    "Tờ biểu văn đặt viên đá đầu tiên, lưu trong hồ sơ 4491 của Khâm sứ Trung Kỳ, cho ta biết cả giờ làm lễ: năm giờ chiều, trên khu đất bên bờ nam sông Hương.[]",
+    "The foundation document, preserved in file 4491 of the Resident Superior of Annam, gives even the hour of the ceremony: five in the afternoon, on the south bank of the Perfume River.[]",
+    school
   ),
   name: pair(
     "Có lẽ bạn thắc mắc vì sao vị vua chủ trì là Khải Định mà trường lại mang tên Đồng Khánh. Đồng Khánh là niên hiệu của cha vua Khải Định. Như vậy, hai tên vua trong câu chuyện về buổi lễ gợi ra hai thế hệ của cùng một gia đình.",
     "Why was the school called Đồng Khánh when Khải Định presided? Đồng Khánh was the reign name of Khải Định’s father. The two imperial names in the story of this ceremony belong to two generations of one family."
   ),
-  plan: pair(
-    "Từ viên đá đầu tiên, mời bạn hình dung ngôi trường qua bản mô tả kiến trúc ban đầu. Hai dãy nhà chính có hai tầng và chạy song song. Giữa hai dãy có nhà chơi và hành lang có mái che. Bạn thử lần theo đường đi của một nữ sinh từ lớp học bên này sang dãy nhà bên kia.",
-    "From that first stone, picture the school as described in the account of its early architecture. Two main blocks, each two storeys high, ran parallel. A recreation space and covered corridors linked them. Trace the route a pupil could take from a classroom on one side to the opposite block."
+  plan: cited(
+    "Từ viên đá đầu tiên, bạn hãy hình dung hai dãy nhà hai tầng chạy song song, nối với nhau bằng nhà chơi và hành lang có mái che.[] Nếu là một nữ sinh khi ấy, bạn có thể lần theo hành lang từ lớp học bên này sang dãy nhà bên kia.",
+    "From that first stone, picture two parallel, two-storey blocks linked by a recreation space and covered corridors.[] As a pupil, you could have followed those corridors from a classroom to the opposite block.",
+    school
   ),
   rooms: pair(
     "Đi hết hành lang trong trí tưởng tượng, ta còn có thể tìm thấy phòng nhạc, phòng vẽ, phòng thí nghiệm và cả phòng nữ công gia chánh. Các phòng học có cửa sổ lớn để đón ánh sáng tự nhiên. Phía sau trường là sân vận động.",
     "Along that imaginary walk you could look for rooms for music, drawing and domestic skills, as well as a laboratory. Large classroom windows admitted daylight. Behind the school was a sports ground."
   ),
-  artist: pair(
-    "Trong số những người từng học sau cánh cổng này có một cái tên bạn vừa nghe trên đường Lê Lợi. Đó là nhà điêu khắc Điềm Phùng Thị. Ở điểm dừng trước ta gặp bà qua tác phẩm, còn ở đây ta gặp bà với tư cách một cựu nữ sinh.",
-    "Among the pupils here was someone you just met on Lê Lợi Street: the sculptor Điềm Phùng Thị. At our previous stop we approached her through her work. Here we remember her as a former pupil."
+  artist: cited(
+    "Trong số những người từng học sau cánh cổng này có một cái tên bạn vừa nghe trên đường Lê Lợi. Đó là nhà điêu khắc Điềm Phùng Thị. Ở điểm dừng trước ta gặp bà qua tác phẩm, còn ở đây ta gặp bà với tư cách một cựu nữ sinh.[]",
+    "Among the pupils here was someone you just met on Lê Lợi Street: the sculptor Điềm Phùng Thị. At our previous stop we approached her through her work. Here we remember her as a former pupil.[]",
+    sculpture
   ),
   end: pair(
     "Về sau trường mang tên Trưng Trắc rồi Hai Bà Trưng và đón cả nam sinh. Khi nhìn lại tên trường hôm nay, bạn đã có thể nối ba tên gọi ấy với cùng một địa chỉ.",
@@ -46,7 +50,7 @@ const quiz: QuizQuestion[] = [
   question("meaning", "archive",
     pair("Văn bản nào gắn với buổi lễ?", "Which document relates to the ceremony?"),
     [pair("Biểu văn đặt đá", "A foundation stone document"), pair("Học bạ", "A school report"), pair("Thời khóa biểu", "A timetable"), pair("Đề thi", "An exam paper")],
-    pair("Trung tâm Lưu trữ quốc gia IV giới thiệu biểu văn đặt đá trong hồ sơ 4491.", "National Archives Centre IV presents the foundation document in file 4491.")),
+    pair("Biểu văn đặt đá nằm trong hồ sơ 4491 của Khâm sứ Trung Kỳ.", "The foundation document is in file 4491 of the Resident Superior of Annam.")),
   question("meaning", "name",
     pair("Tên Đồng Khánh gắn với ai trong gia đình vua Khải Định?", "Whose reign name was Đồng Khánh in Khải Định’s family?"),
     [pair("Cha", "His father"), pair("Con", "His son"), pair("Em", "His younger brother"), pair("Ông ngoại", "His maternal grandfather")],
@@ -71,10 +75,11 @@ export const haiBaTrung: Stop = {
   name: pair("Trường THPT Hai Bà Trưng", "Hai Bà Trưng High School"),
   summary: pair("Tờ biểu văn đặt đá và câu chuyện trường nữ học Đồng Khánh.", "A foundation document and the story of Đồng Khánh girls’ school."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Tư liệu", "Record"),
-      value: pair("Trung tâm Lưu trữ quốc gia IV giới thiệu biểu văn đặt đá trong hồ sơ 4491.", "National Archives Centre IV presents the foundation document in file 4491."),
+      value: pair("Biểu văn đặt đá nằm trong hồ sơ 4491 của Khâm sứ Trung Kỳ.", "The foundation document is in file 4491 of the Resident Superior of Annam."),
       sources: [school],
     },
     {

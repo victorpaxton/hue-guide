@@ -1,20 +1,22 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { motifs, pavilion, register, urns } from "../dai-noi-sources";
 
-const { story, question } = buildStory("hien-lam-cac-cuu-dinh", {
+const { story, storyCitations, question } = buildStory("hien-lam-cac-cuu-dinh", {
   columns: pair(
     "Mời bạn nhìn từ sân Thế Miếu lên Hiển Lâm Các. Tòa gác có ba tầng, nhưng bạn thử hình dung một cây cột gỗ đi suốt từ dưới lên trên, không dừng ở sàn tầng hai. Trong số hai mươi bốn cột gỗ đỡ tòa gác, có bốn cây như thế.",
     "Look up from the temple courtyard at Hiển Lâm Pavilion. There are three storeys, but picture a wooden column rising straight through them without stopping at the second floor. Four of the twenty-four columns supporting the pavilion do just that."
   ),
-  memory: pair(
-    "Hiển Lâm Các được xây từ năm 1821 đến năm 1822 để ghi nhớ công trạng các vua Nguyễn. Trung tâm Bảo tồn Di tích Cố đô Huế giải thích ý nghĩa của tòa gác qua những buổi lễ: theo quan niệm xưa, các vua hiển linh ở đây để chứng giám lòng hiếu thảo của con cháu.",
-    "Built in 1821–1822, Hiển Lâm Pavilion commemorates the deeds of the Nguyễn emperors. The conservation centre explains its meaning in terms of ceremony: the emperors were believed to return here in spirit to witness their descendants’ devotion."
+  memory: cited(
+    "Được xây từ năm 1821 đến năm 1822 để ghi nhớ công trạng các vua Nguyễn, Hiển Lâm Các còn gắn với một cách hiểu về các buổi lễ ở đây: theo quan niệm xưa, các vua hiển linh tại tòa gác để chứng giám lòng hiếu thảo của con cháu.[]",
+    "Built in 1821–1822 to commemorate the deeds of the Nguyễn emperors, Hiển Lâm Pavilion also had a place in how people understood the ceremonies here: the emperors were believed to return in spirit to witness their descendants’ devotion.[]",
+    pavilion
   ),
-  casting: pair(
-    "Bây giờ, mời bạn nhìn về phía chín chiếc đỉnh đồng trong sân Thế Miếu. Cửu nghĩa là chín. Cả bộ Cửu Đỉnh được đúc theo lệnh vua Minh Mạng, bắt đầu từ năm 1835 và hoàn thành vào năm 1837.",
-    "Now turn towards the bronze urns in the temple courtyard. Their Vietnamese name is Cửu Đỉnh. Cửu means nine. Emperor Minh Mạng ordered the set to be cast. Work began in 1835 and ended in 1837."
+  casting: cited(
+    "Từ tòa gác, bạn hãy nhìn sang chín chiếc đỉnh đồng trong sân Thế Miếu. Chữ Cửu trong tên Cửu Đỉnh nghĩa là chín, và cả bộ được đúc theo lệnh vua Minh Mạng từ năm 1835 đến năm 1837.[]",
+    "From the pavilion, turn towards the nine bronze urns in the temple courtyard. Cửu means nine, and the set was cast on Minh Mạng’s orders between 1835 and 1837.[]",
+    urns
   ),
   chronology: pair(
     "Như vậy, khi công việc đúc đỉnh bắt đầu, Hiển Lâm Các đã hiện diện ở đây hơn mười năm.",
@@ -24,21 +26,24 @@ const { story, question } = buildStory("hien-lam-cac-cuu-dinh", {
     "Bây giờ, hãy để mắt đến những mảng hình nổi trên thân đỉnh. Mỗi chiếc có mười bảy hình, ngoài ra còn có tên đỉnh đúc nổi. Tính cả chín đỉnh, có tất cả một trăm sáu mươi hai mảng đúc nổi gồm hình và chữ.",
     "Now look at the raised panels on the body of the urn. Each bears seventeen images as well as its name in relief. Across the nine urns, that makes a total of 162 relief panels combining images and inscriptions."
   ),
-  sun: pair(
-    "Bạn có thể bắt đầu với Cao đỉnh. Hãy thử tìm hình mặt trời. Cũng trên chiếc đỉnh này, người thợ đã thể hiện cả Biển Đông, một con hổ, một quả mít và hạt thóc tẻ. Có lẽ khi nghe nói đến báu vật của triều đình, ít ai nghĩ mình sẽ gặp ở đây một thứ quả gần gũi như quả mít.",
-    "You might start with Cao Urn. See if you can find the sun. On this same urn, the craftspeople depicted the East Sea, a tiger, a jackfruit and grains of ordinary rice. A familiar fruit like the jackfruit might not be the first thing you’d expect to find on an imperial treasure."
+  sun: cited(
+    "Bạn có thể bắt đầu với Cao đỉnh. Hãy thử tìm hình mặt trời. Cũng trên chiếc đỉnh này, người thợ đã thể hiện cả Biển Đông, một con hổ, một quả mít và hạt thóc tẻ. Có lẽ khi nghe nói đến báu vật của triều đình, ít ai nghĩ mình sẽ gặp ở đây một thứ quả gần gũi như quả mít.[]",
+    "You might start with Cao Urn. See if you can find the sun. On this same urn, the craftspeople depicted the East Sea, a tiger, a jackfruit and grains of ordinary rice. A familiar fruit like the jackfruit might not be the first thing you’d expect to find on an imperial treasure.[]",
+    motifs
   ),
-  moon: pair(
-    "Sang Nhân đỉnh, thay cho mặt trời là mặt trăng. Nếu muốn tìm một hình ảnh của Huế, bạn hãy thử tìm núi Ngự Bình và sông Hương. Cả hai đều có mặt trên Nhân đỉnh, cùng với hoa sen, chim công và hạt thóc nếp.",
-    "On Nhân Urn, the moon takes the place of the sun. For a glimpse of Huế itself, look for Ngự Bình Mountain and the Perfume River. Both appear on Nhân Urn, along with a lotus, a peacock and grains of sticky rice."
+  moon: cited(
+    "Sang Nhân đỉnh, thay cho mặt trời là mặt trăng. Nếu muốn tìm một hình ảnh của Huế, bạn hãy thử tìm núi Ngự Bình và sông Hương. Cả hai đều có mặt trên Nhân đỉnh, cùng với hoa sen, chim công và hạt thóc nếp.[]",
+    "On Nhân Urn, the moon takes the place of the sun. For a glimpse of Huế itself, look for Ngự Bình Mountain and the Perfume River. Both appear on Nhân Urn, along with a lotus, a peacock and grains of sticky rice.[]",
+    motifs
   ),
   record: pair(
     "Từ một hạt thóc đến cả một vùng biển, những hình ảnh ấy giúp chúng ta tìm hiểu người xưa đã chọn những gì để kể về đất nước mình. Đó cũng là lý do Cửu Đỉnh thường được ví như một bộ bách khoa thư bằng đồng về thiên nhiên và đời sống ở Việt Nam nửa đầu thế kỷ mười chín.",
     "From a single grain of rice to an entire sea, these images show what people chose to record about their country. That’s why the urns are often compared to a bronze encyclopaedia of nature and life in Vietnam in the first half of the nineteenth century."
   ),
-  register: pair(
-    "Đến năm 2024, chính những bản đúc nổi trên chín chiếc đỉnh đồng được ghi danh vào Danh mục Di sản tư liệu khu vực châu Á – Thái Bình Dương thuộc Chương trình Ký ức Thế giới của UNESCO.",
-    "In 2024, the bas-reliefs on the nine bronze urns were inscribed on the Asia-Pacific Regional Register of UNESCO’s Memory of the World Programme."
+  register: cited(
+    "Đến năm 2024, chính những bản đúc nổi trên chín chiếc đỉnh đồng được ghi danh vào Danh mục Di sản tư liệu khu vực châu Á – Thái Bình Dương thuộc Chương trình Ký ức Thế giới của UNESCO.[]",
+    "In 2024, the bas-reliefs on the nine bronze urns were inscribed on the Asia-Pacific Regional Register of UNESCO’s Memory of the World Programme.[]",
+    register
   ),
   end: pair(
     "Nếu chọn một hình ảnh để kể lại chuyến đi hôm nay, bạn sẽ chọn cả dòng sông Hương hay một hạt thóc nhỏ? Trước khi sang cung Diên Thọ, mời bạn dành thêm một chút thời gian tìm hình ảnh ấy.",
@@ -91,6 +96,7 @@ export const hienLamCacCuuDinh: Stop = {
   name: pair("Hiển Lâm Các & Cửu Đỉnh", "Hiển Lâm Pavilion & the Nine Dynastic Urns"),
   summary: pair("Từ bốn cột xuyên tầng đến mặt trời, mặt trăng và hạt thóc trên đỉnh đồng.", "From four soaring columns to the sun, moon and rice grains on the bronze urns."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Cột gỗ", "Columns"),

@@ -1,24 +1,26 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex } from "../tu-duc-sources";
 
-const { story, question } = buildStory("chi-khiem-duong", {
+const { story, storyCitations, question } = buildStory("chi-khiem-duong", {
   approach: pair(
     "Chào bạn đến với lăng Tự Đức. Nếu đi từ cửa Vụ Khiêm qua miếu Sơn Thần, bạn sẽ gặp Chí Khiêm Đường bên trái đường chính. Trước khi đi tiếp về phía hồ, mời bạn dừng lại ở ngôi nhà này.",
     "Welcome to Tự Đức’s tomb. Coming from Vụ Khiêm Gate past the shrine of the mountain deity, you reach Chí Khiêm Hall on the left of the main path. Before heading towards the lake, pause here."
   ),
-  shrine: pair(
-    "Tên gọi lăng Tự Đức dễ khiến ta nghĩ cả khu này chỉ dành để tưởng nhớ một người. Nhưng ở Chí Khiêm Đường, những người được thờ là các bà vợ của vua. Lát nữa, ở điện Hòa Khiêm, bạn sẽ gặp một cách thờ khác, với bài vị của vua và hoàng hậu đặt cùng một nơi.",
-    "The name Tự Đức’s tomb might suggest that the whole complex commemorates one person. Here at Chí Khiêm Hall, it is the emperor’s wives who are honoured. Later, at Hòa Khiêm Hall, you’ll find a different arrangement, with the memorial tablets of the emperor and empress together."
+  shrine: cited(
+    "Tên gọi lăng Tự Đức dễ khiến ta nghĩ cả khu này chỉ dành để tưởng nhớ một người. Nhưng ở Chí Khiêm Đường, những người được thờ là các bà vợ của vua. Lát nữa, ở điện Hòa Khiêm, bạn sẽ gặp một cách thờ khác, với bài vị của vua và hoàng hậu đặt cùng một nơi.[]",
+    "The name Tự Đức’s tomb might suggest that the whole complex commemorates one person. Here at Chí Khiêm Hall, it is the emperor’s wives who are honoured. Later, at Hòa Khiêm Hall, you’ll find a different arrangement, with the memorial tablets of the emperor and empress together.[]",
+    complex
   ),
   valley: pair(
     "Giờ bạn hãy nhìn xa hơn, về phía những sườn đồi. Khu lăng nằm trong một thung lũng hẹp ở làng Dương Xuân Thượng. Trong khoảng đất ấy, khu tẩm điện và khu lăng mộ trải dọc theo hai trục song song. Hôm nay chúng ta sẽ đi từ khu này sang khu kia.",
     "Now look beyond the hall towards the hills. The complex occupies a narrow valley in the village of Dương Xuân Thượng. Within it, the palace and burial areas extend along two parallel axes. Our walk will take us from one to the other."
   ),
-  first: pair(
-    "Để hiểu vì sao ở đây lại có cả một khu cung điện, ta hãy trở về lúc công trình mới khởi dựng. Tên đầu tiên vua đặt là Vạn Niên Cơ. Ông đã tính đến nơi yên nghỉ của mình, nhưng cũng muốn có một hành cung để lui về khi còn sống.",
-    "To understand why there is a palace here, go back to the beginning of construction. The emperor first named the site Vạn Niên Cơ. He was planning his resting place, but he also wanted a retreat he could visit during his lifetime."
+  first: cited(
+    "Để hiểu vì sao trong khu lăng lại có cả một khu cung điện, ta hãy trở về lúc vua Tự Đức đặt tên công trình là Vạn Niên Cơ. Ông không chỉ chuẩn bị nơi yên nghỉ mà còn muốn có một hành cung để lui về khi còn sống.[]",
+    "To understand why there’s a palace here, go back to when Tự Đức named the site Vạn Niên Cơ. He was planning not just his resting place but also a retreat he could visit during his lifetime.[]",
+    complex
   ),
   change: pair(
     "Một biến cố đánh dấu lần đổi tên đầu tiên. Sau khởi nghĩa Chày Vôi do anh em Đoàn Hữu Trưng khởi xướng, vua đổi tên công trình thành Khiêm Cung. Bạn hãy nhớ chữ Cung trong tên gọi này khi đi qua cổng vào khu nhà vua từng làm việc và nghỉ ngơi.",
@@ -63,6 +65,7 @@ export const chiKhiemDuong: Stop = {
   name: pair("Chí Khiêm Đường", "Chí Khiêm Hall"),
   summary: pair("Từ nơi thờ các bà vợ vua, lần theo ba tên gọi của khu lăng.", "Start at the hall honouring the emperor’s wives and trace the three names of the complex."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Nơi thờ", "Commemoration"),

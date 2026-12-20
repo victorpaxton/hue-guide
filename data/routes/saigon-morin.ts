@@ -1,40 +1,44 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { morin } from "../le-loi-sources";
 
-const { story, question } = buildStory("saigon-morin", {
+const { story, storyCitations, question } = buildStory("saigon-morin", {
   start: pair(
-    "Từ cầu Trường Tiền, mời bạn dừng ở vỉa hè trước khách sạn Saigon Morin. Thử nhìn về phía cầu một lần nữa. Khi kể lịch sử của mình, khách sạn nhắc đến vị trí ngay trước cầu, bên bờ sông Hương, như một lý do giúp việc kinh doanh thuận lợi.",
-    "Coming from Trường Tiền Bridge, pause on the pavement outside the Saigon Morin. Look back towards the bridge. In its own history the hotel points to this position facing the bridge, on the bank of the Perfume River, as one reason for its success."
+    "Từ cầu Trường Tiền, mời bạn dừng trên vỉa hè trước khách sạn Saigon Morin rồi nhìn về phía cầu một lần nữa. Ngay đầu cầu, bên bờ sông Hương, bạn có thể thấy vì sao đây là một vị trí thuận lợi cho khách sạn.",
+    "Coming from Trường Tiền Bridge, pause on the pavement outside Saigon Morin and look back towards the bridge. From here, you can see why a spot right by the crossing, on the bank of the Perfume River, was a good place for a hotel."
   ),
-  name: pair(
-    "Nếu tìm tên Morin ở những dòng đầu câu chuyện về tòa nhà, bạn có thể bất ngờ. Theo bản lịch sử do khách sạn công bố, chính ông Bogaert cho xây Grand Hôtel de Hué năm 1901. Trong số khách đến nghỉ có những kỹ sư làm việc ở ga Huế.",
-    "The first name in the building’s story might surprise you. According to the hotel’s own account, it was Bogaert who had the Grand Hôtel de Hué built in 1901. Among its guests were engineers working at Huế railway station."
+  name: cited(
+    "Dù mặt tiền ngày nay mang tên Morin, người cho xây Grand Hôtel de Hué năm 1901 lại là ông Bogaert. Trong số những người từng đến nghỉ có các kỹ sư làm việc ở ga Huế.[]",
+    "The name on the building today may be Morin, but it was Bogaert who had the Grand Hôtel de Hué built in 1901. Among its guests were engineers working at Huế railway station.[]",
+    morin
   ),
-  cinema: pair(
-    "Còn nếu là người sống ở Huế, bạn có lý do gì để đến khách sạn mà không cần thuê phòng? Trong phần lịch sử do chính khách sạn công bố có nhắc đến một rạp chiếu phim mang tên Cinéma Morin, nằm ngay trong tòa nhà chính.",
-    "If you lived in Huế, what might bring you to the hotel without booking a room? The hotel’s own history describes a cinema called Cinéma Morin inside the main building. You could come here for a film."
+  cinema: cited(
+    "Nếu sống ở Huế thời ấy, bạn không cần thuê phòng mới có lý do bước vào đây: ngay trong tòa nhà chính từng có một rạp chiếu phim mang tên Cinéma Morin.[]",
+    "If you lived in Huế then, you didn’t need to book a room to come inside: the main building housed a cinema called Cinéma Morin.[]",
+    morin
   ),
   library: pair(
-    "Cũng theo tư liệu ấy, khách sạn còn có thư viện thu hút nhiều độc giả. Vậy là trong cùng một địa chỉ, có người tìm đến màn bạc, người khác lại tìm đến một cuốn sách.",
-    "The same history mentions a library that attracted many readers. At one address, some people came for the silver screen and others for a book."
+    "Người không đến xem phim cũng có thể tìm đến thư viện. Vậy là ở cùng một địa chỉ, có người mong tới giờ chiếu, người khác lại tìm một cuốn sách.",
+    "There was a library here too, so at the same address some people came for the silver screen while others came for a book."
   ),
-  shop: pair(
-    "Gia đình Morin còn kinh doanh cả hàng tiêu dùng. Bản lịch sử khách sạn kể lại một lời quảng cáo rất dễ nhớ: từ chiếc nôi lúc chào đời đến cỗ quan tài khi từ giã cõi đời, người ta đều có thể mua ở Morin. Bạn thử đoán xem lời quảng cáo ấy muốn khách hàng nhớ điều gì về cửa hàng?",
-    "The Morin family also dealt in household goods. The hotel recalls a striking advertisement: from a cradle at birth to a coffin at death, you could buy both at Morin. What impression do you think the shop wanted customers to take away?"
+  shop: cited(
+    "Gia đình Morin còn kinh doanh hàng tiêu dùng và từng quảng cáo rằng từ chiếc nôi lúc chào đời đến cỗ quan tài khi từ giã cõi đời, thứ gì cũng có thể mua ở Morin.[] Bạn thử đoán xem họ muốn khách hàng nhớ điều gì về cửa hàng?",
+    "The Morin family also sold household goods. One advertisement claimed you could buy everything from a cradle at birth to a coffin at death.[] What impression do you think they wanted customers to take away?",
+    morin
   ),
   sale: pair(
-    "Tên Morin còn ở đây lâu hơn cả thời gian gia đình quản lý khách sạn. Theo lịch sử của khách sạn, tháng bảy năm 1951, gia đình ký giấy bán cơ sở này cho một doanh nhân Việt Nam.",
-    "The Morin name outlasted the family’s management. The hotel’s history dates the signing of the sale to a Vietnamese businessman to July 1951."
+    "Tên Morin còn ở lại với tòa nhà lâu hơn thời gian gia đình điều hành khách sạn: tháng bảy năm 1951, họ ký giấy bán cơ sở này cho một doanh nhân Việt Nam.",
+    "The Morin name outlasted the family’s management: in July 1951 they signed an agreement to sell the property to a Vietnamese businessman."
   ),
   study: pair(
     "Đến năm 1957, tòa nhà được dùng làm trụ sở Viện Đại học Huế. Lần này, hãy thử hình dung một người bước vào đây để làm việc ở một cơ sở giáo dục thay vì đến nhận phòng.",
     "In 1957 the building served as the headquarters of the University of Huế. This time picture someone coming through the entrance to work at a university rather than to check in."
   ),
-  return: pair(
-    "Đến năm 1989, theo niên biểu của Morin, nơi đây lại đón khách lưu trú. Bởi vậy, năm 1901 đánh dấu khởi đầu câu chuyện khách sạn chứ không có nghĩa tòa nhà chỉ làm khách sạn suốt từ đó đến nay.",
-    "By 1989, according to the Morin account, the building was taking overnight guests again. So 1901 marks the beginning of the hotel’s story, not an uninterrupted run as a hotel."
+  return: cited(
+    "Đến năm 1989, tòa nhà lại đón khách lưu trú.[] Vì vậy, năm 1901 đánh dấu khởi đầu câu chuyện khách sạn, chứ không có nghĩa tòa nhà đã làm khách sạn liên tục từ đó đến nay.",
+    "By 1989 the building was taking overnight guests again.[] So 1901 marks the beginning of the hotel’s story, not an uninterrupted run as a hotel.",
+    morin
   ),
 });
 
@@ -71,6 +75,7 @@ export const saigonMorin: Stop = {
   name: pair("Khách sạn Saigon Morin", "Saigon Morin Hotel"),
   summary: pair("Một địa chỉ từng đón cả khán giả xem phim, độc giả và người làm việc ở đại học.", "One address for filmgoers, readers and university staff."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Khởi đầu", "Origins"),

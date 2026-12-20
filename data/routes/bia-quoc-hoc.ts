@@ -1,6 +1,6 @@
 import type { QuizQuestion, Source, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 
 const study: Source = {
   publisher: "Tạp chí Sông Hương",
@@ -8,7 +8,7 @@ const study: Source = {
   url: "https://tapchisonghuong.com.vn/tap-chi/c371/n25392/Dai-Chie-n-si-tran-vong-mot-kien-truc-nghe-thuat-ben-bo-song-Huong.html",
 };
 
-const { story, question } = buildStory("bia-quoc-hoc", {
+const { story, storyCitations, question } = buildStory("bia-quoc-hoc", {
   site: pair(
     "Ở điểm dừng này, bạn hãy tìm một vị trí an toàn về phía bờ sông, không cần bước xuống lòng đường. Đài tưởng niệm nằm trên dải đất giữa đường Lê Lợi và bờ Nam sông Hương. Nhìn từ đây về phía bên kia đường, bạn sẽ thấy vì sao người ta thường gọi nơi này là Bia Quốc Học.",
     "Find a safe spot on the river side of the street, staying out of the roadway. The memorial stands on the strip of land between Lê Lợi Street and the south bank of the Perfume River. Looking across the street gives you a clue to its familiar name, Bia Quốc Học."
@@ -25,9 +25,10 @@ const { story, question } = buildStory("bia-quoc-hoc", {
     "Cuộc chiến được nhắc đến ở đây diễn ra cách Huế rất xa. Đó là Chiến tranh thế giới thứ nhất, từ năm 1914 đến năm 1918. Những người được tưởng niệm đã mất trên chiến trường châu Âu.",
     "The war remembered here took place far from Huế. It was the First World War, from 1914 to 1918. Those commemorated here died on battlefields in Europe."
   ),
-  people: pair(
-    "Trong bài khảo cứu trên Tạp chí Sông Hương, Phan Thuận Hóa giải thích mối liên hệ với vùng đất này. Đài tưởng niệm những người Việt từ các tỉnh Trung Kỳ sang tham chiến và những người Pháp từng sống, làm việc ở Huế hoặc những nơi khác tại Trung Kỳ trước khi về nước chiến đấu.",
-    "Writing in Tạp chí Sông Hương, Phan Thuận Hóa explains the local connection. The memorial honoured Vietnamese people from the provinces of central Vietnam who went to fight, and French people who had lived and worked in Huế or elsewhere in the region before returning to France to fight."
+  people: cited(
+    "Phan Thuận Hóa giải thích vì sao một đài tưởng niệm chiến tranh ở châu Âu lại được dựng trên bờ sông Hương: những người được tưởng niệm gồm người Việt từ các tỉnh Trung Kỳ sang tham chiến và người Pháp từng sống, làm việc ở Huế hoặc những nơi khác trong vùng.[]",
+    "Phan Thuận Hóa explains why a memorial to a war in Europe stands on the Perfume River: it honours Vietnamese people from central Vietnam who went to fight and French people who had lived or worked in Huế or elsewhere in the region.[]",
+    study
   ),
   proposal: pair(
     "Sau chiến tranh, Richard Orband, khi ấy là Chủ tịch Hội Đô thành Hiếu cổ, đề xuất dựng đài. Năm 1919, một hội đồng được lập để xem xét việc xây dựng. Một câu hỏi đặt ra là nên làm hai đài riêng hay một đài chung.",
@@ -37,9 +38,10 @@ const { story, question } = buildStory("bia-quoc-hoc", {
     "Hội đồng chọn làm một đài chung. Riêng hình dáng của đài cũng qua một lần bàn bạc đáng chú ý. Có ý kiến dựng một tấm bia đá lớn rồi làm nhà che bia để tránh mưa nắng.",
     "The commission settled on one shared memorial. Its shape prompted another discussion. One suggestion was to erect a large stone stele and build a shelter over it to protect it from sun and rain."
   ),
-  design: pair(
-    "Nguyễn Đình Hòe phản đối phương án đó. Theo lời ông được bài khảo cứu thuật lại, bia lớn như thế vốn dành cho các hoàng đế Việt Nam. Ông đề nghị thay bằng một bức bình phong theo lối địa phương. Đề nghị được chấp thuận.",
-    "Nguyễn Đình Hòe objected. In the account recorded in the study, he argued that stelae of that size were reserved for Vietnamese emperors. He proposed a screen wall in the local style instead. The commission agreed."
+  design: cited(
+    "Nguyễn Đình Hòe phản đối phương án này vì theo ông, bia lớn như thế vốn dành cho các hoàng đế Việt Nam. Đề nghị thay bằng bức bình phong theo lối địa phương của ông được chấp thuận.[]",
+    "Nguyễn Đình Hòe objected that stelae of that size were reserved for Vietnamese emperors. The commission accepted his proposal for a screen wall in the local style instead.[]",
+    study
   ),
   contest: pair(
     "Đến cuộc thi thiết kế năm 1920, bốn đồ án được đưa ra xét chọn. Người đoạt giải nhất là Tôn Thất Sa, giáo viên hội họa của Trường Bá Công Huế. Đồ án của ông được chọn để thi công.",
@@ -53,21 +55,23 @@ const { story, question } = buildStory("bia-quoc-hoc", {
     "Bây giờ, hãy lùi tầm mắt ra để nhìn toàn bộ công trình. Phan Thuận Hóa mô tả dáng đài như một bức bình phong lồng giữa một cổng tam quan lớn. Bạn hãy thử tách phần ở giữa ra khỏi hai khối nhỏ hai bên bằng mắt.",
     "Now take in the whole structure. Phan Thuận Hóa describes a screen wall set within the outline of a large three-part gateway. Try picking out the central section with your eyes, separate from the two smaller structures at the sides."
   ),
-  roofs: pair(
-    "Nhìn lên cao, bạn sẽ thấy tầng trên thu nhỏ như một căn gác. Theo khảo cứu, phần đài có kết cấu bê tông cốt sắt. Hai tầng có tổng cộng mười hai mái, lợp ngói ống tráng men màu.",
-    "Look up towards the upper level, which narrows like a little pavilion. The study describes a reinforced concrete structure. Across the two levels it counts twelve roofs clad in coloured glazed tubular tiles."
+  roofs: cited(
+    "Khi ngước nhìn tầng trên thu nhỏ như một căn gác, bạn hãy để ý những mái ngói ống tráng men màu. Cả hai tầng có mười hai mái, nằm trên phần đài có kết cấu bê tông cốt sắt.[]",
+    "As you look up at the narrow upper level, notice the coloured glazed tubular tiles. Twelve roofs cover the two levels of the reinforced concrete structure.[]",
+    study
   ),
   openings: pair(
     "Rồi hạ mắt dần về hai bên bức bình phong. Ở phần tiếp giáp, người thiết kế dùng những mảng chạm lộng với các ô lục giác, trông giống tổ ong. Tác giả bài khảo cứu nhận xét rằng những khoảng hở này tạo cảm giác nhẹ và thoáng cho đài.",
     "Now let your gaze move down the sides of the screen. At the joins, look for panels of openwork with hexagonal openings like a honeycomb. The author notes how those gaps lend the monument a sense of lightness."
   ),
-  faces: pair(
-    "Điều quan trọng nhất nằm ở hai mặt của bình phong. Theo tài liệu Phan Thuận Hóa dẫn lại, mặt trước từng ghi tên ba mươi mốt người Pháp. Mặt sau ghi tên và quê quán của bảy mươi tám người Việt ở Trung Kỳ. Đó là cách bố trí ban đầu, không phải số tên mà bạn có thể đọc rõ hôm nay.",
-    "The two faces of the screen tell the most important part of the story. According to Phan Thuận Hóa’s account, the front originally listed thirty-one French names. The back recorded the names and home places of seventy-eight Vietnamese people from central Vietnam. That describes the original arrangement, not how many names you can read today."
+  faces: cited(
+    "Hai mặt bình phong kể hai phần của cùng một câu chuyện. Phan Thuận Hóa ghi lại rằng mặt trước từng có tên ba mươi mốt người Pháp, còn mặt sau ghi tên và quê quán của bảy mươi tám người Việt ở Trung Kỳ.[] Đó là cách bố trí ban đầu, không phải số tên bạn có thể đọc được hôm nay.",
+    "The two faces of the screen tell two sides of the same story. Phan Thuận Hóa records thirty-one French names on the original front, and the names and home places of seventy-eight people from central Vietnam on the back.[] Those are the original lists, not a count of names you can read today.",
+    study
   ),
   record: pair(
-    "Bài khảo cứu cũng lưu ý rằng chỉ một phần trong số những người Việt ở Trung Kỳ mất tại châu Âu được ghi tên ở đây. Vì thế, khi đứng trước đài, bạn hãy dành một chút thời gian nghĩ đến cả những người không có tên trên tường.",
-    "The study also points out that only some of those from central Vietnam who died in Europe were named here. As you stand at the memorial, you might spare a moment for those whose names were never on the wall."
+    "Danh sách trên bình phong chỉ ghi tên một phần trong số những người Việt ở Trung Kỳ mất tại châu Âu. Khi đứng trước đài, bạn có thể dành một chút thời gian nghĩ đến cả những người không có tên trên tường.",
+    "The screen names only some of the people from central Vietnam who died in Europe. As you stand at the memorial, spare a moment for those whose names were never on the wall."
   ),
   close: pair(
     "Khi sẵn sàng, bạn hãy tìm chỗ sang đường an toàn. Chúng ta sẽ đến trường Quốc Học, ngôi trường đã cho đài tưởng niệm cái tên quen thuộc của mình.",
@@ -144,6 +148,7 @@ export const biaQuocHoc: Stop = {
   name: pair("Bia Quốc Học", "Quốc Học Memorial"),
   summary: pair("Một bức bình phong bên sông và câu chuyện về những cái tên từng được ghi trên hai mặt.", "A riverside screen wall and the names once inscribed on its two faces."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Hai bình phong", "Two screens"),

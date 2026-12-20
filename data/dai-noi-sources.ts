@@ -67,7 +67,7 @@ export const hall: Source = {
 };
 
 export const city: Source = {
-  publisher: "UBND Thành phố Huế",
+  publisher: "Cổng thông tin điện tử thành phố Huế",
   title: "Cổng thông tin điện tử Thành phố Huế — Điện Thái Hòa",
   url: "https://hue.gov.vn/Du-dia-chi/tb/Dien-Thai-Hoa-619755",
 };

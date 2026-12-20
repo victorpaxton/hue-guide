@@ -1,16 +1,17 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex } from "../tu-duc-sources";
 
-const { story, question } = buildStory("xung-khiem-ta", {
+const { story, storyCitations, question } = buildStory("xung-khiem-ta", {
   intro: pair(
     "Mời bạn dừng bên Xung Khiêm Tạ và nhìn dọc theo bờ hồ. Hãy chọn một mái nhà làm mốc, rồi đưa mắt từ đó ra giữa mặt nước. Nếu thu cả khoảng hồ này lại thành một dòng suối, cảnh vật sẽ thay đổi thế nào?",
     "Pause beside Xung Khiêm Pavilion and look along the shore. Pick a roof as a starting point, then let your gaze travel out to the middle of the water. How would the scene change if you could shrink this whole lake to the width of a stream?"
   ),
-  stream: pair(
-    "Nếu lùi lại thời điểm trước khi xây lăng, bạn sẽ thấy một cảnh rất khác. Nơi đây từng có một con suối nhỏ chảy qua. Người ta mở rộng dòng suối để tạo thành hồ Lưu Khiêm.",
-    "Go back to the time before the tomb was built and you would find a very different scene. A small stream once flowed through the valley. Builders widened it to form Lưu Khiêm Lake."
+  stream: cited(
+    "Trước khi xây lăng, nơi đây chỉ có một dòng suối nhỏ chảy qua thung lũng. Người ta mở rộng dòng suối ấy thành hồ Lưu Khiêm, khoảng nước bạn đang nhìn từ bên nhà tạ.[]",
+    "Before the tomb was built, a small stream ran through this valley. Builders widened it to form Lưu Khiêm Lake, the expanse of water you see from the pavilion.[]",
+    complex
   ),
   isle: pair(
     "Khoảng đất giữa hồ cũng có tên riêng, đảo Tịnh Khiêm. Trên đảo từng có những khoảnh đất trồng hoa và cả những hang nhỏ để nuôi thú hiếm. Bạn thử phân biệt hai cái tên chỉ khác nhau một tiếng: Lưu Khiêm là hồ, Tịnh Khiêm là đảo.",
@@ -20,13 +21,15 @@ const { story, question } = buildStory("xung-khiem-ta", {
     "Bây giờ, mời bạn trở lại với hai mái tạ trên hồ. Bên cạnh tên Xung Khiêm Tạ mà bạn đã nghe ở đầu câu chuyện còn có Dũ Khiêm Tạ. Hai tên này thường được nhắc cùng nhau khi kể về những lần vua lên đây nghỉ.",
     "Now turn back to the two pavilions on the lake. Alongside Xung Khiêm, where we began, there is Dũ Khiêm. The two names often come together in accounts of the emperor’s visits."
   ),
-  visits: pair(
-    "Ở hai nhà tạ này, vua Tự Đức từng ngắm hoa, đọc sách và làm thơ. Bạn thử nhìn mặt hồ từ một chỗ đứng yên thật lâu. Một người đang đọc sách, thỉnh thoảng ngẩng lên khỏi trang giấy, sẽ thấy khung cảnh khác thế nào so với chúng ta vừa đi vừa ngắm?",
-    "Tự Đức came to these pavilions to admire flowers, read and compose poetry. Try looking out from one spot for a while. How might the view look to a reader glancing up from a page, rather than to someone walking along the shore?"
+  visits: cited(
+    "Ở hai nhà tạ này, vua Tự Đức từng ngắm hoa, đọc sách và làm thơ. Bạn thử nhìn mặt hồ từ một chỗ đứng yên thật lâu. Một người đang đọc sách, thỉnh thoảng ngẩng lên khỏi trang giấy, sẽ thấy khung cảnh khác thế nào so với chúng ta vừa đi vừa ngắm?[]",
+    "Tự Đức came to these pavilions to admire flowers, read and compose poetry. Try looking out from one spot for a while. How might the view look to a reader glancing up from a page, rather than to someone walking along the shore?[]",
+    complex
   ),
-  view: pair(
-    "Còn hồ nước có vai trò gì nếu ta nhìn cả khu lăng như một bức tranh? Trong cách bố trí theo phong thủy, hồ Lưu Khiêm được gọi là minh đường. Chính khoảng nước mở rộng này cùng hiện diện trong bố cục của cả khu tẩm điện lẫn khu mộ.",
-    "What part does the lake play if we look at the whole complex as one landscape? In the language of traditional geomancy, the lake serves as the minh đường, the open space in front. Both the palace and burial precincts share this open expanse of water."
+  view: cited(
+    "Còn hồ nước có vai trò gì nếu ta nhìn cả khu lăng như một bức tranh? Trong cách bố trí theo phong thủy, hồ Lưu Khiêm được gọi là minh đường. Chính khoảng nước mở rộng này cùng hiện diện trong bố cục của cả khu tẩm điện lẫn khu mộ.[]",
+    "What part does the lake play if we look at the whole complex as one landscape? In the language of traditional geomancy, the lake serves as the minh đường, the open space in front. Both the palace and burial precincts share this open expanse of water.[]",
+    complex
   ),
   lotus: pair(
     "Cũng chính mặt nước được tính đến trong thế đất ấy còn là nơi trồng sen. Tùy mùa, cảnh bạn thấy sẽ khác. Ngay cả khi không có hoa, hãy thử nhìn những khoảng trống giữa bờ, đảo và hai mái tạ.",
@@ -67,6 +70,7 @@ export const xungKhiemTa: Stop = {
   name: pair("Xung Khiêm Tạ và hồ Lưu Khiêm", "Xung Khiêm Pavilion and Lưu Khiêm Lake"),
   summary: pair("Từ dòng suối nhỏ đến mặt hồ chung của cả hai khu lăng.", "Follow a small stream’s transformation into a lake shared by both precincts."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Nguồn nước", "Origins"),

@@ -1,28 +1,29 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { altars } from "../dai-noi-sources";
 
-const { story, question } = buildStory("the-mieu", {
+const { story, storyCitations, question } = buildStory("the-mieu", {
   temple: pair(
     "Nơi bạn đang dừng chân có tên đầy đủ là Thế Tổ Miếu, thường gọi tắt là Thế Miếu. Đây là nơi thờ các vị vua triều Nguyễn. Trong Hoàng thành Huế còn có những nơi thờ tự khác, như Triệu Miếu, Thái Miếu, Hưng Miếu và điện Phụng Tiên.",
     "The full name of this temple is Thế Tổ Miếu, usually shortened to Thế Miếu. It honours emperors of the Nguyễn dynasty. Other places of worship within the Imperial City include Triệu Miếu, Thái Miếu, Hưng Miếu and Phụng Tiên Hall."
   ),
-  build: pair(
-    "Từ năm 1821 đến 1823, vua Minh Mạng cho dựng miếu để thờ vua Gia Long. Về sau, những án thờ khác được đặt thêm vào. Liệu cả mười ba vị vua triều Nguyễn đều có án thờ ở đây không? Mời bạn bắt đầu từ những hàng cột chia ngôi miếu thành từng gian.",
-    "Minh Mạng had the temple built between 1821 and 1823 to honour Gia Long. Other altars followed. Did all thirteen Nguyễn emperors receive an altar here? Start with the rows of columns dividing the building into bays."
+  build: cited(
+    "Từ năm 1821 đến 1823, vua Minh Mạng cho dựng miếu để thờ vua Gia Long. Về sau, những án thờ khác được đặt thêm vào. Liệu cả mười ba vị vua triều Nguyễn đều có án thờ ở đây không? Mời bạn bắt đầu từ những hàng cột chia ngôi miếu thành từng gian.[]",
+    "Minh Mạng had the temple built between 1821 and 1823 to honour Gia Long. Other altars followed. Did all thirteen Nguyễn emperors receive an altar here? Start with the rows of columns dividing the building into bays.[]",
+    altars
   ),
   arrangement: pair(
-    "Chữ gian còn giúp bạn hiểu cách sắp đặt các án thờ bên trong. Án thờ là bàn thờ. Ở Thế Miếu, mỗi vị vua được thờ trong một gian riêng. Muốn tìm hiểu cách bố trí ấy, bạn hãy bắt đầu từ gian chính giữa.",
-    "The idea of a bay also helps explain the arrangement of the altars inside. The Vietnamese term for an altar is án thờ. At Thế Miếu, each emperor honoured here has a separate bay. To understand the arrangement, start with the one in the centre."
+    "Những hàng cột chia ngôi miếu thành từng gian, và mỗi vị vua được thờ ở một gian riêng. Để lần theo cách sắp xếp các án thờ, tức bàn thờ, bạn hãy lấy gian chính giữa làm mốc.",
+    "The columns divide the temple into bays, and each emperor honoured here has a bay of his own. To follow the layout of the altars, or án thờ, use the central bay as your starting point."
   ),
   centre: pair(
     "Ở gian giữa là án thờ vua Gia Long cùng hai hoàng hậu Thừa Thiên và Thuận Thiên. Trong tên hiệu đầy đủ của vua Gia Long là Thế Tổ Cao Hoàng Đế, bạn sẽ nhận ra hai chữ Thế Tổ mà chúng ta vừa nghe trong tên ngôi miếu.",
     "The central altar honours Gia Long and two empresses, Thừa Thiên and Thuận Thiên. Listen to Gia Long’s full imperial title: Thế Tổ Cao Hoàng Đế. You may recognize the words Thế Tổ from the name of the temple."
   ),
   neighbours: pair(
-    "Từ gian giữa, chúng ta lần sang hai gian liền kề. Trong cách gọi ở đây, gian tả nhất là nơi thờ vua Minh Mạng và hoàng hậu. Gian hữu nhất là nơi thờ vua Thiệu Trị và hoàng hậu. Như vậy, chữ nhất trong tả nhất và hữu nhất cho bạn biết đó là gian đầu tiên tính từ giữa ra mỗi bên.",
-    "From the centre, move out to the adjoining bay on either side. The bay known as tả nhất honours Minh Mạng and his empress. The one called hữu nhất honours Thiệu Trị and his empress. In both names, nhất means first. It tells you that this is the first bay out from the centre on that side."
+    "Từ gian giữa, bạn hãy nhìn sang hai bên: gian tả nhất thờ vua Minh Mạng cùng hoàng hậu, còn gian hữu nhất thờ vua Thiệu Trị cùng hoàng hậu. Chữ nhất cho biết đó là gian đầu tiên tính từ giữa ra mỗi bên.",
+    "From the centre, look to the neighbouring bays. Tả nhất honours Minh Mạng and his empress, while hữu nhất honours Thiệu Trị and his empress. The word nhất tells you that each is the first bay out from the centre on its side."
   ),
   nextPair: pair(
     "Đi thêm một gian về mỗi phía, bạn sẽ gặp hai tên gọi tả nhị và hữu nhị. Tả nhị là nơi thờ vua Tự Đức và hoàng hậu. Hữu nhị là nơi thờ vua Kiến Phúc. Như vậy, chỉ cần biết vị trí gian giữa, bạn đã có một điểm mốc để hình dung các gian còn lại.",
@@ -32,17 +33,19 @@ const { story, question } = buildStory("the-mieu", {
     "Ở hai gian kế tiếp là án thờ vua Đồng Khánh và án thờ vua Khải Định. Nếu đếm từ nãy đến giờ, chúng ta có một án thờ ở giữa và ba án thờ về mỗi bên. Đó là bảy án thờ vua trong Thế Miếu trước năm 1958.",
     "The next two bays hold the altars of Đồng Khánh and Khải Định. If you’ve been counting, we now have one altar in the centre and three on each side. Those were the seven imperial altars in Thế Miếu before 1958."
   ),
-  rule: pair(
-    "Bây giờ, hãy trở lại câu hỏi lúc đầu. Có phải vị vua nào cũng được lập án thờ ở đây không? Theo gia pháp của dòng họ Nguyễn, những vị vua bị xếp vào diện gọi là xuất đế hoặc phế đế không được thờ trong Thế Miếu. Vì vậy, danh sách các vua từng trị vì và danh sách những người được thờ ở đây không hoàn toàn trùng nhau.",
-    "Let’s return to our opening question. Did every emperor receive an altar here? Under Nguyễn family rules, rulers placed in the categories known as xuất đế or phế đế were excluded from worship at Thế Miếu. So the list of emperors who reigned and the list of those honoured here were not quite the same."
+  rule: cited(
+    "Bây giờ, hãy trở lại câu hỏi lúc đầu. Có phải vị vua nào cũng được lập án thờ ở đây không? Theo gia pháp của dòng họ Nguyễn, những vị vua bị xếp vào diện gọi là xuất đế hoặc phế đế không được thờ trong Thế Miếu. Vì vậy, danh sách các vua từng trị vì và danh sách những người được thờ ở đây không hoàn toàn trùng nhau.[]",
+    "Let’s return to our opening question. Did every emperor receive an altar here? Under Nguyễn family rules, rulers placed in the categories known as xuất đế or phế đế were excluded from worship at Thế Miếu. So the list of emperors who reigned and the list of those honoured here were not quite the same.[]",
+    altars
   ),
   added: pair(
     "Tháng mười năm 1958, Hội đồng Nguyễn Phúc Tộc đưa thêm ba vị vua vào thờ trong miếu. Đó là Hàm Nghi, Thành Thái và Duy Tân. Nếu lần theo các gian từ giữa ra, bạn sẽ thấy lần này hai bên không thêm số án thờ bằng nhau.",
     "In October 1958 the Nguyễn Phúc family council added three emperors to those honoured here: Hàm Nghi, Thành Thái and Duy Tân. Count outwards from the centre again. This time the two sides didn’t gain equal numbers of altars."
   ),
-  additions: pair(
-    "Bạn còn nhớ cách đếm các gian từ giữa ra hai bên chứ? Án thờ vua Hàm Nghi được đặt ở gian tả tứ, vua Thành Thái ở gian tả ngũ, còn vua Duy Tân ở gian hữu tứ. Cộng thêm ba án thờ này, số án thờ vua trong miếu tăng từ bảy lên mười.",
-    "Remember how we counted the bays out from the centre? Hàm Nghi’s altar was placed in tả tứ, Thành Thái’s in tả ngũ and Duy Tân’s in hữu tứ. With these three additions, the number of imperial altars rose from seven to ten."
+  additions: cited(
+    "Bạn còn nhớ cách đếm các gian từ giữa ra hai bên chứ? Án thờ vua Hàm Nghi được đặt ở gian tả tứ, vua Thành Thái ở gian tả ngũ, còn vua Duy Tân ở gian hữu tứ. Cộng thêm ba án thờ này, số án thờ vua trong miếu tăng từ bảy lên mười.[]",
+    "Remember how we counted the bays out from the centre? Hàm Nghi’s altar was placed in tả tứ, Thành Thái’s in tả ngũ and Duy Tân’s in hữu tứ. With these three additions, the number of imperial altars rose from seven to ten.[]",
+    altars
   ),
 });
 
@@ -91,6 +94,7 @@ export const theMieu: Stop = {
   name: pair("Thế Miếu", "Thế Miếu (Dynastic Temple)"),
   summary: pair("Lấy gian giữa làm mốc để đọc cách sắp xếp các án thờ vua Nguyễn.", "Start at the central bay to understand the arrangement of imperial altars."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Gian giữa", "Central bay"),

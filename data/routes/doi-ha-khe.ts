@@ -1,32 +1,36 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { inscriptions, temple } from "../thien-mu-sources";
 
-const { story, question } = buildStory("doi-ha-khe", {
+const { story, storyCitations, question } = buildStory("doi-ha-khe", {
   hill: pair(
     "Chào bạn đến với chùa Thiên Mụ. Trước khi lên những bậc cấp, mời bạn dừng ở chân đồi Hà Khê. Hãy tìm đường cong của bờ sông Hương rồi nhìn lên nơi gò đất nhô cao. Nếu được dùng một hình ảnh để tả dáng đồi, bạn sẽ chọn gì?",
     "Welcome to Thiên Mụ Pagoda. Before climbing the steps, pause at the foot of Hà Khê Hill. Find the curve of the Perfume River and then look up to where the ground rises. If you could choose one image to describe the shape of the hill, what would it be?"
   ),
-  text: pair(
-    "Một người từng trả lời câu hỏi ấy là vua Thiệu Trị. Trong bài khảo cứu về văn bia ở chùa, Phan Hứa Thụy dẫn lại lời vua viết năm 1846 trên bia tháp Phước Duyên. Chút nữa bạn sẽ đến chính ngọn tháp mang tên ấy.",
-    "Emperor Thiệu Trị once answered that question. In a study of the pagoda’s inscriptions, Phan Hứa Thụy quotes the emperor’s text of 1846 for the Phước Duyên Tower stele. In a few minutes you’ll reach the tower itself."
+  text: cited(
+    "Vua Thiệu Trị đã chọn một hình ảnh cho riêng mình khi viết bài văn bia tháp Phước Duyên năm 1846.[] Lát nữa, chúng ta sẽ đến chính ngọn tháp ấy.",
+    "Emperor Thiệu Trị chose an image of his own for the inscription he wrote in 1846 for Phước Duyên Tower,[] the very tower we’re about to visit.",
+    inscriptions
   ),
-  dragon: pair(
-    "Trong mắt nhà vua, gò đất nhô lên giữa vùng bằng phẳng giống như đầu một con rồng ngoảnh lại. Hình ảnh ấy còn có cả chuyển động. Ông hình dung đầu rồng đang cúi xuống nếm nước sông Hương. Bạn thử nhìn lại đường dốc vừa rồi xem hình dung ấy có hợp với góc nhìn của mình không.",
-    "To the emperor, the rise above the surrounding plain looked like the head of a dragon turning back. There’s movement in his description too. He imagines the dragon dipping its head to taste the water of the Perfume River. Look back at the slope. Does that image work from where you stand?"
+  dragon: cited(
+    "Trong mắt vua Thiệu Trị, gò đất nhô lên giữa vùng bằng phẳng như đầu một con rồng đang ngoảnh lại, cúi xuống nếm nước sông Hương.[] Khi nhìn lại con dốc vừa rồi, bạn có thấy dáng rồng mà ông hình dung không?",
+    "To Thiệu Trị, the rise above the plain looked like a dragon turning its head and dipping down to taste the water of the Perfume River.[] Look back at the slope you just passed and see if you can make out the dragon he imagined.",
+    inscriptions
   ),
   water: pair(
-    "Bây giờ hãy thử xoay hướng nhìn theo lời văn bia. Phía trước là dòng sông sâu, phía sau là mặt hồ phẳng lặng. Có thể bạn không nhìn thấy cả hai từ một chỗ. Lời tả giúp ta hình dung cả phần cảnh vật khuất sau lưng đồi.",
-    "Now turn with the description. In front is the deep river, behind the hill a still lake. You may not see both from one spot. The inscription helps you picture the part of the landscape hidden from view."
+    "Nếu nhìn theo lời văn bia, bạn sẽ hình dung trước đồi là dòng sông sâu, còn sau đồi là mặt hồ phẳng lặng. Dù không thấy cả hai từ chỗ đứng, bạn vẫn có thể hình dung ngọn đồi nằm giữa hai khoảng nước ấy.",
+    "In the inscription, a deep river runs in front of the hill, while a lake lies still behind it. You may not see both from where you stand, but you can picture the hill between them."
   ),
-  story: pair(
-    "Cũng trên tấm bia ấy, nhà vua kể lại truyền thuyết về Bà Trời. Theo chuyện kể, bà hiện xuống và báo rằng một vị chân chúa sẽ đến dựng chùa ở đây để giữ long mạch. Điều ta biết từ tấm bia là câu chuyện ấy đã được kể lại bằng lời của một vị vua. Còn việc bà hiện xuống thuộc về truyền thuyết.",
-    "On the same stele the emperor recounts the legend of the Heavenly Lady. In the story she appears and foretells that a lord will build a pagoda here to protect the land’s dragon vein. The inscription tells us that an emperor retold this story. The appearance itself belongs to legend."
+  story: cited(
+    "Cũng trên tấm bia ấy, nhà vua kể truyền thuyết Bà Trời hiện xuống, báo rằng một vị chân chúa sẽ đến dựng chùa để giữ long mạch.[] Tấm bia lưu lại cách nhà vua kể câu chuyện ấy, chứ không biến chuyện Bà Trời hiện xuống thành một sự kiện lịch sử.",
+    "On the same stele, the emperor recounts the legend of the Heavenly Lady, who appears and foretells that a lord will build a pagoda here to protect the land’s dragon vein.[] The inscription preserves his telling of the legend, not evidence that the Heavenly Lady appeared.",
+    inscriptions
   ),
-  works: pair(
-    "Còn mốc năm 1601 mà bạn thường nghe khi nói đến chùa thì sao? Đó là năm gắn với công việc của chúa Nguyễn Hoàng trên đồi Hà Khê. Trong bài viết về chùa Linh Mụ, Minh Đức Triều Tâm Ảnh dùng chữ làm lại. Vì vậy ta có thể nhớ năm ấy mà vẫn để ngỏ câu hỏi trên đồi đã có gì từ trước.",
-    "What about 1601, the date often associated with the pagoda? It marks Nguyễn Hoàng’s work on Hà Khê Hill. In his essay on Linh Mụ, Minh Đức Triều Tâm Ảnh describes this as rebuilding. So we can remember that date without assuming that nothing stood here before."
+  works: cited(
+    "Mốc năm 1601 gắn với việc chúa Nguyễn Hoàng dựng chùa trên đồi Hà Khê. Minh Đức Triều Tâm Ảnh dùng chữ “làm lại” khi kể về việc này,[] nên ta có thể nhớ mốc ấy mà vẫn để ngỏ câu hỏi trên đồi đã có gì từ trước.",
+    "The year 1601 marks Nguyễn Hoàng’s work on the pagoda. Minh Đức Triều Tâm Ảnh describes it as rebuilding,[] so we can remember the date without assuming that nothing stood on the hill before.",
+    temple
   ),
 });
 
@@ -63,6 +67,7 @@ export const doiHaKhe: Stop = {
   name: pair("Đồi Hà Khê", "Hà Khê Hill"),
   summary: pair("Nhìn đồi Hà Khê qua lời vua Thiệu Trị và nghe truyền thuyết Bà Trời.", "See Hà Khê Hill through Thiệu Trị’s words and hear the legend of the Heavenly Lady."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Văn bia", "Inscription"),

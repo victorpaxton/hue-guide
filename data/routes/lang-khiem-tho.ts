@@ -1,28 +1,31 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex, cyark } from "../tu-duc-sources";
 
-const { story, question } = buildStory("lang-khiem-tho", {
-  path: pair(
-    "Bạn đã đến điểm dừng cuối cùng, gần lăng Hoàng hậu Lệ Thiên Anh. Mời bạn nhớ lại con đường vừa đi. Trung tâm Bảo tồn Di tích Cố đô Huế mô tả một con đường lát gạch Bát Tràng, từ cửa Vụ Khiêm qua trước Khiêm Cung Môn, uốn quanh phía trước khu mộ rồi khuất giữa những hàng cây sứ lớn gần lăng bà.",
-    "You’ve reached our last stop, near the tomb of Empress Lệ Thiên Anh. Think back to the path you followed. The Huế Monuments Conservation Centre describes a path paved with Bát Tràng bricks. It runs from Vụ Khiêm Gate past Khiêm Cung Gate, curves in front of the burial area and disappears among old frangipani trees near her tomb."
+const { story, storyCitations, question } = buildStory("lang-khiem-tho", {
+  path: cited(
+    "Bạn đã đến điểm dừng cuối cùng, gần lăng Hoàng hậu Lệ Thiên Anh. Nếu lần lại đường gạch Bát Tràng trong trí nhớ, bạn sẽ thấy nó đi từ cửa Vụ Khiêm, qua trước Khiêm Cung Môn, rồi uốn quanh khu mộ và khuất giữa những cây sứ lớn gần lăng bà.[]",
+    "At our last stop, near the tomb of Empress Lệ Thiên Anh, think back to the path paved with Bát Tràng bricks. It runs from Vụ Khiêm Gate past Khiêm Cung Gate, then curves in front of the burial area and disappears among the large frangipani trees near her tomb.[]",
+    complex
   ),
   hall: pair(
     "Để tìm nơi thờ bà, chúng ta lại phải trở về khu tẩm điện trong trí nhớ. Bạn hãy hình dung lại điện chính giữa, điện Hòa Khiêm, nơi thờ chung vua Tự Đức và Hoàng hậu Lệ Thiên Anh.",
     "To find where she is honoured, return in your mind to the palace halls. Picture the central hall, Hòa Khiêm Hall, where Tự Đức and Empress Lệ Thiên Anh are honoured together."
   ),
-  scan: pair(
-    "Có một chuyến đi khác đến đây mà tôi muốn kể trước khi chia tay. Mùa hè năm 2018, nhóm chuyên gia CyArk cùng Trung tâm Bảo tồn Di tích Cố đô Huế thực hiện một đợt ghi nhận di tích bằng công nghệ số. Lăng của Hoàng hậu Lệ Thiên Anh là một trong những nơi được chọn.",
-    "Before we part, let me tell you about a different kind of visit. In the summer of 2018, specialists from CyArk and the Huế Monuments Conservation Centre documented parts of the complex digitally. The tomb of Empress Lệ Thiên Anh was one of the places selected."
+  scan: cited(
+    "Có một chuyến đi khác đến đây mà tôi muốn kể trước khi chia tay. Mùa hè năm 2018, nhóm chuyên gia CyArk cùng Trung tâm Bảo tồn Di tích Cố đô Huế thực hiện một đợt ghi nhận di tích bằng công nghệ số. Lăng của Hoàng hậu Lệ Thiên Anh là một trong những nơi được chọn.[]",
+    "Before we part, let me tell you about a different kind of visit. In the summer of 2018, specialists from CyArk and the Huế Monuments Conservation Centre documented parts of the complex digitally. The tomb of Empress Lệ Thiên Anh was one of the places selected.[]",
+    cyark
   ),
   selection: pair(
     "Hai nơi khác trong đợt ghi nhận ở Khiêm Lăng là điện Hòa Khiêm và khu nhà bia. Đặt ba địa điểm ấy cạnh nhau, bạn sẽ nhận ra cuộc đời hoàng hậu hiện diện ở hai trong ba nơi, lăng riêng của bà và điện thờ chung với nhà vua.",
     "The other sites documented here included Hòa Khiêm Hall and the stele pavilion. Put the three places side by side and you can see how two of them tell the empress’s story: her own tomb and the hall she shares with the emperor."
   ),
-  field: pair(
-    "Nếu đi bên nhóm khảo sát hôm ấy, bạn sẽ thấy họ thu nhận nhiều góc nhìn khác nhau. Trong đợt khảo sát, họ chụp ảnh cả bên trong lẫn bên ngoài các công trình, dùng thiết bị bay để chụp từ trên cao và quét bằng máy laser. Một bức ảnh từ lối đi chỉ cho ta một góc nhìn. Hãy thử nghĩ xem khi nhìn từ trên xuống, bạn sẽ nhận ra thêm điều gì về con đường vừa đi.",
-    "The survey team gathered many different views. During the project they photographed interiors and exteriors, used a drone for aerial images and scanned with a laser. A photograph from a path gives just one perspective. What else might you notice about the path we followed if you could look straight down on it?"
+  field: cited(
+    "Nếu đi bên nhóm khảo sát hôm ấy, bạn sẽ thấy họ thu nhận nhiều góc nhìn khác nhau. Trong đợt khảo sát, họ chụp ảnh cả bên trong lẫn bên ngoài các công trình, dùng thiết bị bay để chụp từ trên cao và quét bằng máy laser. Một bức ảnh từ lối đi chỉ cho ta một góc nhìn. Hãy thử nghĩ xem khi nhìn từ trên xuống, bạn sẽ nhận ra thêm điều gì về con đường vừa đi.[]",
+    "The survey team gathered many different views. During the project they photographed interiors and exteriors, used a drone for aerial images and scanned with a laser. A photograph from a path gives just one perspective. What else might you notice about the path we followed if you could look straight down on it?[]",
+    cyark
   ),
   close: pair(
     "Với người làm bảo tồn, bản ghi ấy là một mốc để so sánh khi công trình thay đổi theo thời gian. Còn với bạn, nếu chọn một hình ảnh để nhớ chuyến đi này, bạn sẽ chọn gì? Một mái tạ soi bóng xuống hồ, bầu trời sao của nhà hát, hay hai mặt đá đầy chữ của một vị vua tự kể đời mình? Cảm ơn bạn đã cùng tôi đi qua bảy điểm dừng ở Khiêm Lăng. Chúc bạn những ngày thật vui ở Huế.",
@@ -63,6 +66,7 @@ export const langKhiemTho: Stop = {
   name: pair("Lăng Hoàng hậu Lệ Thiên Anh", "Tomb of Empress Lệ Thiên Anh"),
   summary: pair("Theo con đường lát gạch đến lăng hoàng hậu và tìm hiểu đợt ghi hình năm 2018.", "Follow the brick path to the empress’s tomb and explore the 2018 survey."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Đường gạch", "Brick path"),

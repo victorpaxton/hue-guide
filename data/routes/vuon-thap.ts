@@ -1,32 +1,37 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { guide, temple } from "../thien-mu-sources";
 
-const { story, question } = buildStory("vuon-thap", {
-  garden: pair(
-    "Đến điểm dừng cuối, mời bạn đi chậm lại và giữ yên lặng. Ở cuối khu vườn trong chùa Thiên Mụ là khu mộ tháp của Hòa thượng Thích Đôn Hậu, người từng làm trụ trì chùa. Bạn có thể đứng ở lối đi và dành một chút thời gian tưởng niệm.",
-    "At our last stop, slow down and keep your voice low. At the far end of the pagoda garden is the memorial stupa of Thích Đôn Hậu, a former abbot of Thiên Mụ. You can stay on the path and take a quiet moment to pay your respects."
+const { story, storyCitations, question } = buildStory("vuon-thap", {
+  garden: cited(
+    "Đến điểm dừng cuối, mời bạn đi chậm lại và giữ yên lặng. Ở cuối khu vườn trong chùa Thiên Mụ là khu mộ tháp của Hòa thượng Thích Đôn Hậu, người từng làm trụ trì chùa. Bạn có thể đứng ở lối đi và dành một chút thời gian tưởng niệm.[]",
+    "At our last stop, slow down and keep your voice low. At the far end of the pagoda garden is the memorial stupa of Thích Đôn Hậu, a former abbot of Thiên Mụ. You can stay on the path and take a quiet moment to pay your respects.[]",
+    guide
   ),
   community: pair(
     "Khi kể về những đổi thay ở chùa sau năm 1945, tác giả Minh Đức Triều Tâm Ảnh nhắc đến Hòa thượng Đôn Hậu cùng các vị cao tăng trong phong trào chấn hưng Phật giáo. Một việc các vị làm là sắp xếp lại không gian thờ tự.",
     "Writing about changes here after 1945, Minh Đức Triều Tâm Ảnh describes Đôn Hậu working with other senior monks during the Buddhist revival. One of their tasks was to reorganise the places of worship."
   ),
-  shrine: pair(
-    "Có một ví dụ rất cụ thể trong bài viết. Nơi trước kia thờ Quan Công được sửa thành điện Địa Tạng. Nếu gặp hai tên này trong những lời kể về chùa ở hai thời điểm khác nhau, bạn đã có một cách để nối chúng với nhau.",
-    "The essay gives a specific example. A shrine formerly dedicated to Quan Công was converted into Địa Tạng Hall. If you encounter those two names in descriptions of the pagoda from different periods, you can now connect them."
+  shrine: cited(
+    "Một trong những thay đổi ấy là nơi thờ Quan Công được sửa thành điện Địa Tạng.[] Nếu nghe hai tên gọi trong những câu chuyện về chùa ở hai thời khác nhau, bạn có thể nối chúng với cùng một nơi.",
+    "One of those changes turned a shrine to Quan Công into Địa Tạng Hall.[] If you hear both names in accounts of the pagoda from different years, you can connect them to the same place.",
+    temple
   ),
-  repairs: pair(
-    "Tác giả còn ghi lại hai mốc gần nhau. Năm 1958 có đợt đại trùng tu chùa. Sang năm 1959, đến lượt tháp Phước Duyên được sửa chữa. Bạn còn nhớ ngọn tháp bảy tầng chúng ta vừa dừng chân lúc đầu chuyến đi không?",
-    "The author records two dates close together. The pagoda underwent a major restoration in 1958. In 1959 repairs followed at Phước Duyên Tower. Do you remember the seven storeys we stopped to count near the beginning of our walk?"
+  repairs: cited(
+    "Chùa được đại trùng tu vào năm 1958, và một năm sau đến lượt tháp Phước Duyên được sửa chữa.[] Đó là ngọn tháp bảy tầng chúng ta đã dừng chân ngắm ở đầu chuyến đi.",
+    "The pagoda underwent a major restoration in 1958, and a year later work followed on Phước Duyên Tower,[] the seven-storey tower we stopped to look at near the start of our walk.",
+    temple
   ),
-  materials: pair(
-    "Trong lời kể của ông, việc sửa chùa còn phụ thuộc vào những thứ người thợ có trong tay. Khi thiếu gỗ, họ dùng bê tông cốt thép thay cho một số chi tiết. Khi thiếu gạch Bát Tràng, họ dùng xi măng làm nền. Tác giả tiếc rằng qua những lần sửa chữa, nhiều nét trang trí tinh tế đã mất.",
-    "In his account, repairs also depended on what the builders had to hand. When timber was scarce, they used reinforced concrete for some elements. When Bát Tràng tiles were unavailable, they used cement for flooring. The author regrets that fine decorative details were lost in the course of repairs."
+  materials: cited(
+    "Việc sửa chùa còn tùy vào vật liệu người thợ có trong tay: khi thiếu gỗ, họ thay một số chi tiết bằng bê tông cốt thép, còn khi thiếu gạch Bát Tràng, họ dùng xi măng làm nền. Minh Đức Triều Tâm Ảnh tiếc rằng qua những lần sửa chữa, nhiều nét trang trí tinh tế đã mất.[]",
+    "Repairs depended on what the builders had to hand. When timber was scarce, they used reinforced concrete for some elements, and when Bát Tràng tiles were unavailable, they used cement for the floor. Minh Đức Triều Tâm Ảnh regrets the fine decorative details lost in the course of those repairs.[]",
+    temple
   ),
-  time: pair(
-    "Ông đặc biệt lưu ý đến những mảng rêu trên tháp và mong người tu sửa cân nhắc trước khi cạo sạch. Đó là ý kiến của tác giả về vẻ đẹp của dấu thời gian. Khi trở ra, bạn thử nhìn ngọn tháp lần nữa. Sau chuyến đi này, bạn muốn giữ lại chi tiết nào trong ký ức về chùa Thiên Mụ?",
-    "He singles out the patches of moss on the tower and asks restorers to think twice before scraping them all away. That is his view of the beauty of age. On your way out, look at the tower again. What detail would you like to keep in your memory of Thiên Mụ?"
+  time: cited(
+    "Khi trở ra, bạn hãy nhìn lại ngọn tháp, nhất là những mảng rêu mà Minh Đức Triều Tâm Ảnh muốn người tu sửa cân nhắc trước khi cạo bỏ.[] Với ông, đó cũng là một phần vẻ đẹp của thời gian. Còn bạn sẽ giữ lại chi tiết nào trong ký ức về chùa Thiên Mụ?",
+    "On the way out, take another look at the tower, especially the patches of moss that Minh Đức Triều Tâm Ảnh asks restorers to think twice about removing.[] To him, they are part of the beauty of age. What detail will you keep in your own memory of Thiên Mụ?",
+    temple
   ),
 });
 
@@ -63,6 +68,7 @@ export const vuonThap: Stop = {
   name: pair("Vườn tháp", "The Stupa Garden"),
   summary: pair("Dừng bên mộ tháp Hòa thượng Thích Đôn Hậu và nghĩ về những lần sửa chùa.", "Pause by Thích Đôn Hậu’s memorial stupa and consider how the pagoda has changed."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Mộ tháp", "Memorial stupa"),

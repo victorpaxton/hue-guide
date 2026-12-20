@@ -1,9 +1,9 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex, theatre } from "../tu-duc-sources";
 
-const { story, question } = buildStory("minh-khiem-duong", {
+const { story, storyCitations, question } = buildStory("minh-khiem-duong", {
   opening: pair(
     "Bạn đã bao giờ đến thăm một khu lăng mộ mà lại gặp cả sân khấu chưa? Ở Khiêm Cung, nhà hát là một phần trong những chuyến đi nghỉ của vua Tự Đức. Minh Khiêm Đường là nơi ông đến nghe nhạc, xem múa và xem hát bội.",
     "Have you ever visited a tomb and found a stage? At Khiêm Cung, the theatre was part of the emperor’s visits while he was alive. Tự Đức came to Minh Khiêm to hear music, watch dancing and enjoy hát bội, a traditional form of opera."
@@ -12,21 +12,24 @@ const { story, question } = buildStory("minh-khiem-duong", {
     "Dù hôm nay bạn có thể vào xem hay chỉ đứng ngoài, hãy thử hình dung không gian nhà hát từ dưới lên. Nền nhà được tôn cao, lát gạch Bát Tràng, mép nền bó đá thanh. Trên nền ấy là một ngôi nhà ba gian hai chái.",
     "Whether you can go in today or are looking from outside, picture the theatre from the ground up. A raised platform paved in Bát Tràng tiles has a stone edging. Above it stands a building with three main bays and two side wings."
   ),
-  columns: pair(
-    "Bây giờ, bạn thử hình dung những hàng cột gỗ chạy dọc và ngang nhà hát. Theo khảo tả của Phan Thuận An, ở gian giữa có hai vị trí lẽ ra phải có cột nếu cứ theo đúng nhịp ấy. Người làm nhà đã để trống cả hai, nhờ vậy diễn viên có thêm chỗ di chuyển.",
-    "Now picture the rows of wooden columns running the length and breadth of the theatre. In Phan Thuận An’s architectural study, the regular spacing would put two more columns in the central bay. The builders left both positions open, giving the performers room to move."
+  columns: cited(
+    "Khi hình dung những hàng cột gỗ chạy dọc ngang nhà hát, bạn sẽ thấy vì sao Phan Thuận An chú ý đến gian giữa. Nếu giữ đều khoảng cách giữa các cột, nơi ấy sẽ có thêm hai cột, nhưng người thợ đã để trống cả hai chỗ để diễn viên có thể di chuyển.[]",
+    "Picture the rows of wooden columns running along and across the theatre, and you’ll see why Phan Thuận An draws attention to the central bay. Regular spacing would have put two more columns there, but the builders left both positions open so performers could move.[]",
+    theatre
   ),
   viewpoint: pair(
     "Từ sân khấu, hãy nhìn về phía chái gần điện Lương Khiêm. Nền ở đó cao hơn nền ba gian giữa hai mươi xăng-ti-mét. Chỉ một chút chênh lệch như thế cũng đủ để bạn nhận ra vị trí đặt ngự tọa, nơi vua ngồi xem.",
     "From the stage, look towards the wing nearest Lương Khiêm Hall. Its floor rises twenty centimetres above the three central bays. That small change in level marks the position of the ngự tọa, the emperor’s seat."
   ),
-  stars: pair(
-    "Phía trên cả người xem và người diễn là một bầu trời thu nhỏ. Phan Thuận An mô tả mặt trời, mây trắng và khoảng năm mươi vì sao trên trần gỗ. Mỗi ngôi sao được làm bằng khuy đồng bọc một hạt thủy tinh. Khi thắp đèn, ánh sáng phản chiếu theo nhiều góc khiến sao như nhấp nháy.",
-    "Above spectators and performers was a sky in miniature. Phan Thuận An describes a sun, white clouds and about fifty stars on the wooden ceiling. Each star was a glass bead set in a brass button. When the lamps were lit, reflections at different angles made the stars appear to twinkle."
+  stars: cited(
+    "Phía trên cả người xem và người diễn là một bầu trời thu nhỏ. Phan Thuận An mô tả mặt trời, mây trắng và khoảng năm mươi vì sao trên trần gỗ. Mỗi ngôi sao được làm bằng khuy đồng bọc một hạt thủy tinh. Khi thắp đèn, ánh sáng phản chiếu theo nhiều góc khiến sao như nhấp nháy.[]",
+    "Above spectators and performers was a sky in miniature. Phan Thuận An describes a sun, white clouds and about fifty stars on the wooden ceiling. Each star was a glass bead set in a brass button. When the lamps were lit, reflections at different angles made the stars appear to twinkle.[]",
+    theatre
   ),
-  scripts: pair(
-    "Có một lý do khác để gọi đây là nhà hát riêng của vua. Tự Đức không chỉ đến xem. Theo Phan Thuận An, ông còn cùng các danh nho trong triều biên soạn và chỉnh lý tuồng.",
-    "There’s another reason to call this the emperor’s own theatre. Tự Đức did more than watch. Phan Thuận An describes him working with court scholars to write and revise operas."
+  scripts: cited(
+    "Tự Đức không chỉ đến nhà hát để xem diễn. Phan Thuận An còn kể rằng nhà vua cùng các danh nho trong triều biên soạn và chỉnh lý tuồng.[]",
+    "Tự Đức came here not just to watch performances. Phan Thuận An describes him working with court scholars to compile and revise operas.[]",
+    theatre
   ),
   text: pair(
     "Ngay trong bài Khiêm Cung Ký, vua Tự Đức cũng nói đến Minh Khiêm Đường. Theo lời dịch được Phan Thuận An giới thiệu, nhà hát được chuẩn bị để khi đến chơi, nhà vua có thể nghe trình tấu âm nhạc. Chút nữa, ta sẽ đến nơi khắc bài viết ấy trên đá.",
@@ -67,6 +70,7 @@ export const minhKhiemDuong: Stop = {
   name: pair("Minh Khiêm Đường", "Minh Khiêm Theatre"),
   summary: pair("Từ khoảng trống giữa hàng cột đến những vì sao trên trần nhà hát.", "From a gap in the columns to the stars on the theatre ceiling."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Nền nhà", "Floor"),

@@ -1,32 +1,35 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { complex, stele } from "../tu-duc-sources";
 
-const { story, question } = buildStory("bi-dinh", {
+const { story, storyCitations, question } = buildStory("bi-dinh", {
   words: pair(
-    "Ở điểm dừng này có hai tên rất dễ nghe lẫn, Bái Đình và Bi Đình. Bạn hãy thử đọc chậm từng tên. Bái Đình là sân chầu. Còn Bi Đình là nhà bia, nơi cất giữ lời tự thuật của vua Tự Đức trên đá.",
-    "Two names here sound almost alike. Listen for the difference between Bái Đình and Bi Đình. Bái Đình is the ceremonial courtyard. Bi Đình is the pavilion sheltering the stone on which Tự Đức tells his own story."
+    "Ở điểm dừng này, hai cái tên Bái Đình và Bi Đình rất dễ nghe lẫn: Bái Đình là sân chầu, còn Bi Đình là nhà bia, nơi lưu giữ lời tự thuật của vua Tự Đức trên đá.",
+    "Bái Đình and Bi Đình sound almost alike, but one is the ceremonial courtyard and the other is the pavilion sheltering the stone on which Tự Đức tells his own story."
   ),
   stone: pair(
     "Từ sân chầu với hai hàng tượng quan văn võ, mời bạn nhìn về phía nhà bia. Hãy bắt đầu từ dưới chân tấm bia hình chữ nhật. Cả bia và bệ cùng đặt trên một nền đá hai tầng, có bậc ở cả bốn phía. Trên mặt bệ, giữa những hình rồng và mây còn có cả mặt hổ phù.",
     "From the court with its two rows of civil and military officials in stone, look towards the pavilion. Start at the foot of the rectangular stele. Stone and pedestal stand together on a two-tier platform with steps on all four sides. Among the dragons and clouds on the pedestal is a mask known as hổ phù."
   ),
-  faces: pair(
-    "Bây giờ đến phần chữ. Bia có hai mặt trang trí giống nhau nhưng nội dung khắc trên hai mặt khác nhau. Theo Bảo tàng Cổ vật Cung đình Huế, tính cả hai mặt có bốn nghìn chín trăm ba mươi lăm chữ Hán.",
-    "Now for the writing. The two faces have matching decoration but carry different text. The Huế Museum of Royal Antiquities counts four thousand nine hundred and thirty-five Chinese characters across the two faces."
+  faces: cited(
+    "Hai mặt bia được trang trí giống nhau, nhưng nếu lần theo những hàng chữ, bạn sẽ thấy nội dung mỗi mặt lại khác. Tính cả hai mặt, bia có bốn nghìn chín trăm ba mươi lăm chữ Hán.[]",
+    "The two faces have matching decoration, but follow the lettering and you’ll find that they carry different text. Together they contain four thousand nine hundred and thirty-five Chinese characters.[]",
+    stele
   ),
   author: pair(
     "Ai là người viết về cuộc đời nhà vua? Ở đây, chính vua Tự Đức soạn văn bia. Ông viết bài Khiêm Cung Ký năm 1871, khi vẫn còn tại vị. Bạn đang đứng trước lời một người tự kể về mình và về những năm mình trị vì.",
     "Who wrote the account of the emperor’s life? In this case it was Tự Đức himself. He composed the Khiêm Cung Ký in 1871, while still on the throne. You’re looking at a ruler’s own account of himself and his reign."
   ),
-  voice: pair(
-    "Trong bài ký, ông kể cả chuyện dựng lăng lẫn những điều khiến mình day dứt khi trị nước. Có đoạn ông tự nhận đã không nhìn ra khả năng của người khác và dùng người không đúng chỗ. Khi nghe những lời ấy, bạn hãy nhớ ai đang kể chuyện. Đây là cách nhà vua nhìn lại việc mình làm, còn đánh giá công và tội, ông để cho người sau.",
-    "He describes the building of the tomb and his regrets about governing. In one passage he faults himself for misjudging people and giving them the wrong responsibilities. Remember whose voice you’re hearing. This is how the emperor saw his own actions. He left it to later generations to judge his merits and faults."
+  voice: cited(
+    "Trong bài ký, chuyện dựng lăng đi cùng những điều khiến Tự Đức day dứt khi trị nước, chẳng hạn việc ông tự nhận mình không nhìn ra khả năng của người khác và dùng người không đúng chỗ.[] Khi nghe những lời ấy, bạn hãy nhớ đây là cách nhà vua nhìn lại việc mình làm, còn công và tội, ông để người sau đánh giá.",
+    "Alongside the story of building the tomb, Tự Đức describes his regrets about governing, including his admission that he misjudged people and gave them the wrong responsibilities.[] As you listen, remember that this is the emperor looking back on his own choices. He left it to later generations to judge his merits and faults.",
+    stele
   ),
-  status: pair(
-    "Năm 2015, bia Khiêm Cung Ký được công nhận là Bảo vật quốc gia. Khi đi tiếp về phía Bửu Thành, hãy thử giữ lại trong trí nhớ một câu chuyện bạn vừa nghe từ hai mặt đá này.",
-    "In 2015 the Khiêm Cung Ký stele was recognised as a national treasure. As we continue towards Bửu Thành, take one of the stories from these two stone faces with you."
+  status: cited(
+    "Năm 2015, bia Khiêm Cung Ký được công nhận là Bảo vật quốc gia. Khi đi tiếp về phía Bửu Thành, hãy thử giữ lại trong trí nhớ một câu chuyện bạn vừa nghe từ hai mặt đá này.[]",
+    "In 2015 the Khiêm Cung Ký stele was recognised as a national treasure. As we continue towards Bửu Thành, take one of the stories from these two stone faces with you.[]",
+    stele
   ),
 });
 
@@ -63,6 +66,7 @@ export const biDinh: Stop = {
   name: pair("Bi Đình", "The Stele Pavilion"),
   summary: pair("Đọc lời tự thuật của Tự Đức và tìm những chi tiết khác nhau trên hai mặt bia.", "Explore Tự Đức’s own account and compare the two faces of the stele."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Bệ bia", "Pedestal"),

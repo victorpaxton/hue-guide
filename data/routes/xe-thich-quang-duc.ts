@@ -1,32 +1,35 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, guide } from "../thien-mu-sources";
 
-const { story, question } = buildStory("xe-thich-quang-duc", {
+const { story, storyCitations, question } = buildStory("xe-thich-quang-duc", {
   warning: pair(
     "Câu chuyện này có nhắc đến việc Hòa thượng Thích Quảng Đức tự thiêu. Nếu không muốn nghe tiếp, bạn có thể bỏ qua điểm dừng này và đi đến điện Đại Hùng.",
     "This story mentions the self-immolation of Thích Quảng Đức. If you prefer not to listen, you can skip this stop and continue to Đại Hùng Hall."
   ),
-  display: pair(
-    "Ở chùa Thiên Mụ, theo lối bên hông điện ra phía vườn, có một gian trưng bày chiếc xe Austin. Trang Khám Phá Huế giới thiệu hiện vật này là một chiếc Austin A95 Westminster. Bạn có thể đứng ở ngoài và nghe tiếp, không cần đến sát xe.",
-    "At Thiên Mụ Pagoda, the path beside the hall leads towards the garden and a shelter displaying an Austin. The local Khám Phá Huế directory identifies it as an Austin A95 Westminster. You can stay outside and listen without going up to the car."
+  display: cited(
+    "Theo lối bên hông điện ra vườn, bạn sẽ gặp gian trưng bày chiếc Austin A95 Westminster.[] Bạn có thể đứng ngoài nghe tiếp mà không cần đến sát xe.",
+    "Follow the path beside the hall towards the garden and you’ll reach the shelter displaying an Austin A95 Westminster.[] You can keep listening from outside without going up to the car.",
+    guide
   ),
-  may: pair(
-    "Để hiểu vì sao một chiếc xe lại gợi nhớ đến cuộc đấu tranh đòi bình đẳng tôn giáo, mời bạn trở về Huế tháng năm 1963. Theo Trung tâm Lưu trữ quốc gia IV, ngày 8 tháng 5, Phật tử tập trung mừng lễ Phật đản. Cuộc diễu hành với cờ Phật giáo chuyển thành cuộc biểu tình đòi bình đẳng tôn giáo.",
-    "To understand why a car recalls a campaign for religious equality, go back to Huế in May 1963. National Archives Centre IV records that on 8 May Buddhists gathered for Vesak, celebrating the Buddha’s birth. A procession with Buddhist flags turned into a demonstration for religious equality."
+  may: cited(
+    "Câu chuyện đưa chúng ta trở lại Huế ngày 8 tháng 5 năm 1963, khi Phật tử tập trung mừng lễ Phật đản và cuộc diễu hành với cờ Phật giáo chuyển thành cuộc biểu tình đòi bình đẳng tôn giáo.[]",
+    "The story takes us back to Huế on 8 May 1963, when Buddhists gathered for Vesak and a procession with Buddhist flags turned into a demonstration for religious equality.[]",
+    archives
   ),
   flags: pair(
-    "Hai ngày sau, các vị đại diện Phật giáo đưa ra năm nguyện vọng. Một trong những điều họ yêu cầu là được tự do treo cờ tôn giáo của mình. Họ cũng yêu cầu chấm dứt việc bắt bớ tín đồ. Những yêu cầu cụ thể ấy giúp ta hiểu chữ bình đẳng trong bối cảnh lúc đó.",
-    "Two days later, Buddhist representatives presented five requests. One was the freedom to fly their religious flag. They also called for an end to arrests of believers. These specific requests help explain what equality meant in that moment."
+    "Hai ngày sau, các vị đại diện Phật giáo đưa ra năm nguyện vọng, trong đó có quyền tự do treo cờ tôn giáo và yêu cầu chấm dứt việc bắt bớ tín đồ. Những điều cụ thể ấy giúp ta hiểu người ta đòi bình đẳng về những gì.",
+    "Two days later, Buddhist representatives presented five requests, including the freedom to fly their religious flag and an end to arrests of believers. Those requests help explain what equality meant in that moment."
   ),
   saigon: pair(
     "Từ Huế, câu chuyện chuyển đến Sài Gòn. Tại đó, sáng 11 tháng 6 năm 1963, Hòa thượng Thích Quảng Đức tự thiêu để phản đối sự đàn áp Phật giáo dưới chính quyền Ngô Đình Diệm. Xin bạn dành một chút yên lặng để tưởng nhớ ông.",
     "From Huế the story moves to Sài Gòn. There, on the morning of 11 June 1963, Thích Quảng Đức died by self-immolation in protest against the persecution of Buddhists under Ngô Đình Diệm’s government. Please take a quiet moment to remember him."
   ),
-  letter: pair(
-    "Có một tư liệu giúp ta nghe chính lời ông. Trong hồ sơ số 2670, Trung tâm Lưu trữ quốc gia IV dẫn tờ số 100 ghi lại di nguyện của Hòa thượng. Lời nhắn ấy hướng đến Tổng thống Ngô Đình Diệm.",
-    "A document lets us hear his own words. National Archives Centre IV cites sheet 100 of file 2670 for the monk’s final message. He addressed it to President Ngô Đình Diệm."
+  letter: cited(
+    "Di nguyện gửi Tổng thống Ngô Đình Diệm còn được lưu ở tờ số 100, hồ sơ 2670.[] Qua lời nhắn ấy, ta có thể biết chính Hòa thượng đã đề nghị điều gì.",
+    "The monk’s final message to President Ngô Đình Diệm is preserved on sheet 100 of file 2670.[] Through that message, we can hear what he himself asked for.",
+    archives
   ),
   appeal: pair(
     "Trong lời nhắn, ông đề nghị Tổng thống mở lòng với đồng bào và thực hiện mạnh mẽ hơn chính sách bình đẳng tôn giáo. Khi rời gian trưng bày, bạn hãy nhớ đến lời đề nghị ấy cùng với hình ảnh chiếc xe.",
@@ -54,7 +57,7 @@ const quiz: QuizQuestion[] = [
   question("history", "letter",
     pair("Hòa thượng gửi lời trong di nguyện đến ai?", "Whom did the monk address in his final message?"),
     [pair("Tổng thống Ngô Đình Diệm", "President Ngô Đình Diệm"), pair("Người xem triển lãm", "Exhibition visitors"), pair("Một nhà báo", "A journalist"), pair("Một nhà lưu trữ", "An archivist")],
-    pair("Trung tâm Lưu trữ quốc gia IV dẫn di nguyện từ hồ sơ 2670, tờ 100.", "National Archives Centre IV cites file 2670, sheet 100 for the final message.")),
+    pair("Di nguyện gửi Tổng thống Ngô Đình Diệm được lưu ở tờ số 100 của hồ sơ 2670.", "The final message to President Ngô Đình Diệm is preserved on sheet 100 of file 2670.")),
   question("meaning", "appeal",
     pair("Di nguyện nhấn mạnh điều gì?", "What did the final message emphasise?"),
     [pair("Bình đẳng tôn giáo", "Religious equality"), pair("Tu bổ chùa", "Pagoda repairs"), pair("Bảo quản xe", "Car preservation"), pair("Xây nhà trưng bày", "Building an exhibition space")],
@@ -67,6 +70,7 @@ export const xeThichQuangDuc: Stop = {
   name: pair("Chiếc Austin và Hòa thượng Thích Quảng Đức", "The Austin and Thích Quảng Đức"),
   summary: pair("Chiếc xe ở Huế và lời kêu gọi bình đẳng tôn giáo năm 1963. Có nhắc đến tự thiêu.", "The car in Huế and a 1963 appeal for religious equality. Mentions self-immolation."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Hiện vật", "Exhibit"),
@@ -80,7 +84,7 @@ export const xeThichQuangDuc: Stop = {
     },
     {
       label: pair("Tư liệu", "Archive"),
-      value: pair("Trung tâm Lưu trữ quốc gia IV dẫn di nguyện từ hồ sơ 2670, tờ 100.", "National Archives Centre IV cites file 2670, sheet 100 for the final message."),
+      value: pair("Di nguyện gửi Tổng thống Ngô Đình Diệm được lưu ở tờ số 100 của hồ sơ 2670.", "The final message to President Ngô Đình Diệm is preserved on sheet 100 of file 2670."),
       sources: [archives],
     },
   ],

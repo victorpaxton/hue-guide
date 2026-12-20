@@ -1,24 +1,26 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { gate, palace } from "../dai-noi-sources";
 
-const { story, question } = buildStory("dien-kien-trung", {
+const { story, storyCitations, question } = buildStory("dien-kien-trung", {
   axis: pair(
     "Mời bạn nhìn ngược về phía chúng ta vừa đi qua. Điện Kiến Trung nằm ở đầu phía bắc của trục đường xuyên qua giữa Tử Cấm Thành. Nếu đứng ở đây vào ba thời điểm khác nhau, bạn sẽ gặp ba cái tên: Minh Viễn, Du Cửu và Kiến Trung.",
     "Look back in the direction we’ve come from. Kiến Trung Palace stands at the northern end of the central axis of the Forbidden Purple City. At three different moments in time, you would have heard three names for buildings here: Minh Viễn, Du Cửu and Kiến Trung."
   ),
-  tower: pair(
-    "Nếu có thể trở về nơi này dưới triều vua Minh Mạng, bạn sẽ thấy một công trình rất khác. Năm 1827, tại đây có một tòa lầu lớn bằng gỗ, cao ba tầng, mang tên Minh Viễn. Nhà vua lên lầu để hóng mát và ngắm cảnh.",
-    "If you could return to this spot during the reign of Minh Mạng, you would see a very different building. In 1827, a large wooden pavilion stood here. It rose three storeys high and was called Minh Viễn. The emperor would go up to catch the breeze and enjoy the view."
+  tower: cited(
+    "Dưới triều Minh Mạng, bạn hẳn sẽ thấy một công trình rất khác ở chỗ này: lầu Minh Viễn bằng gỗ, cao ba tầng. Năm 1827, đó là nơi nhà vua có thể lên hóng mát và ngắm cảnh.[]",
+    "In Minh Mạng’s reign, a very different building stood here: Minh Viễn, a three-storey wooden pavilion. In 1827 the emperor could go up there to catch the breeze and enjoy the view.[]",
+    palace
   ),
   change: pair(
     "Vua Thiệu Trị từng xếp cảnh lầu Minh Viễn đứng đầu trong hai mươi cảnh đẹp của kinh đô. Đến thời Tự Đức, lầu bị tháo dỡ. Năm 1913, vua Duy Tân cho dựng trên nền cũ một tòa lầu hai tầng tên là Du Cửu.",
     "Thiệu Trị ranked the view at Minh Viễn first among twenty scenic places in the capital. The pavilion was dismantled during Tự Đức’s reign. In 1913 Duy Tân had a two-storey pavilion called Du Cửu built on the old foundations."
   ),
-  style: pair(
-    "Sau khi lên ngôi năm 1916, Khải Định đổi tên lầu Du Cửu thành Kiến Trung. Từ năm 1921 đến năm 1923, ông cho xây lại hoàn toàn. Trung tâm Bảo tồn Di tích Cố đô Huế nhận ra trong kiến trúc điện cả ảnh hưởng của Pháp, của thời Phục hưng Ý và của kiến trúc truyền thống Việt Nam.",
-    "After taking the throne in 1916, Khải Định renamed Du Cửu as Kiến Trung. Between 1921 and 1923 he had it entirely rebuilt. The Huế Monuments Conservation Centre identifies French, Italian Renaissance and traditional Vietnamese influences in the design."
+  style: cited(
+    "Sau khi lên ngôi năm 1916, Khải Định đổi tên lầu Du Cửu thành Kiến Trung rồi cho xây lại hoàn toàn từ năm 1921 đến năm 1923. Kiến trúc của ngôi điện kết hợp những nét truyền thống Việt Nam với ảnh hưởng của Pháp và thời Phục hưng Ý.[]",
+    "After taking the throne in 1916, Khải Định renamed Du Cửu as Kiến Trung and had it entirely rebuilt between 1921 and 1923. The design brings together traditional Vietnamese architecture and influences from France and the Italian Renaissance.[]",
+    palace
   ),
   home: pair(
     "Ở điện Thái Hòa, chúng ta đã tìm hiểu về những buổi đại triều. Đến điện Kiến Trung, bạn có thể hình dung một phần khác trong cuộc sống của nhà vua. Đây từng là nơi ở và làm việc của hai vị vua cuối cùng triều Nguyễn, Khải Định và Bảo Đại.",
@@ -28,13 +30,15 @@ const { story, question } = buildStory("dien-kien-trung", {
     "Dưới thời Bảo Đại, sau khi sửa sang và lắp thêm tiện nghi, điện trở thành nơi ở chung của vua, Hoàng hậu Nam Phương và các con. Bạn thử nghĩ xem hình dung của mình về một cung điện thay đổi thế nào khi biết đây cũng là nhà của một gia đình.",
     "After Bảo Đại had the palace refitted, it became a shared home for the emperor, Empress Nam Phương and their children. How does your picture of an imperial palace change when you think of it as a family home?"
   ),
-  meeting: pair(
-    "Bạn còn nhớ câu chuyện vua Bảo Đại đọc Chiếu thoái vị ở Ngọ Môn không? Bây giờ, mời bạn trở lại thời điểm trước buổi lễ ấy một ngày. Ngày 29 tháng 8 năm 1945, tại điện Kiến Trung, vua Bảo Đại có cuộc gặp đầu tiên với phái đoàn Chính phủ lâm thời để bàn về việc thoái vị và chuyển giao quyền điều hành đất nước.",
-    "Do you remember the story of Bảo Đại reading his abdication decree at Ngọ Môn? Let’s go back to the day before that ceremony. On August 29, 1945, here at Kiến Trung Palace, Bảo Đại first met the delegation of the Provisional Government to discuss his abdication and the transfer of power."
+  meeting: cited(
+    "Bạn còn nhớ câu chuyện vua Bảo Đại đọc Chiếu thoái vị ở Ngọ Môn không? Bây giờ, mời bạn trở lại thời điểm trước buổi lễ ấy một ngày. Ngày 29 tháng 8 năm 1945, tại điện Kiến Trung, vua Bảo Đại có cuộc gặp đầu tiên với phái đoàn Chính phủ lâm thời để bàn về việc thoái vị và chuyển giao quyền điều hành đất nước.[]",
+    "Do you remember the story of Bảo Đại reading his abdication decree at Ngọ Môn? Let’s go back to the day before that ceremony. On August 29, 1945, here at Kiến Trung Palace, Bảo Đại first met the delegation of the Provisional Government to discuss his abdication and the transfer of power.[]",
+    palace
   ),
-  restored: pair(
-    "Ngôi điện sụp đổ năm 1947, để lại phần nền móng. Công trình trước mắt bạn là kết quả dự án phục hồi của Trung tâm Bảo tồn Di tích Cố đô Huế, khởi công tháng hai năm 2019 và hoàn thành đầu năm 2024. Hai mốc 1923 và 2024 vì thế kể hai câu chuyện khác nhau trên cùng một nền đất.",
-    "The palace collapsed in 1947, leaving its foundations. What you see is the result of the conservation centre’s restoration project, begun in February 2019 and completed in early 2024. So 1923 and 2024 tell two different stories on the same site."
+  restored: cited(
+    "Ngôi điện sụp đổ năm 1947, chỉ còn lại nền móng. Công trình trước mắt bạn là kết quả của đợt phục hồi bắt đầu vào tháng hai năm 2019 và hoàn thành đầu năm 2024.[] Vì vậy, khi nghe hai mốc 1923 và 2024, bạn đang nghe về hai lần dựng điện trên cùng một nền đất.",
+    "The palace collapsed in 1947, leaving its foundations. What you see now is the result of restoration work that began in February 2019 and finished in early 2024.[] So when you hear 1923 and 2024, think of two phases of building on the same site.",
+    palace
   ),
 });
 
@@ -71,6 +75,7 @@ export const dienKienTrung: Stop = {
   name: pair("Điện Kiến Trung", "Kiến Trung Palace"),
   summary: pair("Ba công trình nối tiếp trên một nền đất và cuộc gặp trước lễ thoái vị.", "Three buildings on one site and a meeting on the eve of abdication."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Lầu Du Cửu", "Du Cửu Pavilion"),

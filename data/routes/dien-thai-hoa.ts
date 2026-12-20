@@ -1,60 +1,65 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
 import { archives, city } from "../dai-noi-sources";
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 
-const { story, question } = buildStory("dien-thai-hoa", {
+const { story, storyCitations, question } = buildStory("dien-thai-hoa", {
   opening: pair(
     "Từ sân Đại Triều Nghi, bạn vừa nhìn về phía điện Thái Hòa theo hướng các quan đứng chầu ngày trước. Bây giờ, mời bạn nhìn cao hơn một chút, lên những lớp mái của ngôi điện. Nếu chỉ nhìn từ phía trước, bạn có đoán được phía sau mặt tiền này là mấy ngôi nhà không?",
     "From the Great Court of Ceremonies, you’ve just looked towards Thái Hòa Palace the way officials once did at a grand audience. Now raise your eyes a little, towards the tiers of the roof. Looking at the palace from the front, can you tell how many buildings stand behind this façade?"
   ),
-  halls: pair(
-    "Thực ra, có hai ngôi nhà nối liền nhau. Nhà phía trước gọi là tiền điện, có bảy gian và hai chái. Nhà chính nằm ở phía sau, gọi là chính điện, có năm gian và hai chái. Nếu có thể quan sát từ bên hông, bạn hãy thử lần theo đường mái từ trước ra sau để nhận ra hai phần ấy.",
-    "There are actually two buildings joined together. The front hall, or tiền điện, has seven bays and two side wings. Behind it is the main hall, the chính điện, with five bays and two side wings. If you have a view from the side, try following the roofline from front to back to pick out the two halls."
+  halls: cited(
+    "Nếu nhìn được từ bên hông, bạn hãy lần theo đường mái để nhận ra hai nếp nhà nối nhau: tiền điện ở trước có bảy gian, còn chính điện ở sau có năm gian, mỗi nếp đều có hai chái.[]",
+    "From the side, follow the roofline to see how the two halls meet. The front hall, or tiền điện, has seven bays, while the main hall behind it, the chính điện, has five. Each has two side wings.[]",
+    city
   ),
   vault: pair(
-    "Chỗ nối giữa hai nhà là một chi tiết rất thú vị. Phía trên là máng hứng nước mưa. Ngay bên dưới, những người thợ làm một khoảng trần cong, thường gọi là trần vòm mai cua.",
-    "Where the two halls meet, there’s a detail worth looking for. Beneath the rain gutter, the builders made a curved ceiling. Its shape gives it the name trần vòm mai cua, a crab-shell vault."
+    "Ngay chỗ hai nếp nhà gặp nhau, người thợ đặt máng hứng nước mưa ở trên và tạo một khoảng trần cong bên dưới. Dáng cong ấy gợi hình mai cua, cũng là tên gọi của kiểu trần này.",
+    "Where the two halls meet, the builders put a curved ceiling beneath the rain gutter. Its shape gives it the name trần vòm mai cua, a crab-shell vault."
   ),
   continuity: pair(
     "Nhờ cách nối bằng trần cong ấy, dù bên ngoài có hai nếp nhà, bên trong vẫn là một không gian rộng và liền mạch.",
     "The vault joins the two halls so that, inside, you experience one broad, continuous space."
   ),
   style: pair(
-    "Trong những tài liệu giới thiệu kiến trúc Huế, bạn sẽ gặp cụm từ “trùng thiềm điệp ốc”. Nghe có vẻ khó nhớ, nhưng bạn vừa thấy một ví dụ ngay trước mắt: những lớp mái chồng lên nhau, những nếp nhà nối liền nhau.",
-    "You may come across the expression trùng thiềm điệp ốc in descriptions of architecture in Huế. It’s easier to remember when you have an example right in front of you: overlapping tiers of roofs and buildings joined together."
+    "Những lớp mái chồng lên nhau và hai nếp nhà nối liền mà bạn vừa thấy có tên gọi là “trùng thiềm điệp ốc”. Khi nghe cụm từ ấy, hãy nhớ đến đường mái nối từ tiền điện vào chính điện.",
+    "The overlapping tiers and joined halls you’ve just seen have a name: trùng thiềm điệp ốc. To remember it, picture the roofline where the front hall meets the main hall."
   ),
   founding: pair(
     "Còn một điều khó nhận ra nếu chỉ nhìn ngôi điện hôm nay. Điện Thái Hòa ban đầu không nằm đúng ở vị trí này. Theo bộ sử Đại Nam thực lục, vua Gia Long cho dựng điện vào đầu năm 1805. Đến cuối năm ấy, công trình đã hoàn thành.",
     "There’s something else you wouldn’t know just by looking at the palace today. It didn’t originally stand on this spot. According to the imperial chronicles, Đại Nam thực lục, Emperor Gia Long ordered work to begin early in 1805. By the end of that year, the palace was complete."
   ),
-  materials: pair(
-    "Để biết vật liệu xây điện được đưa về Huế bằng cách nào, chúng ta có thể tìm đến Châu bản triều Nguyễn. Đây là những văn bản của triều đình còn được lưu giữ. Trong đó có cả việc điều quân ra Nghệ An chở gỗ về kinh đô để dựng điện Thái Hòa.",
-    "How did building materials reach Huế? One place to look for an answer is the collection of imperial documents known as the Châu bản triều Nguyễn. Among the surviving records is an account of soldiers being sent to Nghệ An to bring timber back to the capital for Thái Hòa Palace."
+  materials: cited(
+    "Để biết vật liệu xây điện được đưa về Huế bằng cách nào, chúng ta có thể tìm đến Châu bản triều Nguyễn. Đây là những văn bản của triều đình còn được lưu giữ. Trong đó có cả việc điều quân ra Nghệ An chở gỗ về kinh đô để dựng điện Thái Hòa.[]",
+    "How did building materials reach Huế? One place to look for an answer is the collection of imperial documents known as the Châu bản triều Nguyễn. Among the surviving records is an account of soldiers being sent to Nghệ An to bring timber back to the capital for Thái Hòa Palace.[]",
+    archives
   ),
   reward: pair(
     "Còn Đại Nam thực lục ghi lại một chi tiết về những người trực tiếp làm nên ngôi điện. Khi công trình hoàn thành, triều đình đã thưởng cho lính và thợ một nghìn xâu tiền.",
     "The imperial chronicles also tell us something about the people who built the palace. When the work was finished, the court rewarded the soldiers and craftspeople with a thousand strings of coins."
   ),
-  originalSite: pair(
-    "Vậy ngôi điện đầu tiên ở đâu? Theo tư liệu của thành phố Huế, vị trí ban đầu cách nơi bạn đang tham quan khoảng bốn mươi lăm mét về phía Tây Bắc.",
-    "So where was that first palace? According to the city of Huế, its original site was about forty-five metres northwest of the palace you’re visiting today."
+  originalSite: cited(
+    "Nếu muốn hình dung ngôi điện đầu tiên nằm ở đâu, bạn hãy nhìn về phía tây bắc: vị trí cũ cách nơi bạn đang đứng khoảng bốn mươi lăm mét.[]",
+    "To picture where the first palace stood, look northwest: its original site was about forty-five metres from the palace you’re visiting today.[]",
+    city
   ),
   relocation: pair(
     "Đến năm 1833, khi sắp xếp lại các công trình trong Đại Nội, vua Minh Mạng cho dời điện Thái Hòa về phía Nam và xây lại với quy mô lớn hơn. Bạn còn nhớ Ngọ Môn ở đầu hành trình không? Cũng trong đợt xây dựng này, nhà vua cho dựng cả Ngọ Môn và Đại Cung Môn.",
     "In 1833, Emperor Minh Mạng reorganized the buildings of the Imperial City. He had Thái Hòa Palace moved south and rebuilt on a larger scale. Remember Ngọ Môn, where our walk began? Both that gate and the Great Palace Gate, Đại Cung Môn, were built as part of the same undertaking."
   ),
-  columns: pair(
-    "Bây giờ, mời bạn trở lại với những hàng cột của ngôi điện. Cả bộ khung được làm bằng gỗ lim. Riêng số cột đã lên đến tám mươi. Trên nền cột sơn son là những hình rồng uốn lượn giữa mây, nổi bật với những đường nét thếp vàng.",
-    "Now turn your attention to the rows of columns. The entire frame is made of ironwood. There are eighty columns alone. Against the red lacquer, you can trace the gilded outlines of dragons winding through clouds."
+  columns: cited(
+    "Khi nhìn lại những hàng cột, bạn hãy để ý nét rồng thếp vàng uốn giữa mây trên nền sơn son. Có đến tám mươi cây cột, và cả bộ khung của ngôi điện đều làm bằng gỗ lim.[]",
+    "As you look back at the columns, trace the gilded dragons winding through clouds against the red lacquer. There are eighty columns, all part of an ironwood frame.[]",
+    city
   ),
   sign: pair(
     "Ở giữa tiền điện, gần phía mái, có một tấm biển lớn sơn son thếp vàng. Ba chữ trên biển, đọc theo âm Hán Việt, là “Thái Hòa Điện”. Có bao giờ bạn tự hỏi vì sao nơi nhà vua thiết triều lại mang tên Thái Hòa?",
     "High in the centre of the front hall is a large gilded plaque on a red lacquer ground. Read in Sino-Vietnamese, its three characters say Thái Hòa Điện. Why would the hall where the emperor held court be given the name Thái Hòa?"
   ),
-  name: pair(
-    "Tên gọi này bắt nguồn từ Kinh Dịch. Theo cách giải thích của Cổng thông tin điện tử thành phố Huế, Thái Hòa nói đến sự hòa hợp của âm và dương. Với người trị vì, cái tên ấy còn gợi một điều cần giữ khi điều hành đất nước: biết dung hòa giữa cứng rắn và mềm dẻo, giữa cương và nhu.",
-    "The name comes from the Book of Changes, the Kinh Dịch. The city of Huế explains Thái Hòa as the harmony of yin and yang. For a ruler, the name also carried a reminder about governing: the need to find a balance between firmness and flexibility."
+  name: cited(
+    "Hai chữ Thái Hòa bắt nguồn từ Kinh Dịch, gợi sự hòa hợp của âm và dương. Với người trị vì, cái tên ấy cũng có thể là lời nhắc rằng điều hành đất nước cần biết dung hòa giữa cương và nhu.[]",
+    "Drawn from the Book of Changes, or Kinh Dịch, the name Thái Hòa evokes the harmony of yin and yang. For a ruler, it can also be read as a reminder to balance firmness and flexibility in governing.[]",
+    city
   ),
   throne: pair(
     "Từ tiền điện nhìn sâu vào gian giữa chính điện, đó là nơi đặt ngai vua. Trong buổi đại triều, nhà vua ngự ở đây, còn phần lớn các quan đứng chầu ngoài sân. Ngai vàng là biểu tượng cho quyền lực của nhà vua.",
@@ -64,9 +69,10 @@ const { story, question } = buildStory("dien-thai-hoa", {
     "Trước khi rời điện, bạn hãy nhìn lại phần mái. Giữa hai tầng mái trên có một dải trang trí chạy quanh cả bốn mặt. Trên những tấm đồng tráng men nhiều màu, thơ văn được đặt bên hình vẽ. Cách sắp xếp này có tên là “nhất thi nhất họa”, nghĩa là một bài thơ đi cùng một bức tranh.",
     "Before you leave, look back up at the roof. Between the two upper tiers runs a decorative band around all four sides of the building. On copper panels coated with coloured enamel, verses appear alongside pictures. This arrangement is known as nhất thi nhất họa: a poem paired with a painting."
   ),
-  restoration: pair(
-    "Qua nhiều lần tu bổ, điện Thái Hòa lại đón một dấu mốc mới vào ngày hai mươi ba tháng mười một năm 2024. Đó là ngày khánh thành công trình sau đợt trùng tu kéo dài gần ba năm.",
-    "Thái Hòa Palace has undergone many repairs. A more recent milestone came on November 23, 2024, when a ceremony marked the completion of nearly three years of restoration work."
+  restoration: cited(
+    "Qua nhiều lần tu bổ, điện Thái Hòa lại đón một dấu mốc mới vào ngày hai mươi ba tháng mười một năm 2024. Đó là ngày khánh thành công trình sau đợt trùng tu kéo dài gần ba năm.[]",
+    "Thái Hòa Palace has undergone many repairs. A more recent milestone came on November 23, 2024, when a ceremony marked the completion of nearly three years of restoration work.[]",
+    city
   ),
   next: pair(
     "Từ hai nếp nhà nối thành một ngôi điện đến những cặp thơ và họa trên mái, bạn muốn nhớ nhất chi tiết nào ở điện Thái Hòa? Khi đã sẵn sàng, mời bạn tiếp tục hành trình đến điểm dừng tiếp theo, Đại Cung Môn.",
@@ -143,6 +149,7 @@ export const dienThaiHoa: Stop = {
   name: pair("Điện Thái Hòa", "Thái Hòa Palace"),
   summary: pair("Hai nếp nhà nối thành một ngôi điện, nơi các vua Nguyễn thiết triều.", "Two joined halls form the palace where the Nguyễn emperors held court."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Một nghìn xâu tiền", "A thousand strings of coins"),

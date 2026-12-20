@@ -1,20 +1,22 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { hall, residence } from "../dai-noi-sources";
 
-const { story, question } = buildStory("cung-dien-tho", {
+const { story, storyCitations, question } = buildStory("cung-dien-tho", {
   start: pair(
     "Chúng ta đã đến cung Diên Thọ, điểm dừng cuối cùng trong Đại Nội. Sau những sân rộng dành cho các buổi đại lễ, mời bạn đi chậm lại để nhìn một khu nhà ở phía tây Hoàng thành. Đây từng là nơi ở của các bà Hoàng thái hậu.",
     "We’ve reached Diên Thọ Palace, our last stop in the Imperial City. After the broad ceremonial courtyards, slow down to take in this group of buildings in the western part of the enclosure. This was home to the empress dowagers."
   ),
-  names: pair(
-    "Nếu đọc tên cung trong tư liệu của nhiều đời vua, bạn có thể ngỡ mình đang đọc tên những nơi khác nhau. Trung tâm Bảo tồn Di tích Cố đô Huế ghi lại một chuỗi tên gọi: Trường Thọ, Từ Thọ, Gia Thọ, Ninh Thọ, rồi mới đến Diên Thọ. Bạn có nghe thấy tiếng Thọ lặp lại không? Đó là lời mong mẹ được sống lâu.",
-    "Reading records from different reigns, you might think they referred to several palaces. The conservation centre lists a succession of names: Trường Thọ, Từ Thọ, Gia Thọ, Ninh Thọ and finally Diên Thọ. Hear the word Thọ in each one? It expresses a wish for a mother’s long life."
+  names: cited(
+    "Qua các đời vua, cung lần lượt mang tên Trường Thọ, Từ Thọ, Gia Thọ, Ninh Thọ rồi Diên Thọ.[] Tên thay đổi, nhưng bạn vẫn nghe chữ Thọ lặp lại, như một lời chúc mẹ sống lâu.",
+    "Over successive reigns the palace was called Trường Thọ, Từ Thọ, Gia Thọ, Ninh Thọ and finally Diên Thọ.[] The names change, but listen for Thọ in each one: a wish for a mother’s long life.",
+    residence
   ),
-  resident: pair(
-    "Trong số những người từng sống ở đây có bà Từ Dũ, mẹ vua Tự Đức. Theo tư liệu của Trung tâm, bà ở cung này suốt năm mươi ba năm. Mời bạn thử hình dung một ngày ở đây, từ lúc tiếp khách cho đến khi trở về phòng riêng.",
-    "One resident was Từ Dũ, mother of Emperor Tự Đức. The centre records that she lived here for fifty-three years. Imagine a day in this residence, from receiving visitors to retiring to a private room."
+  resident: cited(
+    "Trong số những người từng sống ở đây có bà Từ Dũ, mẹ vua Tự Đức, người đã ở cung này suốt năm mươi ba năm.[] Khi đi qua các gian, bạn thử hình dung một ngày của bà, từ lúc tiếp khách đến khi trở về phòng riêng.",
+    "Từ Dũ, the mother of Emperor Tự Đức, lived here for fifty-three years.[] As you look through the rooms, imagine a day in her life, from receiving guests to retiring to a private room.",
+    residence
   ),
   screen: pair(
     "Từ cửa Thọ Chỉ ở phía nam, một bức bình phong dài hai mươi mốt mét chắn tầm nhìn. Phía sau bình phong là chính điện Diên Thọ. Lấy chính điện làm mốc, phía đông có Trường Du Tạ, phía tây là Khương Ninh Các.",
@@ -28,9 +30,10 @@ const { story, question } = buildStory("cung-dien-tho", {
     "Trong chính điện, bàn ghế tiếp khách đặt ở giữa. Hai gian hai bên được ngăn kín làm phòng nghỉ. Trên cột treo tranh gương vẽ cảnh kinh đô và những hiện tượng thời tiết. Bạn thử hình dung một người thợ sắp đặt nét bút đầu tiên lên mặt kính.",
     "Inside the hall, tables and chairs for receiving guests occupy the centre. The bays to either side were enclosed as private rooms. Glass paintings on the columns depict the capital and its weather. Imagine an artist about to make the first brushstroke on the glass."
   ),
-  glass: pair(
-    "Người thợ pha bột màu với keo rồi vẽ ngược ở mặt sau để người xem nhìn từ mặt trước. Nếu tự tay viết tên mình theo cách ấy, bạn sẽ bắt đầu từ bên nào? Xin cảm ơn bạn đã cùng tôi đi từ Ngọ Môn đến cung Diên Thọ.",
-    "The artist mixed pigments with glue and painted in reverse on the back for the viewer to see from the front. If you wrote your name that way, which side would you start from? Thank you for walking with me from Ngọ Môn to Diên Thọ Palace."
+  glass: cited(
+    "Người thợ pha bột màu với keo rồi vẽ ngược ở mặt sau để người xem nhìn từ mặt trước. Nếu tự tay viết tên mình theo cách ấy, bạn sẽ bắt đầu từ bên nào? Xin cảm ơn bạn đã cùng tôi đi từ Ngọ Môn đến cung Diên Thọ.[]",
+    "The artist mixed pigments with glue and painted in reverse on the back for the viewer to see from the front. If you wrote your name that way, which side would you start from? Thank you for walking with me from Ngọ Môn to Diên Thọ Palace.[]",
+    hall
   ),
 });
 
@@ -67,6 +70,7 @@ export const cungDienTho: Stop = {
   name: pair("Cung Diên Thọ", "Diên Thọ Palace"),
   summary: pair("Theo hành lang có mái đến chính điện và tìm hiểu cách vẽ tranh gương.", "Follow the covered corridors to the main hall and discover how reverse glass paintings were made."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Bà Từ Dũ", "Từ Dũ"),

@@ -1,16 +1,17 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, gate, inner } from "../dai-noi-sources";
 
-const { story, question } = buildStory("dai-cung-mon", {
-  gates: pair(
-    "Bạn còn nhớ cánh cổng đầu tiên chúng ta đi qua khi bắt đầu hành trình không? Đó là Ngọ Môn, cổng chính phía Nam của Hoàng thành. Qua sân Đại Triều Nghi và điện Thái Hòa, giờ đây chúng ta đến vị trí của một cánh cổng khác. Đó là Đại Cung Môn, lối vào chính của Tử Cấm Thành.",
-    "Do you remember the first gate on our walk? That was Ngọ Môn, the main southern entrance to the Imperial City. Beyond the Great Court of Ceremonies and Thái Hòa Palace, we’ve reached the site of another gateway. This was Đại Cung Môn, the Great Palace Gate, the main entrance to the Forbidden Purple City."
+const { story, storyCitations, question } = buildStory("dai-cung-mon", {
+  gates: cited(
+    "Từ Ngọ Môn, cổng chính phía nam của Hoàng thành,[] chúng ta đã đi qua sân Đại Triều Nghi và điện Thái Hòa để đến vị trí Đại Cung Môn, lối vào chính của Tử Cấm Thành.[]",
+    "From Ngọ Môn, the southern entrance to the Imperial City,[] we’ve walked through the Great Court of Ceremonies and Thái Hòa Palace to the site of Đại Cung Môn, the main gateway to the Forbidden Purple City.[]",
+    gate, inner
   ),
   threshold: pair(
-    "Tại sao đã qua cổng chính của Hoàng thành mà lại còn một cổng chính nữa? Để trả lời, bạn hãy hình dung ba vòng thành nằm lồng vào nhau. Ngoài cùng là Kinh thành Huế. Bên trong Kinh thành là Hoàng thành. Sâu hơn nữa, ở phía trong Hoàng thành, mới là Tử Cấm Thành.",
-    "Why a second main gate when we’ve already passed through one? Picture three walled enclosures, one inside the next. The outermost is the Citadel of Huế. Within the Citadel lies the Imperial City. And within the Imperial City is a third enclosure, the Forbidden Purple City."
+    "Nếu thấy lạ vì vừa qua một cổng chính đã gặp thêm một cổng chính khác, bạn hãy hình dung ba vòng thành lồng vào nhau. Bao ngoài là Kinh thành Huế, bên trong là Hoàng thành, và sâu hơn nữa mới đến Tử Cấm Thành.",
+    "If it seems odd to reach a second main gate just after passing through one, picture three enclosures, one inside the next. The Citadel surrounds the Imperial City, and deeper inside lies the Forbidden Purple City."
   ),
   life: pair(
     "Bạn vừa đi qua nơi triều đình tổ chức các buổi đại lễ. Còn Tử Cấm Thành là nơi ở và sinh hoạt của nhà vua cùng hoàng gia. Đại Cung Môn nối hai không gian ấy. Nếu ở sân chầu, chúng ta hình dung nhà vua trong một buổi đại triều, thì từ đây, câu chuyện sẽ dần chuyển sang đời sống bên trong hoàng cung.",
@@ -20,17 +21,20 @@ const { story, question } = buildStory("dai-cung-mon", {
     "Ba công trình trên đường đi của chúng ta còn có chung một mốc lịch sử. Năm 1833, dưới triều vua Minh Mạng, triều đình cho xây dựng Đại Cung Môn và Ngọ Môn. Cũng trong đợt ấy, điện Thái Hòa được dời về phía Nam và xây lại với quy mô lớn hơn.",
     "The three landmarks on our walk share a moment in history. In 1833, during the reign of Minh Mạng, the court had both Đại Cung Môn and Ngọ Môn built. As part of the same undertaking, Thái Hòa Palace was moved south and rebuilt on a larger scale."
   ),
-  workforce: pair(
-    "Khi kể chuyện ở Ngọ Môn, chúng ta đã nhắc đến một vạn binh lính. Trong bộ sử Đại Nam thực lục, việc điều động lực lượng này được ghi cùng với việc xây dựng cả hai cổng và ngôi điện. Như vậy, con số một vạn là dành cho cả đợt xây dựng, chứ không riêng cánh cổng nào.",
-    "At Ngọ Môn we heard about ten thousand soldiers. The imperial chronicles, Đại Nam thực lục, record their mobilization alongside the work on both gates and the palace. That figure belongs to the undertaking as a whole, rather than to either gate alone."
+  workforce: cited(
+    "Khi kể chuyện ở Ngọ Môn, chúng ta đã nhắc đến một vạn binh lính. Trong bộ sử Đại Nam thực lục, việc điều động lực lượng này được ghi cùng với việc xây dựng cả hai cổng và ngôi điện. Như vậy, con số một vạn là dành cho cả đợt xây dựng, chứ không riêng cánh cổng nào.[]",
+    "At Ngọ Môn we heard about ten thousand soldiers. The imperial chronicles, Đại Nam thực lục, record their mobilization alongside the work on both gates and the palace. That figure belongs to the undertaking as a whole, rather than to either gate alone.[]",
+    archives
   ),
-  structure: pair(
-    "Muốn hình dung cánh cổng cũ, bạn hãy bắt đầu từ mặt đất. Theo mô tả của Trung tâm Bảo tồn Di tích Cố đô Huế, mỗi cột gỗ đều có đế đá kê bên dưới. Có tất cả hai mươi bốn cột. Cổng rộng năm gian, mái lợp ngói hoàng lưu ly, phía trước treo biển đề ba chữ Đại Cung Môn.",
-    "To picture the old gateway, start at ground level. The Huế Monuments Conservation Centre describes a stone base beneath each wooden column. There were twenty-four columns in all. The gateway spanned five bays, with yellow glazed roof tiles and a tablet bearing the name Đại Cung Môn on the front."
+  structure: cited(
+    "Muốn hình dung cánh cổng cũ, bạn hãy bắt đầu từ những đế đá kê bên dưới hai mươi bốn cột gỗ, rồi đưa mắt lên mái ngói hoàng lưu ly phủ năm gian và tấm biển phía trước đề ba chữ Đại Cung Môn.[]",
+    "To picture the old gateway, start with the stone bases beneath its twenty-four wooden columns, then imagine looking up at the yellow glazed tiles over the five bays and the tablet bearing the name Đại Cung Môn.[]",
+    inner
   ),
-  procession: pair(
-    "Ngày thường, cấm y vệ canh giữ cửa này cả ngày lẫn đêm. Đến ngày đại lễ, trước cửa còn có kiệu vua và các đồ nghi trượng. Quan văn, quan võ và binh lính chờ ở ngoài để đón nhà vua từ điện Cần Chánh hoặc cung Càn Thành. Bạn thử đi ngược chiều đoàn rước ấy trong trí tưởng tượng. Chúng ta đang tiến dần về phía những nơi nhà vua từng sống và làm việc.",
-    "Guards watched this gate day and night. For great ceremonies the imperial palanquin and ceremonial regalia were set out here. Civil and military officials and soldiers waited outside to escort the emperor from Cần Chánh Hall or Càn Thành Palace. Picture walking against the direction of that procession. We’re moving towards the places where emperors lived and worked."
+  procession: cited(
+    "Ngày thường, cấm y vệ canh giữ cửa này cả ngày lẫn đêm. Đến ngày đại lễ, trước cửa còn có kiệu vua và các đồ nghi trượng. Quan văn, quan võ và binh lính chờ ở ngoài để đón nhà vua từ điện Cần Chánh hoặc cung Càn Thành. Bạn thử đi ngược chiều đoàn rước ấy trong trí tưởng tượng. Chúng ta đang tiến dần về phía những nơi nhà vua từng sống và làm việc.[]",
+    "Guards watched this gate day and night. For great ceremonies the imperial palanquin and ceremonial regalia were set out here. Civil and military officials and soldiers waited outside to escort the emperor from Cần Chánh Hall or Càn Thành Palace. Picture walking against the direction of that procession. We’re moving towards the places where emperors lived and worked.[]",
+    inner
   ),
 });
 
@@ -67,6 +71,7 @@ export const daiCungMon: Stop = {
   name: pair("Đại Cung Môn & Tử Cấm Thành", "Đại Cung Môn & the Forbidden Purple City"),
   summary: pair("Hình dung cổng phía nam Tử Cấm Thành và đoàn rước vua đi dự đại lễ.", "Picture the southern gate of the Forbidden Purple City as an imperial procession forms."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Hai cổng", "Two gates"),

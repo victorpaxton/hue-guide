@@ -1,9 +1,9 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
 import { archives, city, exhibition, heritage } from "../dai-noi-sources";
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 
-const { story, question } = buildStory("cau-trung-dao", {
+const { story, storyCitations, question } = buildStory("cau-trung-dao", {
   bridge: pair(
     "Từ cầu Trung Đạo, mời bạn nhìn về phía điện Thái Hòa. Giữa bạn và ngôi điện là một khoảng sân rộng. Trước khi bước lên thềm điện, chúng ta hãy dừng lại ở sân chầu phía trước để tìm hiểu xem một buổi đại triều diễn ra như thế nào.",
     "From Trung Đạo Bridge, look towards Thái Hòa Palace. Notice the broad courtyard in front of the building. Before we approach the palace steps, let’s pause here to explore what happened in this courtyard during a grand audience."
@@ -20,9 +20,10 @@ const { story, question } = buildStory("cau-trung-dao", {
     "Trước hết, hãy nhìn xuống mặt sân. Đá dùng để lát sân là đá Thanh, tức đá từ Thanh Hóa. Nếu đưa mắt từ phía cầu về phía điện, bạn sẽ thấy mặt sân có sự thay đổi về độ cao.",
     "Start by looking down at the paving. The stone is known as đá Thanh, a name that tells you where it came from: Thanh Hóa. Now let your gaze travel from the bridge towards the palace and notice the change in the level of the ground."
   ),
-  tiers: pair(
-    "Sân chầu được chia làm hai cấp. Cấp trên dành cho các quan từ tam phẩm trở lên, còn các quan có phẩm hàm thấp hơn đứng ở cấp dưới. Như vậy, ngay cả độ cao của nơi đứng cũng cho biết phần nào địa vị của một người trong triều.",
-    "The courtyard has two levels. Officials of the third rank and above stood on the upper level. Those of lower rank stood on the level below. Even the height of the ground beneath an official’s feet gave you a clue to their standing at court."
+  tiers: cited(
+    "Sân chầu có hai cấp: các quan từ tam phẩm trở lên đứng ở cấp trên, còn các quan có phẩm hàm thấp hơn đứng ở cấp dưới.[] Chỉ cần nhìn độ cao của chỗ đứng, bạn đã biết phần nào địa vị của một người trong triều.",
+    "Officials of the third rank and above stood on the upper of the courtyard’s two levels, while those of lower rank stood below.[] Even the height of the ground beneath an official’s feet gave you a clue to their standing at court.",
+    city
   ),
   markers: pair(
     "Nhưng biết mình đứng ở cấp sân nào thì vẫn chưa đủ. Bạn hãy thử tìm hai hàng trụ đá ở hai bên sân. Những trụ đá này được gọi là Phẩm Sơn. Trên trụ có ghi phẩm trật để các quan biết vị trí đứng của mình trong hàng.",
@@ -40,9 +41,10 @@ const { story, question } = buildStory("cau-trung-dao", {
     "Vậy những ai được vào bên trong? Trong buổi đại triều, đứng chầu trong điện cùng các hoàng thân là bốn vị đại thần cao nhất, thường được gọi là Tứ trụ. Phần lớn các quan dự lễ từ ngoài sân.",
     "Who went inside? At a grand audience, the imperial princes were joined in the hall by the four highest ministers, known as the Tứ trụ, or Four Pillars. Most officials took part in the ceremony from out here in the courtyard."
   ),
-  schedule: pair(
-    "Những buổi đại triều như thế diễn ra theo lịch định kỳ, mỗi tháng hai lần, vào ngày mồng một và ngày rằm, tức ngày mười lăm âm lịch. Cứ đến hai ngày ấy, vị trí của từng người trên sân lại được xác định theo phẩm hàm của mình.",
-    "These grand audiences followed a regular schedule. They were held twice a month, on the first and fifteenth days of the lunar month. On each of those days, an official’s rank determined their place in the courtyard."
+  schedule: cited(
+    "Những buổi đại triều như thế diễn ra theo lịch định kỳ, mỗi tháng hai lần, vào ngày mồng một và ngày rằm, tức ngày mười lăm âm lịch. Cứ đến hai ngày ấy, vị trí của từng người trên sân lại được xác định theo phẩm hàm của mình.[]",
+    "These grand audiences followed a regular schedule. They were held twice a month, on the first and fifteenth days of the lunar month. On each of those days, an official’s rank determined their place in the courtyard.[]",
+    city
   ),
   occasions: pair(
     "Ngoài những buổi đại triều định kỳ, điện Thái Hòa còn là nơi triều đình tổ chức lễ mừng sinh nhật nhà vua và đón tiếp sứ thần.",
@@ -52,21 +54,23 @@ const { story, question } = buildStory("cau-trung-dao", {
     "Vào dịp Tết Nguyên đán, nhà vua ngự ở điện Thái Hòa để nhận lời chúc mừng của các hoàng thân và bá quan. Bạn thử hình dung cảnh những người đến dự lễ đầu năm cùng hướng về ngôi điện trước mặt mình.",
     "At Lunar New Year, the emperor received greetings from imperial princes and court officials at Thái Hòa Palace. Imagine those gathering for the New Year ceremony turning towards the palace in front of you."
   ),
-  ceremonialArea: pair(
-    "Cả khoảng không gian bạn vừa đi qua, từ Ngọ Môn đến điện Thái Hòa, thuộc khu vực cử hành đại lễ của triều Nguyễn.",
-    "The whole stretch you’ve just walked, from Ngọ Môn to Thái Hòa Palace, formed the ceremonial grounds of the Nguyễn court."
+  ceremonialArea: cited(
+    "Cả khoảng không gian bạn vừa đi qua, từ Ngọ Môn đến điện Thái Hòa, thuộc khu vực cử hành đại lễ của triều Nguyễn.[]",
+    "The whole stretch you’ve just walked, from Ngọ Môn to Thái Hòa Palace, formed the ceremonial grounds of the Nguyễn court.[]",
+    heritage
   ),
   proclamation: pair(
     "Sân điện Thái Hòa còn gắn với một nghi lễ liên quan đến chuyện thi cử. Đó là lễ Truyền lô, tức lễ xướng tên những người thi đỗ. Lần này, thay vì nhìn vào những hàng trụ đá ghi phẩm hàm, bạn hãy thử hình dung cảm giác của một người được xướng tên ở nơi đây.",
     "The courtyard also has a connection with the imperial examinations. One ceremony, called Truyền lô, was the public announcement of the names of successful candidates. For a moment, turn your attention away from the ranks carved in stone and imagine what it would have felt like to hear your own name called out here."
   ),
-  record: pair(
-    "Trong Châu bản triều Nguyễn còn lưu một bản tấu của Bộ Lễ đề ngày hai mươi bảy tháng ba năm Tự Đức thứ sáu, tức năm 1853. Bản tấu đề cập đến việc làm lễ Truyền lô ở sân điện Thái Hòa cho một kỳ thi gọi là Chế khoa.",
-    "Among the Nguyễn dynasty’s imperial archives is a memorial from the Ministry of Rites. It bears the date of the twenty-seventh day of the third month of Tự Đức’s sixth year, in 1853. The document concerns holding a Truyền lô ceremony in this courtyard for an examination known as Chế khoa."
+  record: cited(
+    "Trong Châu bản triều Nguyễn còn lưu một bản tấu của Bộ Lễ đề ngày hai mươi bảy tháng ba năm Tự Đức thứ sáu, tức năm 1853. Bản tấu đề cập đến việc làm lễ Truyền lô ở sân điện Thái Hòa cho một kỳ thi gọi là Chế khoa.[]",
+    "Among the Nguyễn dynasty’s imperial archives is a memorial from the Ministry of Rites. It bears the date of the twenty-seventh day of the third month of Tự Đức’s sixth year, in 1853. The document concerns holding a Truyền lô ceremony in this courtyard for an examination known as Chế khoa.[]",
+    archives
   ),
   reflection: pair(
-    "Bây giờ, khi nhìn lại khoảng sân, bạn có thể hình dung rõ hơn quang cảnh một buổi đại triều. Hai cấp sân, hai hàng trụ đá, rồi những hàng quan văn, quan võ cùng hướng về một phía. Chính cách sắp xếp ấy giúp chúng ta hiểu vì sao sân chầu và ngôi điện phía trước luôn được nhắc đến cùng nhau.",
-    "Look back across the courtyard. You can now picture the scene at a grand audience: two levels, two rows of stone markers, and lines of civil and military officials all facing the same way. That arrangement helps explain why accounts of the palace so often describe the courtyard alongside it."
+    "Khi nhìn lại khoảng sân, bạn có thể hình dung các hàng quan văn, quan võ đứng trên hai cấp sân, theo hai hàng trụ đá và cùng hướng về ngôi điện. Nhìn theo hướng ấy, bạn sẽ thấy sân chầu và điện Thái Hòa là hai phần của cùng một buổi đại triều.",
+    "Look back across the courtyard and picture civil and military officials taking their places on the two levels, guided by the stone markers and all facing the palace. Follow their gaze and you can see how this courtyard and Thái Hòa Palace worked together during a grand audience."
   ),
   platform: pair(
     "Trước khi đi tiếp, bạn hãy nhìn lên phần nền của ngôi điện. Nền điện cao hơn tầng sân chầu thứ nhất một mét. Điểm dừng tiếp theo của chúng ta chính là điện Thái Hòa, nơi đặt ngai vàng của các vua Nguyễn.",
@@ -143,6 +147,7 @@ export const cauTrungDao: Stop = {
   name: pair("Cầu Trung Đạo & Sân Đại Triều Nghi", "Trung Đạo Bridge & the Great Court of Ceremonies"),
   summary: pair("Qua cầu Trung Đạo, tìm hiểu cách các quan tìm chỗ đứng trong sân chầu trước điện Thái Hòa.", "Cross Trung Đạo Bridge and discover how officials found their places in the courtyard of Thái Hòa Palace."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Hai lần mỗi tháng", "Twice a month"),

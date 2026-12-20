@@ -1,20 +1,22 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { sculpture } from "../le-loi-sources";
 
-const { story, question } = buildStory("diem-phung-thi", {
+const { story, storyCitations, question } = buildStory("diem-phung-thi", {
   look: pair(
     "Ở điểm dừng này, mời bạn thử một cử động nhỏ. Hãy nhấc nhẹ hai vai rồi thu người lại. Nếu muốn diễn tả tư thế ấy bằng đất nung, bạn sẽ bắt đầu từ gương mặt, đôi tay hay chính đường cong của vai?",
     "At this stop, try a small movement. Lift your shoulders slightly and draw them in. If you were going to convey that posture in clay, where would you begin? With the face, the hands, or the curve of the shoulders?"
   ),
-  gesture: pair(
-    "Trong bài viết về điêu khắc Điềm Phùng Thị, Phan Thanh Bình dừng lại ở một tác phẩm nhỏ mang tên Bà Vú Già. Theo cách nhìn của ông, chỉ một chỗ nhấn vào khối đất nung đã gợi ra dáng người rụt vai, co ro. Bạn vừa thử làm động tác mà ông nhận ra trong tượng.",
-    "In his essay on Điềm Phùng Thị’s sculpture, Phan Thanh Bình pauses over a small work called Bà Vú Già, The Old Nurse. To his eye a single accent in the terracotta suggests a figure huddled into raised shoulders. You’ve just tried the gesture he sees in the sculpture."
+  gesture: cited(
+    "Nếu vừa thử rụt vai, bạn đã có một gợi ý để hình dung Bà Vú Già, tác phẩm nhỏ bằng đất nung của Điềm Phùng Thị. Phan Thanh Bình nhận ra dáng người co ro ấy chỉ từ một điểm nhấn trên khối đất.[]",
+    "If you’ve just hunched your shoulders, you already have a way into The Old Nurse, a small terracotta work by Điềm Phùng Thị. Phan Thanh Bình sees that huddled posture in a single accent in the clay.[]",
+    sculpture
   ),
-  study: pair(
-    "Trước khi theo đuổi điêu khắc ở Paris, Điềm Phùng Thị từng học y tại Hà Nội rồi sang Pháp học tiếp. Xa hơn nữa, thời còn ở Huế, bà là nữ sinh Đồng Khánh. Lát nữa ta sẽ dừng ở ngôi trường từng mang tên ấy.",
-    "Before taking up sculpture in Paris, Điềm Phùng Thị studied medicine in Hà Nội and continued her studies in France. Earlier still, she had been a pupil at Đồng Khánh in Huế. Our next stop is the school that once bore that name."
+  study: cited(
+    "Trước khi theo đuổi điêu khắc ở Paris, Điềm Phùng Thị từng học y tại Hà Nội rồi sang Pháp học tiếp. Xa hơn nữa, thời còn ở Huế, bà là nữ sinh Đồng Khánh. Lát nữa ta sẽ dừng ở ngôi trường từng mang tên ấy.[]",
+    "Before taking up sculpture in Paris, Điềm Phùng Thị studied medicine in Hà Nội and continued her studies in France. Earlier still, she had been a pupil at Đồng Khánh in Huế. Our next stop is the school that once bore that name.[]",
+    sculpture
   ),
   show: pair(
     "Có hai địa chỉ khác đáng nhớ trong hành trình các tác phẩm đến với công chúng. Năm 1978, một triển lãm điêu khắc của bà diễn ra ở số 16 phố Ngô Quyền, Hà Nội. Sau đó triển lãm được chuyển vào Huế.",
@@ -28,9 +30,10 @@ const { story, question } = buildStory("diem-phung-thi", {
     "Giờ hãy thử nhìn một tác phẩm khác qua lời mô tả của ông. Ở tượng thạch cao Người Đàn Bà Nhật Bản, phần đầu thu nhỏ, các khối lớn dần về phía dưới. Bạn thử dùng ngón tay vẽ trong không khí đường viền ấy.",
     "Now picture another work through his description. In the plaster sculpture Người Đàn Bà Nhật Bản, The Japanese Woman, the head is small and the forms broaden towards the base. Trace that outline in the air with a finger."
   ),
-  modules: pair(
-    "Điều khiến Phan Thanh Bình chú ý là khả năng gợi ra bao nhiêu hình ảnh từ chỉ bảy khối cơ bản. Nếu gặp một tác phẩm ghép từ những khối ấy, bạn thử tưởng tượng nhấc một khối lên rồi xoay nghiêng. Cảm giác về dáng người có thay đổi không?",
-    "What strikes Phan Thanh Bình is how much the artist can suggest with just seven basic forms. If you come across a work assembled from those forms, imagine lifting one piece and tilting it. Does your sense of the figure’s posture change?"
+  modules: cited(
+    "Điều khiến Phan Thanh Bình chú ý là khả năng gợi ra bao nhiêu hình ảnh từ chỉ bảy khối cơ bản. Nếu gặp một tác phẩm ghép từ những khối ấy, bạn thử tưởng tượng nhấc một khối lên rồi xoay nghiêng. Cảm giác về dáng người có thay đổi không?[]",
+    "What strikes Phan Thanh Bình is how much the artist can suggest with just seven basic forms. If you come across a work assembled from those forms, imagine lifting one piece and tilting it. Does your sense of the figure’s posture change?[]",
+    sculpture
   ),
 });
 
@@ -67,6 +70,7 @@ export const diemPhungThi: Stop = {
   name: pair("Trung tâm Nghệ thuật Điềm Phùng Thị", "Điềm Phùng Thị Art Centre"),
   summary: pair("Thử nhìn dáng người qua những khối đất nung trong bài viết của Phan Thanh Bình.", "Look for a human gesture in clay through Phan Thanh Bình’s reading of the sculptures."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Học vấn", "Education"),

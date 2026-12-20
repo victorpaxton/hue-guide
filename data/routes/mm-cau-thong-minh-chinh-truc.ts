@@ -1,24 +1,28 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, centre, study } from "../minh-mang-sources";
 
-const { story, question } = buildStory("mm-cau-thong-minh-chinh-truc", {
-  lake: pair(
-    "Từ Minh Lâu, mời bạn nhìn về phía cây cầu tiếp theo. Trước khi đặt chân lên cầu, hãy thử nhìn sang hai bên, lần theo bờ nước ôm lấy đồi mộ. Hồ có tên Tân Nguyệt, nghĩa là trăng non. Đường cong của bờ hồ gợi ra chính hình ảnh ấy.",
-    "From Minh Lâu, look towards the next bridge. Before stepping onto it, look to either side and follow the water around the burial hill. The lake is called Tân Nguyệt, the new moon. Its shoreline traces the curve of a young crescent."
+const { story, storyCitations, question } = buildStory("mm-cau-thong-minh-chinh-truc", {
+  lake: cited(
+    "Từ Minh Lâu, mời bạn nhìn về phía cây cầu tiếp theo. Trước khi bước lên cầu, hãy lần theo bờ nước ôm lấy đồi mộ để thấy vì sao cái tên Tân Nguyệt, nghĩa là trăng non, hợp với hình dáng mặt hồ.[]",
+    "From Minh Lâu, look towards the next bridge. Before you step onto it, follow the shore curving around the burial hill and see how it fits the name Tân Nguyệt, the new moon.[]",
+    centre
   ),
-  bridge: pair(
-    "Tên cầu có bốn tiếng, Thông Minh Chính Trực. Bạn có thể gặp đủ bốn tiếng ấy trong bản giới thiệu mộc bản Đại Nam thực lục của Trung tâm Lưu trữ quốc gia IV. Khi kể việc xây lăng dưới triều Thiệu Trị, sách ghi cây cầu này ở giữa hồ, còn bên hữu có cầu đá Yển Nguyệt.",
-    "The bridge has a four-part name, Thông Minh Chính Trực. You can find all four words in National Archives Centre IV’s presentation of the woodblocks of Đại Nam thực lục. Describing work under Thiệu Trị, the chronicle places this bridge in the middle and a stone bridge called Yển Nguyệt to the right."
+  bridge: cited(
+    "Bốn tiếng Thông Minh Chính Trực đã có trong bộ Đại Nam thực lục. Khi kể việc xây lăng dưới triều Thiệu Trị, bộ sử đặt cây cầu này ở giữa hồ, còn cầu đá Yển Nguyệt ở bên hữu.[]",
+    "The imperial chronicle Đại Nam thực lục records the bridge’s name, Thông Minh Chính Trực. In its account of work under Thiệu Trị, it places this bridge in the middle of the lake and the stone bridge Yển Nguyệt to the right.[]",
+    archives
   ),
-  span: pair(
-    "Theo khảo tả của Mai Khắc Ứng, cầu Thông Minh Chính Trực dài bốn mươi chín mét, rộng bốn mét. Hai hàng lan can thưa giúp bạn vẫn nhìn thấy mặt nước khi đi từ đồi Tam Tài sang phía Bửu Thành.",
-    "Mai Khắc Ứng describes Thông Minh Chính Trực Bridge as forty-nine metres long and four metres wide. Its open railings leave the water in view as you cross from Tam Tài Hill towards Bửu Thành."
+  span: cited(
+    "Theo khảo tả của Mai Khắc Ứng, cầu Thông Minh Chính Trực dài bốn mươi chín mét, rộng bốn mét. Hai hàng lan can thưa giúp bạn vẫn nhìn thấy mặt nước khi đi từ đồi Tam Tài sang phía Bửu Thành.[]",
+    "Mai Khắc Ứng describes Thông Minh Chính Trực Bridge as forty-nine metres long and four metres wide. Its open railings leave the water in view as you cross from Tam Tài Hill towards Bửu Thành.[]",
+    study
   ),
-  sun: pair(
-    "Thử ghép đường cong của mặt nước với vòng tường tròn ở phía trước. Trong cách đọc của Trần Đức Anh Sơn, Bửu Thành tròn tượng trưng cho mặt trời. Vậy là trong cùng một tầm nhìn, ta có cả mặt trời lẫn vầng trăng non.",
-    "Put the curve of the water together with the round wall ahead. In Trần Đức Anh Sơn’s interpretation, the circular Bửu Thành enclosure represents the sun. That gives us both sun and crescent moon in a single view."
+  sun: cited(
+    "Thử ghép đường cong của mặt nước với vòng tường tròn ở phía trước. Trong cách đọc của Trần Đức Anh Sơn, Bửu Thành tròn tượng trưng cho mặt trời. Vậy là trong cùng một tầm nhìn, ta có cả mặt trời lẫn vầng trăng non.[]",
+    "Put the curve of the water together with the round wall ahead. In Trần Đức Anh Sơn’s interpretation, the circular Bửu Thành enclosure represents the sun. That gives us both sun and crescent moon in a single view.[]",
+    centre
   ),
   yin: pair(
     "Ông còn giải thích cách đặt hai hình ấy cạnh nhau theo quan niệm âm dương. Hồ là yếu tố âm, bao bọc lấy yếu tố dương là Bửu Thành. Bạn thử dùng mắt vẽ lại thật chậm hai đường cong ấy, một đường khép kín và một đường mở.",
@@ -63,6 +67,7 @@ export const cauThongMinhChinhTruc: Stop = {
   name: pair("Cầu Thông Minh Chính Trực và hồ Tân Nguyệt", "Thông Minh Chính Trực Bridge and Tân Nguyệt Lake"),
   summary: pair("Một cây cầu thẳng giữa đường cong của hồ Tân Nguyệt.", "A straight bridge across the curve of Tân Nguyệt Lake."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Tân Nguyệt", "Crescent"),

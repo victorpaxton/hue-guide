@@ -1,28 +1,32 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, centre } from "../minh-mang-sources";
 
-const { story, question } = buildStory("mm-dai-hong-mon", {
-  axis: pair(
-    "Chào bạn đến với Hiếu Lăng, lăng vua Minh Mạng. Trước khi vào, mời bạn đứng lùi một chút để nhìn Đại Hồng Môn. Từ cổng chính này, một đường trục gọi là Thần đạo chạy suốt khu lăng, đến tận chân tường thành sau mộ vua.",
-    "Welcome to Hiếu Lăng, the tomb of Emperor Minh Mạng. Step back a little to take in Đại Hồng Gate. From this main entrance an axis called the Thần đạo runs through the grounds to the foot of the outer wall behind the imperial tomb."
+const { story, storyCitations, question } = buildStory("mm-dai-hong-mon", {
+  axis: cited(
+    "Chào bạn đến với Hiếu Lăng, lăng vua Minh Mạng. Trước khi vào, mời bạn đứng lùi một chút để nhìn Đại Hồng Môn. Từ cổng chính này, một đường trục gọi là Thần đạo chạy suốt khu lăng, đến tận chân tường thành sau mộ vua.[]",
+    "Welcome to Hiếu Lăng, the tomb of Emperor Minh Mạng. Step back a little to take in Đại Hồng Gate. From this main entrance an axis called the Thần đạo runs through the grounds to the foot of the outer wall behind the imperial tomb.[]",
+    centre
   ),
-  roof: pair(
-    "Nếu chỉ nhìn thẳng, bạn sẽ thấy ba lối đi. Bây giờ hãy nhìn lên. Trần Đức Anh Sơn đếm được hai mươi bốn lá mái cao thấp khác nhau trên cùng một cổng. Trong những hình trang trí có cả cá chép hóa rồng và rồng giữa mây.",
-    "Looking straight ahead you can make out three passages. Now look up. Trần Đức Anh Sơn counts twenty-four roof sections at different heights on this one gate. The decorations include a carp turning into a dragon and dragons among clouds."
+  roof: cited(
+    "Nhìn thẳng, bạn sẽ thấy ba lối đi, nhưng khi ngước lên theo những tầng mái cao thấp, bạn có thể hiểu vì sao Trần Đức Anh Sơn đếm được tới hai mươi bốn lá mái trên cùng một cổng. Trong các hình trang trí, hãy thử tìm cá chép hóa rồng và rồng giữa mây.[]",
+    "Look straight ahead for the three passages, then raise your eyes to the roofs at different heights. Trần Đức Anh Sơn counts twenty-four roof sections on this one gate. Among the decorations, look for a carp turning into a dragon and dragons among clouds.[]",
+    centre
   ),
-  closed: pair(
-    "Dù có ba lối, theo lời giới thiệu của Trung tâm Bảo tồn Di tích Cố đô Huế, cổng chính chỉ mở một lần để đưa quan tài nhà vua vào lăng rồi đóng lại. Hai cửa bên mang tên Tả Hồng Môn và Hữu Hồng Môn dành cho việc ra vào.",
-    "Despite those three passages, the conservation centre records that the main gate opened just once, to admit the emperor’s coffin, and was then closed. The two side gates, Tả Hồng and Hữu Hồng, provide access to the grounds."
+  closed: cited(
+    "Tuy có ba lối, cổng chính chỉ mở một lần để đưa quan tài nhà vua vào lăng rồi đóng lại.[] Việc ra vào diễn ra qua hai cửa bên, Tả Hồng Môn và Hữu Hồng Môn.",
+    "Though there are three passages, the main gate opened only once, to admit the emperor’s coffin, and was then closed.[] Access is through the side gates, Tả Hồng and Hữu Hồng.",
+    centre
   ),
   site: pair(
     "Trong lúc đi về phía cửa dành cho khách, bạn hãy thử hình dung vùng đất này trước khi có tường thành. Gần đây là ngã ba Bằng Lãng, nơi hai nguồn Tả Trạch và Hữu Trạch hợp lại thành sông Hương. Người có công tìm ra thế đất ở núi Cẩm Kê là Lê Văn Đức.",
     "As you make your way to the visitor entrance, picture this landscape before the walls went up. Nearby is Bằng Lãng, where the Tả Trạch and Hữu Trạch meet to form the Perfume River. Lê Văn Đức is credited with identifying the site at Cẩm Kê Hill."
   ),
-  map: pair(
-    "Năm 1840, vua Minh Mạng đổi tên núi Cẩm Kê thành Hiếu Sơn. Trương Đăng Quế và Bùi Công Huyên đưa người của vệ Giám thành đến đo đạc. Khi xem bản đồ dâng lên, nhà vua khen công việc kỹ càng và ban thưởng cho họ.",
-    "In 1840 Minh Mạng renamed Cẩm Kê Hill Hiếu Sơn. Trương Đăng Quế and Bùi Công Huyên took members of the imperial surveying unit to measure the ground. The emperor praised the care taken over the map they presented and rewarded them."
+  map: cited(
+    "Năm 1840, vua Minh Mạng đổi tên núi Cẩm Kê thành Hiếu Sơn. Trương Đăng Quế và Bùi Công Huyên đưa người của vệ Giám thành đến đo đạc. Khi xem bản đồ dâng lên, nhà vua khen công việc kỹ càng và ban thưởng cho họ.[]",
+    "In 1840 Minh Mạng renamed Cẩm Kê Hill Hiếu Sơn. Trương Đăng Quế and Bùi Công Huyên took members of the imperial surveying unit to measure the ground. The emperor praised the care taken over the map they presented and rewarded them.[]",
+    archives
   ),
   plan: pair(
     "Bạn không cần cầm bản đồ mới nhận ra cách sắp đặt nơi này. Thử lấy đường Thần đạo làm nếp gấp giữa một tờ giấy. Nhiều công trình phụ nằm thành đôi, bên này có một nhà, bên kia lại có nhà tương ứng. Chút nữa, ta sẽ gặp cách sắp đặt ấy ngay ở khu điện thờ.",
@@ -63,6 +67,7 @@ export const daiHongMon: Stop = {
   name: pair("Đại Hồng Môn", "Đại Hồng Gate"),
   summary: pair("Vì sao cổng chính của Hiếu Lăng lại đóng?", "Why is the main gate of Hiếu Lăng closed?"),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Cổng chính", "Main gate"),

@@ -1,12 +1,13 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { archives, centre, study } from "../minh-mang-sources";
 
-const { story, question } = buildStory("mm-bi-dinh", {
-  court: pair(
-    "Sau Đại Hồng Môn là sân Bái Đình. Bạn hãy nhìn từ mép sân đến nhà bia phía cuối, rồi thử so sánh khoảng cách ấy với bề ngang sân. Theo mô tả của Trung tâm Bảo tồn Di tích Cố đô Huế, hai chiều bằng nhau, mỗi chiều bốn mươi lăm mét.",
-    "Beyond Đại Hồng Gate lies the ceremonial court, Bái Đình. Look from the edge of the court to the pavilion at the far end, then compare that distance with the width. The conservation centre gives the same measurement for both: forty-five metres."
+const { story, storyCitations, question } = buildStory("mm-bi-dinh", {
+  court: cited(
+    "Sau Đại Hồng Môn là sân Bái Đình. Bạn hãy nhìn từ mép sân đến nhà bia phía cuối rồi so với bề ngang: hai chiều bằng nhau, mỗi chiều bốn mươi lăm mét.[]",
+    "Beyond Đại Hồng Gate lies Bái Đình, the ceremonial court. Compare the distance to the stele pavilion at the far end with the width of the court: each measures forty-five metres.[]",
+    centre
   ),
   figures: pair(
     "Mặt sân lát gạch Bát Tràng. Hai bên là hai hàng tượng đá đứng chầu. Trong đó có quan văn, quan võ, có cả voi và ngựa. Mời bạn nhìn lần lượt từ hàng bên này sang hàng bên kia, rồi trở về khoảng trống ở giữa.",
@@ -20,9 +21,10 @@ const { story, question } = buildStory("mm-bi-dinh", {
     "Người soạn văn bia là vua Thiệu Trị, con vua Minh Mạng. Ông viết về cuộc đời và công đức của cha. Vậy khi nhìn những dòng chữ này, bạn hãy nhớ đến hai người: một người được kể lại cuộc đời, một người chọn lời để kể.",
     "The author was Thiệu Trị, Minh Mạng’s son. He wrote about his father’s life and achievements. When you look at the lines of writing, think of two people: the one whose life is told and the one choosing the words."
   ),
-  works: pair(
-    "Thiệu Trị còn tiếp tục một công việc khác của cha. Khi Minh Mạng mất đầu năm 1841, lăng vẫn đang xây. Theo Trần Đức Anh Sơn, gần một vạn binh lính và thợ được huy động để tiếp tục làm theo họa đồ vua cha để lại.",
-    "Thiệu Trị also took up another task his father had begun. When Minh Mạng died early in 1841, the tomb was still under construction. Trần Đức Anh Sơn records that nearly ten thousand soldiers and craftspeople were mobilised to continue work to his father’s plans."
+  works: cited(
+    "Khi Minh Mạng mất đầu năm 1841, lăng vẫn đang xây. Thiệu Trị tiếp tục công việc của cha, với gần một vạn binh lính và thợ được huy động để làm theo họa đồ đã để lại.[]",
+    "When Minh Mạng died early in 1841, construction was still under way. Thiệu Trị carried on his father’s work, with nearly ten thousand soldiers and craftspeople called up to follow the plans he had left.[]",
+    centre
   ),
   reading: pair(
     "Một bản họa đồ giúp người thợ biết cần xây gì. Bài văn bia cho chúng ta biết người kế vị muốn ghi nhớ những gì ở vua cha. Đó là hai cách rất khác nhau để hiểu mối liên hệ giữa hai cha con ở Hiếu Lăng. Bây giờ, mời bạn đi qua sân triều lễ về phía Hiển Đức Môn.",
@@ -63,6 +65,7 @@ export const biDinh: Stop = {
   name: pair("Bi Đình và sân Bái Đình", "Stele Pavilion and Ceremonial Court"),
   summary: pair("Từ hai hàng tượng đá đến lời người con viết về vua cha.", "From two rows of stone figures to a son’s account of his father."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Sân chầu", "Court"),

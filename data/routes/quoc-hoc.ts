@@ -1,20 +1,21 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { museum } from "../le-loi-sources";
 
-const { story, question } = buildStory("quoc-hoc", {
+const { story, storyCitations, question } = buildStory("quoc-hoc", {
   address: pair(
     "Chúng ta đã đến điểm dừng cuối cùng trên đường Lê Lợi. Đây là trường Quốc Học Huế, số 12, bên bờ Nam sông Hương. Mời bạn đứng gọn trên vỉa hè để quan sát từ bên ngoài. Buổi tham quan của chúng ta hôm nay không cần đi qua cổng trường.",
     "We’ve reached the last stop on our walk along Lê Lợi Street. This is Quốc Học School, number 12, on the south bank of the Perfume River. Please keep the pavement clear as you look from outside. We won’t need to go through the school gate for today’s visit."
   ),
-  edict: pair(
-    "Trước hết, ta trở về ngày 23 tháng 10 năm 1896. Vua Thành Thái ban dụ thành lập trường Quốc Học. Theo hồ sơ di tích của Bảo tàng Hồ Chí Minh thành phố Huế, đến ngày 18 tháng 11 cùng năm, Toàn quyền Đông Dương ban hành nghị định về trường.",
-    "First, go back to 23 October 1896. Emperor Thành Thái issued the edict establishing Quốc Học. According to the Huế Hồ Chí Minh Museum’s site record, the Governor-General of Indochina issued a decree concerning the school on 18 November of that year."
+  edict: cited(
+    "Ngày 23 tháng 10 năm 1896, vua Thành Thái ban dụ thành lập trường Quốc Học. Chưa đầy một tháng sau, ngày 18 tháng 11, Toàn quyền Đông Dương ban hành nghị định về trường.[]",
+    "On 23 October 1896, Emperor Thành Thái issued the edict establishing Quốc Học. Less than a month later, on 18 November, the Governor-General of Indochina issued a decree concerning the school.[]",
+    museum
   ),
   records: pair(
-    "Tại sao hồ sơ di tích lại ghi cả hai ngày? Nếu chỉ đọc năm thành lập trên một dòng niên biểu, ta dễ bỏ qua việc có hai văn bản. Một bên là dụ của nhà vua, một bên là nghị định của chính quyền thuộc địa. Cả hai đều nói về sự ra đời của cùng một ngôi trường.",
-    "Why does the museum list both dates? A single year on a timeline can hide the fact that there were two documents. One came from the emperor, the other from the colonial administration. Both concern the founding of the same school."
+    "Hai ngày ấy đánh dấu hai văn bản về sự ra đời của cùng một ngôi trường: một bên là dụ của nhà vua, một bên là nghị định của chính quyền thuộc địa. Nếu chỉ nhớ năm thành lập là 1896, bạn sẽ dễ bỏ qua sự khác nhau ấy.",
+    "Those dates mark two documents concerning the same school’s founding: an imperial edict and a decree from the colonial administration. Remember only the year 1896 and it’s easy to miss the distinction."
   ),
   family: pair(
     "Bây giờ, mời bạn theo chân một gia đình đến Huế. Tháng năm 1906, ông Nguyễn Sinh Sắc vào kinh đô nhận việc ở Bộ Lễ. Hai người con trai là Nguyễn Tất Đạt và Nguyễn Tất Thành cùng theo cha. Người em, Nguyễn Tất Thành, sau này là Chủ tịch Hồ Chí Minh.",
@@ -24,17 +25,19 @@ const { story, question } = buildStory("quoc-hoc", {
     "Nguyễn Tất Thành theo học tại Quốc Học trong niên khóa 1908 đến 1909. Trước đó, ông là học sinh trường Pháp Việt Đông Ba ở Huế.",
     "Nguyễn Tất Thành studied at Quốc Học in the school year of 1908 to 1909. Before coming here he had been a pupil at the Đông Ba Franco-Vietnamese School in Huế."
   ),
-  exam: pair(
-    "Hồ sơ của bảo tàng kể kỹ hơn về bước chuyển trường này. Trong kỳ thi năm 1908, Nguyễn Tất Thành thuộc nhóm mười học sinh giỏi của trường Đông Ba thi vượt cấp để vào thẳng lớp đệ nhị niên, tức năm thứ hai, ở Quốc Học.",
-    "The museum gives more detail about that change of schools. In the 1908 examination, Nguyễn Tất Thành was among ten leading pupils from Đông Ba who sat an examination to skip ahead into the second year at Quốc Học."
+  exam: cited(
+    "Chính từ trường Đông Ba, Nguyễn Tất Thành cùng nhóm mười học sinh giỏi dự kỳ thi vượt cấp năm 1908 để vào thẳng lớp đệ nhị niên, tức năm thứ hai, ở Quốc Học.[]",
+    "In 1908, Nguyễn Tất Thành was among ten leading pupils from Đông Ba who sat the entrance exam to go straight into the second year at Quốc Học.[]",
+    museum
   ),
   statue: pair(
-    "Giữa sân trường có một bức tượng. Người được thể hiện ở đây chính là Nguyễn Tất Thành thời trẻ. Câu chuyện về một học trò mà chúng ta vừa lần theo qua các mốc thời gian giờ có một gương mặt.",
-    "There’s a statue in the middle of the school grounds. It depicts Nguyễn Tất Thành as a young man. The pupil whose story we’ve just traced through those dates now has a face."
+    "Cậu học trò mà chúng ta vừa lần theo qua những mốc thời gian giờ có một gương mặt: bức tượng giữa sân trường khắc họa Nguyễn Tất Thành thời trẻ.",
+    "The pupil whose story we’ve just followed has a face: a statue in the middle of the school grounds depicts Nguyễn Tất Thành as a young man."
   ),
-  tribute: pair(
-    "Năm 1990, nhân kỷ niệm một trăm năm ngày sinh của Chủ tịch Hồ Chí Minh, bảo tàng và nhà trường cùng dựng bức tượng ấy. Từ ngoài cổng, dù không nhìn rõ tượng, bạn vẫn có thể hình dung lựa chọn của những người dựng tượng: ở giữa một ngôi trường, họ tưởng nhớ một người từng là học trò ở đây.",
-    "In 1990, on the centenary of Hồ Chí Minh’s birth, the museum and the school erected the statue together. Even if you can’t see it clearly from the gate, consider the choice they made: at the heart of a school, they commemorated someone who was once a pupil here."
+  tribute: cited(
+    "Nhân kỷ niệm một trăm năm ngày sinh của Chủ tịch Hồ Chí Minh vào năm 1990, Bảo tàng Hồ Chí Minh ở Huế và nhà trường cùng dựng bức tượng ấy.[] Dù từ ngoài cổng bạn không nhìn rõ tượng, vẫn có thể hình dung lựa chọn của họ: tưởng nhớ một người ngay giữa ngôi trường ông từng theo học.",
+    "For the centenary of Hồ Chí Minh’s birth in 1990, the Hồ Chí Minh Museum in Huế and the school erected the statue together.[] Even if you can’t make it out from the gate, consider their choice: to commemorate him at the heart of the school he once attended.",
+    museum
   ),
   end: pair(
     "Chuyến đi của chúng ta khép lại ở đây. Từ tên một bến đò đến tên một người học trò, bạn muốn nhớ câu chuyện nào mỗi khi đi dọc đường Lê Lợi? Cảm ơn bạn đã đồng hành.",
@@ -54,7 +57,7 @@ const quiz: QuizQuestion[] = [
   question("meaning", "records",
     pair("Hai ngày trong năm 1896 ứng với điều gì?", "What do the two dates in 1896 refer to?"),
     [pair("Hai văn bản lập trường", "Two founding documents"), pair("Hai kỳ thi", "Two examinations"), pair("Hai lần đổi tên", "Two name changes"), pair("Hai lễ đặt đá", "Two foundation ceremonies")],
-    pair("Hồ sơ ghi cả dụ của vua và nghị định của Phủ Toàn quyền Đông Dương.", "The museum lists the imperial edict and the decree of the Governor-General’s office.")),
+    pair("Có hai văn bản: dụ của vua và nghị định của Phủ Toàn quyền Đông Dương.", "There were two documents: an imperial edict and a decree from the Governor-General’s office.")),
   question("history", "pupil",
     pair("Nguyễn Tất Thành học ở Quốc Học vào niên khóa nào?", "Which school year did Nguyễn Tất Thành attend Quốc Học?"),
     [pair("1908–1909", "1908–1909"), pair("1896–1897", "1896–1897"), pair("1915–1916", "1915–1916"), pair("1920–1921", "1920–1921")],
@@ -75,10 +78,11 @@ export const quocHoc: Stop = {
   name: pair("Trường Quốc Học Huế", "Quốc Học High School"),
   summary: pair("Từ hai văn bản lập trường đến câu chuyện một học sinh niên khóa 1908–1909.", "From two founding documents to a pupil of the 1908–1909 school year."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Văn bản", "Documents"),
-      value: pair("Hồ sơ ghi cả dụ của vua và nghị định của Phủ Toàn quyền Đông Dương.", "The museum lists the imperial edict and the decree of the Governor-General’s office."),
+      value: pair("Có hai văn bản: dụ của vua và nghị định của Phủ Toàn quyền Đông Dương.", "There were two documents: an imperial edict and a decree from the Governor-General’s office."),
       sources: [museum],
     },
     {

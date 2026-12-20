@@ -15,6 +15,12 @@ export interface Source {
   url?: string;
 }
 
+export interface StoryCitation {
+  /** Position in the plain narration, before the following space or paragraph break. */
+  offset: Record<Lang, number>;
+  source: Source;
+}
+
 export interface Coords {
   latitude: number;
   longitude: number;
@@ -96,6 +102,7 @@ export interface Stop {
   summary: Localized;
   /** Narration in reading order, with blank lines between paragraphs. */
   story: Localized;
+  storyCitations?: StoryCitation[];
   facts: Fact[];
   /**
    * Opening questions for a chat about this stop.

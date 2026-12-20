@@ -1,20 +1,22 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
-import { buildStory, pair } from "../story";
+import { buildStory, cited, pair } from "../story";
 import { bridge, debate } from "../le-loi-sources";
 
-const { story, question } = buildStory("cau-truong-tien", {
+const { story, storyCitations, question } = buildStory("cau-truong-tien", {
   water: pair(
-    "Chào bạn đến với đường Lê Lợi. Mời bạn chọn một chỗ an toàn trên lối đi bộ, nhìn dọc theo những vòm cầu Trường Tiền nối hai bờ sông Hương. Bạn thử đưa mắt từ bờ này sang bờ kia. Nếu chưa có cầu, bạn sẽ qua sông bằng cách nào?",
-    "Welcome to Lê Lợi Street. Find a safe spot on the footpath and look along the arches of Trường Tiền Bridge across the Perfume River. Let your eyes follow the crossing from one bank to the other. How would you have made that journey before the bridge was here?"
+    "Chào bạn đến với đường Lê Lợi. Mời bạn chọn một chỗ an toàn trên lối đi bộ và lần theo những vòm cầu Trường Tiền nối hai bờ sông Hương. Nếu chưa có cầu, bạn sẽ qua sông bằng cách nào?",
+    "Welcome to Lê Lợi Street. From a safe spot on the footpath, follow the arches of Trường Tiền Bridge from one bank of the Perfume River to the other. How would you have made that journey before the bridge was here?"
   ),
-  ferry: pair(
-    "Có một lời gợi ý nằm ngay dưới một bài thơ. Trong bài Sông Hương Giang, Ưng Bình nhắc đến sáu nhịp vòng cung và một bến cũ. Ở phần chú thích, ông giải thích bến cũ ấy là bến đò Trường Tiền. Theo ông, người dân đã dùng tên bến để gọi cây cầu.",
-    "A clue lies in a footnote to a poem. In Sông Hương Giang, Ưng Bình mentions six curved spans and an old landing. His note identifies it as the Trường Tiền ferry landing. In his account, people carried the name of the landing over to the bridge."
+  ferry: cited(
+    "Có một lời gợi ý nằm ngay dưới một bài thơ. Trong bài Sông Hương Giang, Ưng Bình nhắc đến sáu nhịp vòng cung và một bến cũ. Ở phần chú thích, ông giải thích bến cũ ấy là bến đò Trường Tiền. Theo ông, người dân đã dùng tên bến để gọi cây cầu.[]",
+    "A clue lies in a footnote to a poem. In Sông Hương Giang, Ưng Bình mentions six curved spans and an old landing. His note identifies it as the Trường Tiền ferry landing. In his account, people carried the name of the landing over to the bridge.[]",
+    bridge
   ),
-  debate: pair(
-    "Vậy trước cây cầu sắt có từng có một cây cầu khác ở đây không? Trong bài Lại nói chuyện cầu Tràng Tiền, Quách Tấn kể lại những cuộc trò chuyện khiến ông đặt câu hỏi ấy. Một đầu mối được đem ra bàn là tuổi của câu ca dao quen thuộc về sáu vài, mười hai nhịp.",
-    "Was there another bridge here before the iron one? In an essay on Tràng Tiền, Quách Tấn recalls conversations that led him to ask just that. One clue under discussion was the age of a familiar folk verse about the bridge, with its count of six and twelve."
+  debate: cited(
+    "Vậy trước cây cầu sắt có từng có một cây cầu khác ở đây không? Trong bài Lại nói chuyện cầu Tràng Tiền, Quách Tấn kể lại những cuộc trò chuyện khiến ông đặt câu hỏi ấy. Một đầu mối được đem ra bàn là tuổi của câu ca dao quen thuộc về sáu vài, mười hai nhịp.[]",
+    "Was there another bridge here before the iron one? In an essay on Tràng Tiền, Quách Tấn recalls conversations that led him to ask just that. One clue under discussion was the age of a familiar folk verse about the bridge, with its count of six and twelve.[]",
+    debate
   ),
   record: pair(
     "Hồ Tấn Phan và Nguyễn Thị Như Trang thử một cách khác. Họ đặt hai bản Đại Nam nhất thống chí cạnh nhau. Cùng là sách địa chí của triều Nguyễn, nhưng một bản thuộc đời Tự Đức, một bản thuộc đời Duy Tân. Điều họ tìm là sự thay đổi trong cách sách ghi lại việc qua sông.",
@@ -24,13 +26,15 @@ const { story, question } = buildStory("cau-truong-tien", {
     "Trong bản sau, mục về bến đò ghi tên Trường Tiền. Lật sang mục cầu, bạn lại gặp tên ấy, lần này là cầu sắt ở phía đông nam Kinh thành. Sách chia cầu thành sáu gian. Giờ bạn hãy nhìn lại đường cong lặp đi lặp lại trên mặt sông.",
     "In the later edition, Trường Tiền appears under ferry landings. Turn to the section on bridges and there it is again, this time as an iron bridge southeast of the Citadel. The survey describes six sections. Look again at the repeating curves above the water."
   ),
-  build: pair(
-    "Theo đoạn địa chí hai tác giả trích dẫn, cầu sắt khởi làm năm 1897 và hoàn thành năm 1899, dưới triều Thành Thái. Đó là mốc có văn bản ghi lại cho cây cầu sắt. Còn chuyện một cây cầu sớm hơn, ta nên giữ ở dạng câu hỏi.",
-    "According to the passage they quote, work on the iron bridge began in 1897 and finished in 1899, during Thành Thái’s reign. Those dates are documented for the iron bridge. The possibility of an earlier bridge is best left as a question."
+  build: cited(
+    "Dưới triều Thành Thái, cầu sắt khởi làm năm 1897 và hoàn thành năm 1899.[] Đó là hai mốc có văn bản ghi lại cho cầu sắt, còn chuyện trước đó đã có cầu hay chưa vẫn là một câu hỏi.",
+    "Work on the iron bridge began in 1897 and finished in 1899, during Thành Thái’s reign.[] Those dates are documented for the iron bridge, but whether there was an earlier bridge here is still an open question.",
+    bridge
   ),
-  storm: pair(
-    "Cũng theo đoạn ấy, trận bão năm 1904 làm sập bốn gian, chỉ còn hai. Sách ghi việc sửa cầu vào năm 1906. Trước khi đi tiếp, bạn thử nhìn lại cả sáu đường cong và hình dung khoảng trống của bốn gian cầu giữa dòng sông.",
-    "The same passage records a storm in 1904 that brought down four sections, leaving just two. Repairs are recorded in 1906. Before moving on, look back along the curves and picture the gap left by four missing sections over the river."
+  storm: cited(
+    "Trận bão năm 1904 làm sập bốn trong sáu gian cầu, và việc sửa cầu được ghi lại vào năm 1906.[] Trước khi đi tiếp, bạn thử nhìn dọc những vòm cầu và hình dung khoảng trống khi bốn gian không còn.",
+    "A storm in 1904 brought down four of the six sections, and repairs are recorded in 1906.[] Before moving on, look along the arches and picture the gap the four sections left behind.",
+    bridge
   ),
 });
 
@@ -67,6 +71,7 @@ export const cauTruongTien: Stop = {
   name: pair("Cầu Trường Tiền", "Trường Tiền Bridge"),
   summary: pair("Lần theo dấu bến đò cũ trong thơ và địa chí triều Nguyễn.", "Trace the old ferry landing through poetry and Nguyễn geography."),
   story,
+  storyCitations,
   facts: [
     {
       label: pair("Bến cũ", "Old landing"),
