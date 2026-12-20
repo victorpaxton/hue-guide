@@ -114,18 +114,12 @@ questions in both languages; never invent a citation.
   destination is now cited heritage content — the unsourced Bách Khoa test
   route has been removed, so there is no longer a place in this repo where
   scaffolding prose is acceptable.
-- **The assistant chat is outside this boundary, deliberately.** It is a
-  general chatbot: one global thread, ungrounded, given none of the curated
-  content, free to answer anything. It replaced a per-stop chat that could only
-  rephrase a stop's text and had to decline the rest.
+- **The assistant is restricted to the guide across all destinations.**
+  Gemini selects passages, not free-form answers. Only display validated
+  excerpts with their stop names or the localized polite fallback. Keep the
+  AI label and scope notice. Never use visitor messages as evidence or feed
+  assistant output into a story, quiz or stamp.
 
-  That was a product decision, and it moves a burden onto the interface. The
-  rule above still governs everything *the app* says — stop screens, stories,
-  facts, quizzes. The assistant is the model talking, and it says so: every
-  reply carries the `assistantLabel` tag and the thread opens with
-  `assistantIntro`, "nội dung do AI tạo ra". **Do not quietly blur those two.**
-  If a future change lets assistant output feed a stop screen, a stamp, or a
-  quiz, the citation rule is broken and the label no longer saves it.
 - A `"story"` quiz answer must be findable in that stop's narration. A question
   needing outside knowledge is a bad question, not a hard one.
 - An `"observation"` answer is found on the thing itself, standing in front of

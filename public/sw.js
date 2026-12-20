@@ -1,4 +1,4 @@
-const SHELL_CACHE = "shell-v1";
+const SHELL_CACHE = "shell-v2";
 const PRECACHE = [
   "/",
   "/manifest.json",

@@ -1,106 +1,100 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
 import { buildStory, cited, pair } from "../story";
-import { gate, palace } from "../dai-noi-sources";
+import { palace } from "../dai-noi-sources";
 
 const { story, storyCitations, question } = buildStory("dien-kien-trung", {
-  axis: pair(
-    "Mời bạn nhìn ngược về phía chúng ta vừa đi qua. Điện Kiến Trung nằm ở đầu phía bắc của trục đường xuyên qua giữa Tử Cấm Thành. Nếu đứng ở đây vào ba thời điểm khác nhau, bạn sẽ gặp ba cái tên: Minh Viễn, Du Cửu và Kiến Trung.",
-    "Look back in the direction we’ve come from. Kiến Trung Palace stands at the northern end of the central axis of the Forbidden Purple City. At three different moments in time, you would have heard three names for buildings here: Minh Viễn, Du Cửu and Kiến Trung."
-  ),
-  tower: cited(
-    "Dưới triều Minh Mạng, bạn hẳn sẽ thấy một công trình rất khác ở chỗ này: lầu Minh Viễn bằng gỗ, cao ba tầng. Năm 1827, đó là nơi nhà vua có thể lên hóng mát và ngắm cảnh.[]",
-    "In Minh Mạng’s reign, a very different building stood here: Minh Viễn, a three-storey wooden pavilion. In 1827 the emperor could go up there to catch the breeze and enjoy the view.[]",
+  axis: cited(
+    "Khi nhìn ngược về phía vừa đi qua, bạn thử nối những điểm dừng của chúng ta bằng một đường tưởng tượng. Từ Ngọ Môn qua điện Thái Hòa và Đại Cung Môn, đường trục của hoàng cung đi tiếp qua các điện Cần Chánh, Càn Thành và Khôn Thái rồi mới đến vị trí của Kiến Trung.[] Từ đây, câu chuyện về ngôi điện bắt đầu với một cái tên khác.",
+    "Look back the way we came and imagine drawing a line between our stops. From Ngọ Môn through Thái Hòa Palace and Đại Cung Môn, the palace axis continues past Cần Chánh, Càn Thành and Khôn Thái before reaching the site of Kiến Trung.[] The story of this site begins with another name.",
     palace
   ),
-  change: pair(
-    "Vua Thiệu Trị từng xếp cảnh lầu Minh Viễn đứng đầu trong hai mươi cảnh đẹp của kinh đô. Đến thời Tự Đức, lầu bị tháo dỡ. Năm 1913, vua Duy Tân cho dựng trên nền cũ một tòa lầu hai tầng tên là Du Cửu.",
-    "Thiệu Trị ranked the view at Minh Viễn first among twenty scenic places in the capital. The pavilion was dismantled during Tự Đức’s reign. In 1913 Duy Tân had a two-storey pavilion called Du Cửu built on the old foundations."
-  ),
-  style: cited(
-    "Sau khi lên ngôi năm 1916, Khải Định đổi tên lầu Du Cửu thành Kiến Trung rồi cho xây lại hoàn toàn từ năm 1921 đến năm 1923. Kiến trúc của ngôi điện kết hợp những nét truyền thống Việt Nam với ảnh hưởng của Pháp và thời Phục hưng Ý.[]",
-    "After taking the throne in 1916, Khải Định renamed Du Cửu as Kiến Trung and had it entirely rebuilt between 1921 and 1923. The design brings together traditional Vietnamese architecture and influences from France and the Italian Renaissance.[]",
+  rename: cited(
+    "Vào tháng sáu năm 1916, sau khi lên ngôi, vua Khải Định đổi tên lầu Du Cửu thành Kiến Trung.[] Việc đổi tên diễn ra trước khi có tòa nhà mới, nên nếu lần theo lịch sử của lầu, bạn sẽ gặp tên Kiến Trung ở cả hai bên của một lần xây dựng lại.",
+    "In June 1916, shortly after taking the throne, Khải Định renamed Du Cửu Pavilion as Kiến Trung.[] The name changed before the building did, so you’ll encounter the name Kiến Trung on both sides of a major rebuilding.",
     palace
   ),
-  home: pair(
-    "Ở điện Thái Hòa, chúng ta đã tìm hiểu về những buổi đại triều. Đến điện Kiến Trung, bạn có thể hình dung một phần khác trong cuộc sống của nhà vua. Đây từng là nơi ở và làm việc của hai vị vua cuối cùng triều Nguyễn, Khải Định và Bảo Đại.",
-    "At Thái Hòa Palace, we explored the setting for grand audiences. Here at Kiến Trung you can picture another part of an emperor’s life. The last two Nguyễn emperors, Khải Định and Bảo Đại, both lived and worked here."
-  ),
-  family: pair(
-    "Dưới thời Bảo Đại, sau khi sửa sang và lắp thêm tiện nghi, điện trở thành nơi ở chung của vua, Hoàng hậu Nam Phương và các con. Bạn thử nghĩ xem hình dung của mình về một cung điện thay đổi thế nào khi biết đây cũng là nhà của một gia đình.",
-    "After Bảo Đại had the palace refitted, it became a shared home for the emperor, Empress Nam Phương and their children. How does your picture of an imperial palace change when you think of it as a family home?"
-  ),
-  meeting: cited(
-    "Bạn còn nhớ câu chuyện vua Bảo Đại đọc Chiếu thoái vị ở Ngọ Môn không? Bây giờ, mời bạn trở lại thời điểm trước buổi lễ ấy một ngày. Ngày 29 tháng 8 năm 1945, tại điện Kiến Trung, vua Bảo Đại có cuộc gặp đầu tiên với phái đoàn Chính phủ lâm thời để bàn về việc thoái vị và chuyển giao quyền điều hành đất nước.[]",
-    "Do you remember the story of Bảo Đại reading his abdication decree at Ngọ Môn? Let’s go back to the day before that ceremony. On August 29, 1945, here at Kiến Trung Palace, Bảo Đại first met the delegation of the Provisional Government to discuss his abdication and the transfer of power.[]",
+  design: cited(
+    "Đến năm 1921, khi lầu cũ đã chật, nhà vua quyết định xây lại. Sau khi tham khảo kiến trúc châu Âu và châu Á, chính ông đưa ra kiểu thức rồi giao Bộ Công thực hiện.[] Công trình hoàn thành vào tháng năm năm 1923.",
+    "By 1921 the old pavilion had grown cramped, and the emperor decided to rebuild it. After studying European and Asian architecture he proposed a design himself and entrusted the work to the Ministry of Works.[] The building was completed in May 1923.",
     palace
   ),
-  restored: cited(
-    "Ngôi điện sụp đổ năm 1947, chỉ còn lại nền móng. Công trình trước mắt bạn là kết quả của đợt phục hồi bắt đầu vào tháng hai năm 2019 và hoàn thành đầu năm 2024.[] Vì vậy, khi nghe hai mốc 1923 và 2024, bạn đang nghe về hai lần dựng điện trên cùng một nền đất.",
-    "The palace collapsed in 1947, leaving its foundations. What you see now is the result of restoration work that began in February 2019 and finished in early 2024.[] So when you hear 1923 and 2024, think of two phases of building on the same site.",
+  arches: cited(
+    "Bạn thử bắt đầu từ những ô cửa vòm trên mặt tiền rồi nhìn lên phần mái. Khi đọc ảnh cũ, Lê Vũ Trường Giang nhận ra nét Tân cổ điển châu Âu ở mặt tiền, còn ảnh hưởng Á Đông lại hiện rõ ở những chi tiết trang trí trên mái, diềm và lan can.[] Cùng một tòa nhà, nhưng mỗi lần đổi tầm mắt, bạn lại có thêm một cách nhìn.",
+    "Start with the arched openings on the façade, then look up towards the roof. Reading historic photographs, Lê Vũ Trường Giang identifies European Neoclassical forms in the façade and East Asian influences in the ornament on the roof, eaves and railings.[] Shifting your gaze brings a different part of the design into focus.",
+    palace
+  ),
+  ceramic: cited(
+    "Đến gần hơn trong trí tưởng tượng, bạn hãy chọn một cây cột. Khung nhà dùng bê tông cốt thép, nhưng trên thân và chân cột, những mảnh men xanh, đỏ, trắng lại được ghép thành hoa văn.[] Ở khoảng cách này, câu chuyện về hai truyền thống kiến trúc nằm ngay trong sự khác biệt giữa vật liệu chịu lực và lớp trang trí bên ngoài.",
+    "Imagine moving closer to a single column. The frame used reinforced concrete, yet pieces of blue, red and white glazed ceramic formed patterns along the shafts and bases of the columns.[] At this scale the meeting of traditions lies in the contrast between the supporting structure and its decorative surface.",
+    palace
+  ),
+  home: cited(
+    "Điều thay đổi không chỉ là dáng vẻ của tòa nhà. Khải Định chọn Kiến Trung làm nơi ở chính và làm việc hằng ngày, rồi dưới thời Bảo Đại, nơi đây tiếp tục là chỗ ở chính của hoàng gia.[] Công trình hoàn thành năm 1923 bị phá hủy vào đầu tháng hai năm 1947. Khi nhìn lại mặt tiền hôm nay, bạn hãy nhớ những bức ảnh cũ đã giúp chúng ta hình dung tòa nhà của một thời như thế nào.",
+    "The change went beyond appearances. Khải Định chose Kiến Trung as his main residence and a place for daily work, and it remained the royal family’s principal home under Bảo Đại.[] The building completed in 1923 was destroyed in early February 1947. As you look back at the façade today, remember what those old photographs let us see of the earlier building.",
     palace
   ),
 });
 
 const quiz: QuizQuestion[] = [
   question("place", "axis",
-    pair("Điện Kiến Trung nằm ở đầu nào của trục giữa Tử Cấm Thành?", "Which end of the central axis does Kiến Trung occupy?"),
-    [pair("Bắc", "North"), pair("Nam", "South"), pair("Đông", "East"), pair("Tây", "West")],
-    pair("Điện Kiến Trung nằm ở đầu phía bắc trục giữa Tử Cấm Thành.", "Kiến Trung stands at the northern end of the central axis of the Forbidden Purple City.")),
-  question("place", "tower",
-    pair("Lầu Minh Viễn thời Minh Mạng có hình dáng như thế nào?", "What was Minh Viễn Pavilion like under Minh Mạng?"),
-    [pair("Lầu gỗ ba tầng", "A three-storey wooden pavilion"), pair("Nhà gỗ một tầng", "A single-storey wooden hall"), pair("Tháp đá hai tầng", "A two-storey stone tower"), pair("Cổng gạch ba tầng", "A three-storey brick gate")],
-    pair("Tòa lầu gỗ ba tầng là nơi vua hóng mát và ngắm cảnh.", "The emperor enjoyed the breeze and the view from the three-storey wooden pavilion.")),
-  question("history", "change",
-    pair("Vua Duy Tân cho dựng lầu nào năm 1913?", "Which pavilion did Duy Tân commission in 1913?"),
-    [pair("Du Cửu", "Du Cửu"), pair("Minh Viễn", "Minh Viễn"), pair("Ngũ Phụng", "Ngũ Phụng"), pair("Hiển Lâm", "Hiển Lâm")],
-    pair("Lầu Du Cửu hai tầng được dựng trên nền cũ của Minh Viễn năm 1913.", "The two-storey Du Cửu pavilion rose on the foundations of Minh Viễn in 1913.")),
+    pair("Điện nào nằm trên trục từ Đại Cung Môn tới Kiến Trung?", "Which hall lay on the axis between Đại Cung Môn and Kiến Trung?"),
+    [pair("Cần Chánh", "Cần Chánh"), pair("Thọ Ninh", "Thọ Ninh"), pair("Hòa Khiêm", "Hòa Khiêm"), pair("Sùng Ân", "Sùng Ân")],
+    pair("Từ Đại Cung Môn, đường trục đi qua điện Cần Chánh trước khi đến Kiến Trung.", "The axis passes Cần Chánh on its way from Đại Cung Môn to Kiến Trung.")),
+  question("history", "rename",
+    pair("Trước khi mang tên Kiến Trung, lầu có tên gì?", "What was the pavilion called before it became Kiến Trung?"),
+    [pair("Du Cửu", "Du Cửu"), pair("Ngũ Phụng", "Ngũ Phụng"), pair("Tịnh Minh", "Tịnh Minh"), pair("Hiển Lâm", "Hiển Lâm")],
+    pair("Năm 1916, Khải Định đổi tên lầu Du Cửu thành Kiến Trung.", "In 1916 Khải Định renamed Du Cửu as Kiến Trung.")),
+  question("history", "design",
+    pair("Nhà vua giao cơ quan nào thực hiện kiểu thức ông chọn?", "Which ministry carried out the emperor’s design?"),
+    [pair("Bộ Công", "Works"), pair("Bộ Lễ", "Rites"), pair("Bộ Binh", "War"), pair("Bộ Hộ", "Revenue")],
+    pair("Khải Định chọn kiểu thức rồi giao Bộ Công thi công.", "Khải Định chose the design and entrusted construction to the Ministry of Works.")),
+  question("meaning", "arches",
+    pair("Điều gì khiến tác giả liên hệ Kiến Trung với cả Đông và Tây?", "Why does the author associate Kiến Trung with both East and West?"),
+    [pair("Mặt tiền châu Âu và trang trí Á Đông", "European façade and East Asian ornament"), pair("Hai lần đổi tên", "Two changes of name"), pair("Hai cổng đối diện", "Two opposing gates"), pair("Hai khu vườn riêng", "Two separate gardens")],
+    pair("Tác giả nhận ra nét châu Âu ở mặt tiền và ảnh hưởng Á Đông trong trang trí.", "The author sees European forms in the façade and East Asian influences in the ornament.")),
+  question("place", "ceramic",
+    pair("Những mảnh men màu được ghép thành hoa văn ở đâu?", "Where were the coloured ceramic patterns placed?"),
+    [pair("Thân và chân cột", "Column shafts and bases"), pair("Dưới đáy hồ", "On the lake bed"), pair("Trên mặt cầu", "On a bridge deck"), pair("Trong lòng giếng", "Inside a well")],
+    pair("Những mảnh men màu tạo hoa văn trên thân và chân cột.", "Coloured ceramics formed patterns on the column shafts and bases.")),
   question("meaning", "home",
-    pair("Hai vị vua cuối triều Nguyễn sử dụng điện Kiến Trung như thế nào?", "How did the last two Nguyễn emperors use Kiến Trung Palace?"),
-    [pair("Làm nơi ở và làm việc", "As a residence and workplace"), pair("Chỉ để ngắm cảnh", "Only as a lookout"), pair("Chỉ để tổ chức đại triều", "Only for grand audiences"), pair("Làm nơi thờ tổ tiên", "As an ancestral shrine")],
-    pair("Cả Khải Định và Bảo Đại đều từng sống và làm việc tại đây.", "Both Khải Định and Bảo Đại lived and worked here.")),
-  question("meaning", "meeting",
-    pair("Vua Bảo Đại gặp phái đoàn Chính phủ lâm thời tại Kiến Trung để bàn việc gì?", "What did Bảo Đại discuss with the Provisional Government delegation at Kiến Trung?"),
-    [pair("Thoái vị và chuyển giao quyền điều hành đất nước", "Abdication and the transfer of power"), pair("Xây lại điện Kiến Trung", "Rebuilding Kiến Trung Palace"), pair("Đổi tên lầu Du Cửu", "Renaming Du Cửu Pavilion"), pair("Xếp hạng cảnh đẹp kinh đô", "Ranking the capital’s scenic sights")],
-    pair("Cuộc gặp ngày 29 tháng 8 năm 1945 liên quan đến việc thoái vị.", "The August 29, 1945 meeting concerned the emperor’s abdication.")),
-  question("history", "restored",
-    pair("Dự án phục hồi khởi công năm 2019 hoàn thành khi nào?", "When was the restoration begun in 2019 completed?"),
-    [pair("Đầu năm 2024", "Early 2024"), pair("Cuối năm 2019", "Late 2019"), pair("Đầu năm 2021", "Early 2021"), pair("Cuối năm 2022", "Late 2022")],
-    pair("Trung tâm ghi nhận việc phục hồi hoàn thành đầu năm 2024.", "The conservation centre records completion in early 2024.")),
+    pair("Kiến Trung giữ vai trò gì dưới cả Khải Định và Bảo Đại?", "What role did Kiến Trung have under both emperors?"),
+    [pair("Nơi ở chính của hoàng gia", "Principal royal residence"), pair("Trường học", "School"), pair("Nhà hát", "Theatre"), pair("Miếu thờ", "Ancestral temple")],
+    pair("Kiến Trung tiếp tục là nơi ở chính của hoàng gia dưới thời Bảo Đại.", "Kiến Trung remained the principal royal residence under Bảo Đại.")),
 ];
 
 export const dienKienTrung: Stop = {
   id: "dai-noi-hue.dien-kien-trung",
   order: 5,
   name: pair("Điện Kiến Trung", "Kiến Trung Palace"),
-  summary: pair("Ba công trình nối tiếp trên một nền đất và cuộc gặp trước lễ thoái vị.", "Three buildings on one site and a meeting on the eve of abdication."),
+  summary: pair("Từ đường nét cửa vòm đến những mảnh men màu, nhìn lại Kiến Trung thời Khải Định.", "From arched openings to coloured ceramics, explore Kiến Trung under Khải Định."),
   story,
   storyCitations,
   facts: [
     {
-      label: pair("Lầu Du Cửu", "Du Cửu Pavilion"),
-      value: pair("Lầu Du Cửu hai tầng được dựng trên nền cũ của Minh Viễn năm 1913.", "The two-storey Du Cửu pavilion rose on the foundations of Minh Viễn in 1913."),
+      label: pair("Tên cũ", "Earlier name"),
+      value: pair("Năm 1916, Khải Định đổi tên lầu Du Cửu thành Kiến Trung.", "In 1916 Khải Định renamed Du Cửu as Kiến Trung."),
       sources: [palace],
     },
     {
-      label: pair("Cuộc gặp", "Meeting"),
-      value: pair("Cuộc gặp ngày 29 tháng 8 năm 1945 liên quan đến việc thoái vị.", "The August 29, 1945 meeting concerned the emperor’s abdication."),
+      label: pair("Người chọn kiểu thức", "Choosing the design"),
+      value: pair("Khải Định chọn kiểu thức rồi giao Bộ Công thi công.", "Khải Định chose the design and entrusted construction to the Ministry of Works."),
       sources: [palace],
     },
     {
-      label: pair("Phục hồi", "Restoration"),
-      value: pair("Trung tâm ghi nhận việc phục hồi hoàn thành đầu năm 2024.", "The conservation centre records completion in early 2024."),
+      label: pair("Khảm sành sứ", "Ceramic mosaic"),
+      value: pair("Những mảnh men màu tạo hoa văn trên thân và chân cột.", "Coloured ceramics formed patterns on the column shafts and bases."),
       sources: [palace],
     },
   ],
   suggestedQuestions: [
-    pair("Điện Kiến Trung nằm ở đầu nào của trục giữa Tử Cấm Thành?", "Which end of the central axis does Kiến Trung occupy?"),
-    pair("Vua Duy Tân cho dựng lầu nào năm 1913?", "Which pavilion did Duy Tân commission in 1913?"),
-    pair("Vua Bảo Đại gặp phái đoàn Chính phủ lâm thời tại Kiến Trung để bàn việc gì?", "What did Bảo Đại discuss with the Provisional Government delegation at Kiến Trung?"),
+    pair("Điện nào nằm trên trục từ Đại Cung Môn tới Kiến Trung?", "Which hall lay on the axis between Đại Cung Môn and Kiến Trung?"),
+    pair("Trước khi mang tên Kiến Trung, lầu có tên gì?", "What was the pavilion called before it became Kiến Trung?"),
+    pair("Nhà vua giao cơ quan nào thực hiện kiểu thức ông chọn?", "Which ministry carried out the emperor’s design?"),
   ],
   quiz,
   coords: { latitude: 16.4710479, longitude: 107.5765559 },
   coordsVerified: false,
   triggerRadiusM: 35,
-  sources: [palace, gate],
+  sources: [palace],
 };

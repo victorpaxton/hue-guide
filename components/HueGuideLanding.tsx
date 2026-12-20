@@ -26,19 +26,11 @@ const COLORS = {
 };
 
 const ASSETS = {
-  ngoMon: "/images/ngo-mon.png",
-  androidQr: "/images/qr-android.png",
-  iosQr: "/images/qr-ios.png",
+  heroLogo: "/icon-512.png",
+  accessQr: "/images/qr-ios.png",
 };
 
-// ============================================
-// CHANGE THESE TO YOUR REAL LINKS
-// ============================================
-
-const LINKS = {
-  android: "https://expo.dev/accounts/thang.huynhcsk20/projects/cultural/builds/5d383d78-5b39-4c01-9e89-c0ef5c218828",
-  ios: "https://hue-guide.netlify.app/",
-};
+const GUIDE_URL = "https://hue-guide.netlify.app/";
 
 const APP_SCREENS = [
   {
@@ -109,6 +101,7 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
                 ]}
               >
                 <View style={styles.brand}>
+                  <Image source={{ uri: "/icon-192.png" }} style={styles.brandIcon} />
                   <Text style={styles.brandText}>HUE GUIDE</Text>
                 </View>
 
@@ -142,7 +135,7 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
 
                 <View style={styles.buttons}>
                   <Pressable
-                    onPress={() => Linking.openURL(LINKS.ios)}
+                    onPress={() => Linking.openURL(GUIDE_URL)}
                     style={({ pressed }) => [
                       styles.primaryButton,
                       pressed && styles.pressed,
@@ -155,10 +148,6 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
                     <Text style={styles.arrow}>→</Text>
                   </Pressable>
                 </View>
-
-                <Text style={styles.credit}>
-                  Sản phẩm của nhóm nghiên cứu · Trường THCS Chu Văn An
-                </Text>
               </View>
 
               {/* RIGHT */}
@@ -171,12 +160,10 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
                 <View style={styles.imageHalo} />
 
                 <Image
-                  source={{ uri: ASSETS.ngoMon }}
-                  resizeMode="cover"
-                  style={[
-                    styles.ngoMon,
-                    isMobile && styles.ngoMonMobile,
-                  ]}
+                  source={{ uri: ASSETS.heroLogo }}
+                  accessibilityLabel="Logo HUE GUIDE"
+                  resizeMode="contain"
+                  style={[styles.heroLogo, isMobile && styles.heroLogoMobile]}
                 />
               </View>
             </View>
@@ -195,12 +182,13 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
 >
   <View style={styles.showcaseContainer}>
 
-<View
-  style={[
-    styles.showcaseHeading,
-    isMobile && styles.showcaseHeadingMobile,
-  ]}
->      <Text style={styles.showcaseKicker}>
+    <View
+      style={[
+        styles.showcaseHeading,
+        isMobile && styles.showcaseHeadingMobile,
+      ]}
+    >
+      <Text style={styles.showcaseKicker}>
         KHÁM PHÁ HUẾ
       </Text>
 
@@ -308,56 +296,33 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
 </View>
 
         {/* =====================================================
-            DOWNLOAD
+            ACCESS
         ===================================================== */}
 
-        <View style={styles.downloadSection}>
-          <View style={styles.downloadContainer}>
-            <Text style={styles.downloadKicker}>
-              BẮT ĐẦU KHÁM PHÁ
-            </Text>
-
-            <Text
-              style={[
-                styles.downloadTitle,
-                isMobile && styles.downloadTitleMobile,
-              ]}
-            >
-              Trải nghiệm HUE GUIDE
-            </Text>
-
-            <Text style={styles.downloadDescription}>
-              Chọn cách bạn muốn trải nghiệm HUE GUIDE.
-              Quét mã QR hoặc mở trực tiếp đường dẫn.
-            </Text>
-
-            <View
-              style={[
-                styles.downloadGrid,
-                isMobile && styles.downloadGridMobile,
-              ]}
-            >
-              {/* ANDROID */}
-
-              <DownloadCard
-                badge="ANDROID"
-                title="Dành cho Android"
-                description="Tải và cài đặt ứng dụng HUE GUIDE trên thiết bị Android."
-                qr={ASSETS.androidQr}
-                link={LINKS.android}
-              />
-
-              {/* IOS / WEB */}
-
-              <DownloadCard
-                badge="IPHONE / WEB"
-                title="Dành cho iPhone"
-                description="Truy cập HUE GUIDE trên iPhone hoặc bất kỳ trình duyệt nào."
-                qr={ASSETS.iosQr}
-                link={LINKS.ios}
-              />
-            </View>
+        <View style={styles.accessSection}>
+          <Text style={styles.accessKicker}>BẮT ĐẦU KHÁM PHÁ</Text>
+          <Text style={[styles.accessTitle, isMobile && styles.accessTitleMobile]}>
+            Trải nghiệm HUE GUIDE
+          </Text>
+          <Text style={styles.accessDescription}>
+            Quét mã QR để truy cập nền tảng hoặc nhấn nút bên dưới.
+          </Text>
+          <View style={styles.qrFrame}>
+            <Image
+              source={{ uri: ASSETS.accessQr }}
+              accessibilityLabel="Mã QR truy cập HUE GUIDE"
+              resizeMode="contain"
+              style={styles.qr}
+            />
           </View>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(GUIDE_URL)}
+            style={({ pressed }) => [styles.openButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.openButtonText}>MỞ HUE GUIDE</Text>
+            <Text style={styles.openButtonArrow}>→</Text>
+          </Pressable>
         </View>
 
         {/* =====================================================
@@ -366,69 +331,9 @@ const mobilePhoneHeight = mobilePhoneWidth * 2.05;
 
         <View style={styles.footer}>
           <Text style={styles.footerTitle}>HUE GUIDE</Text>
-
-          <Text style={styles.footerText}>
-            Sản phẩm của nhóm nghiên cứu · Trường THCS Chu Văn An
-          </Text>
         </View>
       </ScrollView>
     </>
-  );
-}
-
-function DownloadCard({
-  badge,
-  title,
-  description,
-  qr,
-  link,
-}: {
-  badge: string;
-  title: string;
-  description: string;
-  qr: string;
-  link: string;
-}) {
-  return (
-    <View style={styles.downloadCard}>
-      <View style={styles.downloadInfo}>
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{badge}</Text>
-        </View>
-
-        <Text style={styles.cardTitle}>{title}</Text>
-
-        <Text style={styles.cardDescription}>
-          {description}
-        </Text>
-
-        <Pressable
-          onPress={() => Linking.openURL(link)}
-          style={({ pressed }) => [
-            styles.openButton,
-            pressed && styles.pressed,
-          ]}
-        >
-          <Text style={styles.openButtonText}>MỞ LINK</Text>
-
-          <Text style={styles.openButtonArrow}>→</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.qrContainer}>
-        <View style={styles.qrFrame}>
-          <Image
-            source={{ uri: qr }}
-            resizeMode="contain"
-            style={styles.qr}
-          />
-        </View>
-
-        <Text style={styles.scanText}>
-          QUÉT ĐỂ TRUY CẬP
-        </Text>
-      </View>
-    </View>
   );
 }
 
@@ -489,15 +394,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: COLORS.red,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  brandIconText: {
-    color: COLORS.white,
-    fontSize: 20,
-    fontWeight: "800",
   },
 
   brandText: {
@@ -609,11 +505,6 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }],
   },
 
-  credit: {
-    marginTop: 20,
-    color: COLORS.muted,
-    fontSize: 11,
-  },
 
   // =========================================================
   // HERO IMAGE
@@ -644,11 +535,10 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
 
-  ngoMon: {
-    width: 570,
-    height: 425,
-
-    maxWidth: "100%",
+  heroLogo: {
+    width: "100%",
+    maxWidth: 425,
+    aspectRatio: 1,
 
     borderRadius: 25,
     borderWidth: 6,
@@ -665,9 +555,8 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
 
-  ngoMonMobile: {
-    width: "100%",
-    height: 320,
+  heroLogoMobile: {
+    maxWidth: 320,
   },
 
   imageLabel: {
@@ -741,28 +630,19 @@ const styles = StyleSheet.create({
   },
 
   // =========================================================
-  // DOWNLOAD
+  // ACCESS
   // =========================================================
 
-  downloadSection: {
-    backgroundColor: "#F5E9D1",
-
-    paddingVertical: 90,
-
+  accessSection: {
+    backgroundColor: COLORS.cream,
+    alignItems: "center",
+    paddingHorizontal: 24,
+    paddingVertical: 64,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
   },
 
-  downloadContainer: {
-    width: "100%",
-    maxWidth: 1180,
-
-    alignSelf: "center",
-
-    paddingHorizontal: 28,
-  },
-
-  downloadKicker: {
+  accessKicker: {
     color: COLORS.goldDark,
     textAlign: "center",
 
@@ -773,7 +653,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 
-  downloadTitle: {
+  accessTitle: {
     color: COLORS.brown,
 
     textAlign: "center",
@@ -783,12 +663,12 @@ const styles = StyleSheet.create({
     fontWeight: "900",
   },
 
-  downloadTitleMobile: {
+  accessTitleMobile: {
     fontSize: 34,
     lineHeight: 41,
   },
 
-  downloadDescription: {
+  accessDescription: {
     alignSelf: "center",
 
     maxWidth: 620,
@@ -801,86 +681,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
 
     marginTop: 14,
-    marginBottom: 42,
-  },
-
-  downloadGrid: {
-    flexDirection: "row",
-    gap: 20,
-  },
-
-  downloadGridMobile: {
-    flexDirection: "column",
-  },
-
-  downloadCard: {
-    flex: 1,
-
-    minHeight: 290,
-
-    padding: 28,
-
-    borderRadius: 24,
-
-    backgroundColor: COLORS.background,
-
-    borderWidth: 1,
-    borderColor: COLORS.border,
-
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-
-    gap: 25,
-  },
-
-  downloadInfo: {
-    flex: 1,
-  },
-
-  badge: {
-    alignSelf: "flex-start",
-
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-
-    borderRadius: 8,
-
-    backgroundColor: "#D9ECE9",
-  },
-
-  badgeText: {
-    color: COLORS.tealDark,
-
-    fontSize: 9,
-    fontWeight: "900",
-    letterSpacing: 1,
-  },
-
-  cardTitle: {
-    color: COLORS.brown,
-
-    fontSize: 25,
-    lineHeight: 31,
-    fontWeight: "900",
-
-    marginTop: 15,
-  },
-
-  cardDescription: {
-    maxWidth: 300,
-
-    color: COLORS.muted,
-
-    fontSize: 13,
-    lineHeight: 21,
-
-    marginTop: 10,
+    marginBottom: 24,
   },
 
   openButton: {
-    alignSelf: "flex-start",
-
     height: 43,
 
     paddingHorizontal: 16,
@@ -910,13 +714,9 @@ const styles = StyleSheet.create({
     fontSize: 17,
   },
 
-  qrContainer: {
-    alignItems: "center",
-  },
-
   qrFrame: {
-    width: 142,
-    height: 142,
+    width: 196,
+    height: 196,
 
     padding: 8,
 
@@ -931,16 +731,6 @@ const styles = StyleSheet.create({
   qr: {
     width: "100%",
     height: "100%",
-  },
-
-  scanText: {
-    color: COLORS.goldDark,
-
-    fontSize: 8,
-    fontWeight: "900",
-    letterSpacing: 0.8,
-
-    marginTop: 9,
   },
 
   // =========================================================
@@ -964,15 +754,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
   },
 
-  footerText: {
-    color: "rgba(255,255,255,0.65)",
-
-    fontSize: 11,
-
-    marginTop: 7,
-
-    textAlign: "center",
-  },
 
   showcaseSection: {
   backgroundColor: COLORS.background,

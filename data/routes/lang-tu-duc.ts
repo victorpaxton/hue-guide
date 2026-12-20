@@ -15,7 +15,7 @@ import { xungKhiemTa } from "./xung-khiem-ta";
  */
 export const langTuDuc: Route = {
   id: "lang-tu-duc",
-  name: { vi: "Lăng Tự Đức, Huế", en: "Tomb of Tu Duc, Hue" },
+  name: { vi: "Lăng Vua Tự Đức, Huế", en: "Tomb of Tu Duc, Hue" },
   stops: [
     chiKhiemDuong,
     xungKhiemTa,

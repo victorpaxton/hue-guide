@@ -19,7 +19,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { assistantStarters, s } from "@/constants/strings";
 import { colors, fontFamily, radius, shadow } from "@/constants/theme";
 import { askAssistant, hasApiKey, type GuideTurn } from "@/lib/assistant";
-import { t } from "@/lib/content";
+import { getStop, t } from "@/lib/content";
 import { useAppStore } from "@/store/appStore";
 import { useAssistantStore } from "@/store/assistantStore";
 
@@ -32,17 +32,12 @@ import { useAssistantStore } from "@/store/assistantStore";
  */
 const COMPOSER_PAD = 12;
 
-/**
- * The global assistant.
- *
- * One conversation for the whole app, reachable from the floating bot button on
- * the tabs and from any stop screen. `place` is passed when it was opened from
- * a stop, and carries that stop's *name* only — see `lib/assistant.ts` for why
- * none of the curated text travels with it.
- */
+/** One thread across destinations; resolve "here" only from a known stop. */
 export default function AssistantScreen() {
-  const { place } = useLocalSearchParams<{ place?: string }>();
+  const { stopId } = useLocalSearchParams<{ stopId?: string }>();
   const lang = useAppStore((state) => state.lang);
+  const stop = stopId ? getStop(stopId) : undefined;
+  const place = stop ? t(stop.name, lang) : undefined;
 
   // Held in a store rather than in screen state so leaving the chat and coming
   // back does not throw the conversation away. Memory only — see the note in
@@ -109,7 +104,7 @@ export default function AssistantScreen() {
     setError(null);
     setPending(true);
 
-    const result = await askAssistant(lang, next, place);
+    const result = await askAssistant(lang, next, stop?.id);
     setPending(false);
 
     if (result.ok) setTurns([...next, { role: "assistant", text: result.text }]);
@@ -182,9 +177,6 @@ export default function AssistantScreen() {
 
         {turns.length === 0 && !keyMissing && (
           <View className="gap-2">
-            {/* Says what this is before the first question rather than after a
-                wrong answer: it will answer anything, and it is not the sourced
-                text the stop screens are written from. */}
             <View style={styles.notice}>
               <Ionicons
                 name="information-circle-outline"
@@ -339,9 +331,6 @@ const styles = StyleSheet.create({
   // Asymmetric corners: the flattened corner points at whoever said it, which
   // is what carries the thread at a glance — no avatar column, so a reply keeps
   // the full bubble width for text rather than losing an indent to a portrait.
-  // The assistant's replies also carry a named tag, because "who is talking"
-  // and "what is talking" are different questions, and here the second is the
-  // one that matters: these answers are not the app's sourced heritage text.
   bubbleUser: {
     alignSelf: "flex-end",
     backgroundColor: colors.primary.indigo,

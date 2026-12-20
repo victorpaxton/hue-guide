@@ -1,17 +1,17 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
 import { buildStory, cited, pair } from "../story";
-import { motifs, pavilion, register, urns } from "../dai-noi-sources";
+import { catalogue, exhibition, motifs, register, urns } from "../dai-noi-sources";
 
 const { story, storyCitations, question } = buildStory("hien-lam-cac-cuu-dinh", {
   columns: pair(
     "Mời bạn nhìn từ sân Thế Miếu lên Hiển Lâm Các. Tòa gác có ba tầng, nhưng bạn thử hình dung một cây cột gỗ đi suốt từ dưới lên trên, không dừng ở sàn tầng hai. Trong số hai mươi bốn cột gỗ đỡ tòa gác, có bốn cây như thế.",
     "Look up from the temple courtyard at Hiển Lâm Pavilion. There are three storeys, but picture a wooden column rising straight through them without stopping at the second floor. Four of the twenty-four columns supporting the pavilion do just that."
   ),
-  memory: cited(
-    "Được xây từ năm 1821 đến năm 1822 để ghi nhớ công trạng các vua Nguyễn, Hiển Lâm Các còn gắn với một cách hiểu về các buổi lễ ở đây: theo quan niệm xưa, các vua hiển linh tại tòa gác để chứng giám lòng hiếu thảo của con cháu.[]",
-    "Built in 1821–1822 to commemorate the deeds of the Nguyễn emperors, Hiển Lâm Pavilion also had a place in how people understood the ceremonies here: the emperors were believed to return in spirit to witness their descendants’ devotion.[]",
-    pavilion
+  frame: cited(
+    "Hiển Lâm Các khởi công năm 1821 và khánh thành một năm sau. Nếu lúc nãy bạn nhìn theo chiều cao của bốn cột chính, giờ hãy nhìn ngang ra những lớp mái: cả ba tầng có tất cả mười hai mái.[] Thử hình dung những cây cột dài ấy nối ba tầng thành một bộ khung như thế nào.",
+    "Work on Hiển Lâm Pavilion began in 1821 and it was inaugurated a year later. Having followed the four main columns upwards, look across the rooflines: the three storeys have twelve roofs in all.[] Picture how those long columns tie the three levels into a single frame.",
+    exhibition
   ),
   casting: cited(
     "Từ tòa gác, bạn hãy nhìn sang chín chiếc đỉnh đồng trong sân Thế Miếu. Chữ Cửu trong tên Cửu Đỉnh nghĩa là chín, và cả bộ được đúc theo lệnh vua Minh Mạng từ năm 1835 đến năm 1837.[]",
@@ -22,9 +22,10 @@ const { story, storyCitations, question } = buildStory("hien-lam-cac-cuu-dinh", 
     "Như vậy, khi công việc đúc đỉnh bắt đầu, Hiển Lâm Các đã hiện diện ở đây hơn mười năm.",
     "So by the time casting began, Hiển Lâm Pavilion had already stood here for more than a decade."
   ),
-  panels: pair(
-    "Bây giờ, hãy để mắt đến những mảng hình nổi trên thân đỉnh. Mỗi chiếc có mười bảy hình, ngoài ra còn có tên đỉnh đúc nổi. Tính cả chín đỉnh, có tất cả một trăm sáu mươi hai mảng đúc nổi gồm hình và chữ.",
-    "Now look at the raised panels on the body of the urn. Each bears seventeen images as well as its name in relief. Across the nine urns, that makes a total of 162 relief panels combining images and inscriptions."
+  panels: cited(
+    "Mỗi chiếc đỉnh mang mười bảy hình đúc nổi và hai chữ Hán ghi tên đỉnh.[] Nếu tính phần tên là một mảng nữa, mỗi đỉnh có mười tám mảng, cả chín đỉnh là một trăm sáu mươi hai mảng đúc nổi.[]",
+    "Each urn bears seventeen images in relief and two Chinese characters giving its name.[] Counting the name as one more panel gives eighteen per urn, or 162 relief panels across the nine vessels.[]",
+    catalogue, urns
   ),
   sun: cited(
     "Bạn có thể bắt đầu với Cao đỉnh. Hãy thử tìm hình mặt trời. Cũng trên chiếc đỉnh này, người thợ đã thể hiện cả Biển Đông, một con hổ, một quả mít và hạt thóc tẻ. Có lẽ khi nghe nói đến báu vật của triều đình, ít ai nghĩ mình sẽ gặp ở đây một thứ quả gần gũi như quả mít.[]",
@@ -56,10 +57,10 @@ const quiz: QuizQuestion[] = [
     pair("Bao nhiêu cột gỗ xuyên suốt ba tầng?", "How many columns run through all three storeys?"),
     [pair("4", "4"), pair("3", "3"), pair("9", "9"), pair("24", "24")],
     pair("Bốn trong số 24 cột gỗ của Hiển Lâm Các xuyên suốt ba tầng.", "Four of the pavilion’s 24 wooden columns run through all three storeys.")),
-  question("meaning", "memory",
-    pair("Theo quan niệm xưa, các vua về đây chứng giám điều gì?", "In the traditional belief, what did the emperors return to witness?"),
-    [pair("Lòng hiếu thảo của con cháu", "Their descendants’ devotion"), pair("Việc tuyển quan", "Selection of officials"), pair("Việc luyện quân", "Military training"), pair("Các cuộc thi thơ", "Poetry contests")],
-    pair("Hiển Lâm Các gắn với việc tưởng nhớ vua Nguyễn và lòng hiếu thảo của con cháu.", "The pavilion links remembrance of the Nguyễn rulers with their descendants’ devotion.")),
+  question("meaning", "frame",
+    pair("Bốn cột chính giúp bạn hình dung điều gì về bộ khung?", "What do the four main columns help you picture?"),
+    [pair("Ba tầng nối với nhau", "The three levels joined together"), pair("Mỗi tầng đứng riêng", "Independent storeys"), pair("Chỉ tầng trên có cột", "Columns only on the top floor"), pair("Tầng dưới không có cột", "No columns below")],
+    pair("Bốn cột chạy suốt chiều cao tòa gác.", "Four columns run the full height of the pavilion.")),
   question("history", "casting",
     pair("Ai ra lệnh đúc Cửu Đỉnh?", "Who ordered the casting of the nine urns?"),
     [pair("Minh Mạng", "Minh Mạng"), pair("Gia Long", "Gia Long"), pair("Thiệu Trị", "Thiệu Trị"), pair("Khải Định", "Khải Định")],
@@ -101,7 +102,7 @@ export const hienLamCacCuuDinh: Stop = {
     {
       label: pair("Cột gỗ", "Columns"),
       value: pair("Bốn trong số 24 cột gỗ của Hiển Lâm Các xuyên suốt ba tầng.", "Four of the pavilion’s 24 wooden columns run through all three storeys."),
-      sources: [pavilion],
+      sources: [exhibition],
     },
     {
       label: pair("Cao đỉnh", "Cao Urn"),
@@ -123,5 +124,5 @@ export const hienLamCacCuuDinh: Stop = {
   coords: { latitude: 16.4666919, longitude: 107.5770756 },
   coordsVerified: false,
   triggerRadiusM: 30,
-  sources: [urns, pavilion, register, motifs],
+  sources: [urns, catalogue, exhibition, register, motifs],
 };

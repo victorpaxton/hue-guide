@@ -1,6 +1,6 @@
 import type { Localized, QuizQuestion, Stop } from "@/types/heritage";
 
-import { archives, gate as gateSource, heritage } from "../dai-noi-sources";
+import { archives, exhibition, gate as gateSource, heritage } from "../dai-noi-sources";
 import { buildStory, cited, pair } from "../story";
 
 // Each question points to the passage heard in both languages, not a paraphrase.
@@ -36,9 +36,19 @@ const passages = {
     "The imperial chronicle Đại Nam thực lục records that the court called up ten thousand soldiers for the whole project.[] As you walk from this gate past Thái Hòa Palace to Đại Cung Môn, you’ll get a sense of the scale of the undertaking.",
     archives
   ),
+  heat: cited(
+    "Con số một vạn dễ làm ta quên rằng người thợ còn phải làm việc dưới nắng Huế. Vào mùa hè, Minh Mạng cho đổi giờ làm để tránh nóng, cho lính bắt đầu từ đầu giờ Dần rồi nghỉ một quãng dài trước khi trở lại làm vào đầu giờ Thân.[]",
+    "Ten thousand is a large number, but what did a working day feel like in the heat of Huế? In summer Minh Mạng changed the hours to avoid the heat. The men began early in the traditional hour of the Tiger and took a long break before returning at the start of the hour of the Monkey.[]",
+    gateSource
+  ),
+  care: cited(
+    "Nhà vua còn phái năm người của Thái Y viện mang thuốc đến công trường để chữa cho những người đau ốm.[] Khi ngước nhìn lầu Ngũ Phụng phía trên cổng, bạn hãy thử hình dung cả những người đã chăm sóc toán thợ dựng lầu.",
+    "The emperor also sent five members of the imperial medical service to the site with medicine for anyone who fell ill.[] As you look up at Ngũ Phụng Pavilion above the gate, spare a thought for the people who cared for the builders.",
+    gateSource
+  ),
   pavilion: pair(
-    "Bây giờ, bạn hãy hướng mắt lên phía trên cổng. Công trình mà bạn đang nhìn thấy có tên gọi là lầu Ngũ Phụng. Đây là một phần quan trọng trong tổng thể kiến trúc Ngọ Môn, nơi gắn liền với những hoạt động nghi lễ của triều đình.",
-    "Now look up above the gate. The structure you see is Ngũ Phụng Pavilion. It forms an important part of Ngọ Môn, a place closely associated with the ceremonies of the imperial court."
+    "Từ ngoài nhìn vào, hãy lấy lầu Ngũ Phụng trên Ngọ Môn làm điểm đầu cho một đường thẳng trong trí tưởng tượng.",
+    "From outside the gate, take Ngũ Phụng Pavilion above Ngọ Môn as the starting point of an imaginary line."
   ),
   grounds: pair(
     "Nếu nhìn theo hướng đi vào bên trong Hoàng thành, từ Ngọ Môn đến điện Thái Hòa là cả một không gian dành cho việc cử hành các đại lễ của nhà Nguyễn.",
@@ -56,20 +66,16 @@ const passages = {
     "Thế nhưng, có một buổi lễ diễn ra tại Ngọ Môn mang ý nghĩa rất khác với những nghi lễ trước đó. Đó là lễ thoái vị của vua Bảo Đại, vị hoàng đế cuối cùng của triều Nguyễn.",
     "But one ceremony at Ngọ Môn was very different from all those that came before. It was the abdication of Bảo Đại, the last emperor of the Nguyễn dynasty."
   ),
-  decree: cited(
-    "Ngày 30 tháng 8 năm 1945, vua Bảo Đại lên lầu Ngũ Phụng đọc Chiếu thoái vị trước sự chứng kiến của hàng vạn người.[]",
-    "On August 30, 1945, Bảo Đại read his abdication decree from Ngũ Phụng Pavilion before tens of thousands of people.[]",
+  date: cited(
+    "Lễ thoái vị của Bảo Đại diễn ra tại Ngọ Môn ngày 30 tháng 8 năm 1945.[] Nếu bạn nhìn từ lối cổng lên lầu, hãy nhớ rằng nơi này từng là lễ đài của chính triều đình vừa đi đến hồi kết.",
+    "Bảo Đại’s abdication took place at Ngọ Môn on 30 August 1945.[] As you look up from the gateway, remember that the pavilion had served as a ceremonial platform for the very court that was coming to an end.",
     gateSource
   ),
-  transfer: pair(
-    "Cũng tại đây, vua Bảo Đại trao ấn và kiếm của triều đình cho Chính phủ lâm thời. Nếu bạn vừa đi qua lối cổng bên dưới, hãy nhìn lên lầu một lần nữa để hình dung nơi diễn ra cuộc chuyển giao.",
-    "Here Bảo Đại handed the imperial seal and sword to the Provisional Government. If you’ve just passed through the gateway below, look up again to picture where that handover took place."
+  ending: cited(
+    "Từ khi Gia Long lên ngôi năm 1802 đến khi Bảo Đại thoái vị năm 1945, triều Nguyễn trải qua mười ba đời vua. Lễ thoái vị ấy cũng đánh dấu sự kết thúc của chế độ quân chủ ở Việt Nam.[]",
+    "From Gia Long’s accession in 1802 to Bảo Đại’s abdication in 1945, thirteen emperors ruled under the Nguyễn dynasty. The abdication also marked the end of the monarchy in Vietnam.[]",
+    exhibition
   ),
-  flag: pair(
-    "Trong buổi lễ ấy, lá cờ của chế độ quân chủ được hạ xuống, nhường chỗ cho lá cờ đỏ sao vàng.",
-    "During the ceremony, the flag of the monarchy was lowered. In its place rose a red flag with a golden star."
-  ),
-  ending: pair("Lễ thoái vị của vua Bảo Đại đánh dấu sự kết thúc của chế độ quân chủ ở Việt Nam.", "Bảo Đại’s abdication marked the end of the monarchy in Vietnam."),
   reflection: pair(
     "Từ khi được xây dựng dưới triều vua Minh Mạng cho đến ngày vua Bảo Đại thoái vị, Ngọ Môn đã trải qua hơn một thế kỷ lịch sử. Một công trình từng gắn liền với những nghi lễ thể hiện quyền lực của vương triều lại trở thành nơi chứng kiến chính vương triều ấy khép lại.",
     "More than a century passed between the construction of Ngọ Môn under Minh Mạng and the day Bảo Đại abdicated. The very gate where ceremonies had once displayed the dynasty’s authority became the setting for its final act."
@@ -100,12 +106,12 @@ const quiz: QuizQuestion[] = [
   question("history", "troops", pair("Theo Đại Nam thực lục, triều đình đã huy động lực lượng nào cho các công trình này?", "Which group did the imperial chronicles say the court mobilized for these projects?"),
     [pair("Binh lính", "Soldiers"), pair("Thương nhân", "Merchants"), pair("Học trò", "Students"), pair("Quan văn", "Civil officials")],
     pair("Một vạn binh lính được điều động cho cả nhóm công trình, không riêng Ngọ Môn.", "The ten thousand soldiers worked on the combined projects, not just the gate.")),
-  question("history", "decree", pair("Ngày 30 tháng 8 năm 1945, vua Bảo Đại đọc văn bản nào?", "What did Bảo Đại read aloud on August 30, 1945?"),
-    [pair("Chiếu thoái vị", "His abdication decree"), pair("Chiếu lên ngôi", "An accession decree"), pair("Lịch năm mới", "The new calendar"), pair("Lệnh xây dựng", "A construction order")],
-    pair("Nhà vua đọc Chiếu thoái vị trước hàng vạn người dân.", "Tens of thousands heard the emperor read his abdication decree.")),
-  question("history", "flag", pair("Lá cờ nào được kéo lên trong lễ thoái vị?", "Which flag went up during the abdication?"),
-    [pair("Cờ đỏ sao vàng", "Red with a golden star"), pair("Cờ vàng sao đỏ", "Gold with a red star"), pair("Cờ đỏ sao trắng", "Red with a white star"), pair("Cờ trắng sao vàng", "White with a golden star")],
-    pair("Cờ đỏ sao vàng thay cho lá cờ của chế độ quân chủ.", "The red flag with a golden star replaced the flag of the monarchy.")),
+  question("history", "date", pair("Lễ thoái vị ở Ngọ Môn diễn ra vào ngày nào?", "When did the abdication at Ngọ Môn take place?"),
+    [pair("30/8/1945", "30 August 1945"), pair("30/8/1833", "30 August 1833"), pair("2/9/1945", "2 September 1945"), pair("30/8/1802", "30 August 1802")],
+    pair("Bảo Đại thoái vị tại Ngọ Môn ngày 30 tháng 8 năm 1945.", "Bảo Đại abdicated at Ngọ Môn on 30 August 1945.")),
+  question("history", "care", pair("Ai được phái đến công trường để chăm sóc người đau ốm?", "Who was sent to care for sick workers?"),
+    [pair("Người của Thái Y viện", "The imperial medical service"), pair("Sứ thần", "Envoys"), pair("Nhạc công", "Musicians"), pair("Các hoàng thân", "Imperial princes")],
+    pair("Năm người của Thái Y viện mang thuốc đến công trường.", "Five members of the imperial medical service brought medicine to the site.")),
   question("place", "gate", pair("Ngọ Môn là cổng chính ở phía nào của Hoàng thành?", "On which side of the Imperial City is Ngọ Môn?"),
     [pair("Nam", "South"), pair("Bắc", "North"), pair("Đông", "East"), pair("Tây", "West")],
     pair("Hành trình bắt đầu ở lối vào chính phía Nam.", "The walk begins at the main southern entrance.")),
@@ -124,9 +130,9 @@ const quiz: QuizQuestion[] = [
   question("meaning", "abdication", pair("Buổi lễ nào gắn với việc vị vua cuối cùng nhà Nguyễn rời ngôi?", "Which ceremony marked the last Nguyễn emperor giving up the throne?"),
     [pair("Lễ thoái vị", "An abdication"), coronation, review, calendar],
     pair("Thoái vị nghĩa là từ bỏ ngôi vua.", "To abdicate is to give up the throne.")),
-  question("meaning", "transfer", pair("Vua Bảo Đại trao những vật gì cho đại diện Chính phủ lâm thời?", "What did Bảo Đại hand to the Provisional Government’s representative?"),
-    [pair("Ấn và thanh kiếm", "The seal and sword"), pair("Ấn vàng và triều phục", "The gold seal and robes"), pair("Thanh kiếm và lá cờ", "The sword and flag"), pair("Triều phục và lá cờ", "The robes and flag")],
-    pair("Bảo Đại trao ấn và kiếm cho Chính phủ lâm thời.", "Bảo Đại handed the seal and sword to the Provisional Government.")),
+  question("meaning", "heat", pair("Vì sao Minh Mạng đổi giờ làm vào mùa hè?", "Why did Minh Mạng change the summer work schedule?"),
+    [pair("Để tránh nóng", "To avoid the heat"), pair("Để đón sứ thần", "To receive envoys"), pair("Để tập duyệt binh", "To rehearse a military review"), pair("Để phát lịch", "To distribute calendars")],
+    pair("Đổi giờ giúp lính tránh lúc nắng nóng.", "The change kept the men out of the worst heat.")),
   question("meaning", "ending", pair("Lễ thoái vị năm 1945 đánh dấu sự kết thúc của điều gì?", "What came to an end with the 1945 abdication?"),
     [pair("Chế độ quân chủ ở Việt Nam", "The monarchy in Vietnam"), pair("Việc xây dựng Ngọ Môn", "Construction of Ngọ Môn"), pair("Việc dời điện Thái Hòa", "Relocation of Thái Hòa Palace"), pair("Triều vua Minh Mạng", "Minh Mạng’s reign")],
     pair("Sự kiện khép lại chế độ quân chủ, không chỉ một triều vua.", "The ceremony ended the monarchy, not just one reign.")),
@@ -154,8 +160,8 @@ export const ngoMon: Stop = {
       sources: [heritage, gateSource],
     },
     {
-      label: pair("Chiếu thoái vị", "The abdication decree"),
-      value: pair("Ngày 30 tháng 8 năm 1945, vua Bảo Đại đọc Chiếu thoái vị trên lầu Ngũ Phụng.", "On August 30, 1945, Bảo Đại read his abdication decree from Ngũ Phụng Pavilion."),
+      label: pair("Lễ thoái vị", "Abdication"),
+      value: pair("Bảo Đại thoái vị tại Ngọ Môn ngày 30 tháng 8 năm 1945.", "Bảo Đại abdicated at Ngọ Môn on 30 August 1945."),
       sources: [gateSource],
     },
   ],
@@ -164,5 +170,5 @@ export const ngoMon: Stop = {
   coords: { latitude: 16.4676928, longitude: 107.5791741 },
   coordsVerified: false,
   triggerRadiusM: 35,
-  sources: [heritage, archives, gateSource],
+  sources: [heritage, archives, gateSource, exhibition],
 };

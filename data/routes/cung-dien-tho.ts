@@ -1,101 +1,100 @@
 import type { QuizQuestion, Stop } from "@/types/heritage";
 
 import { buildStory, cited, pair } from "../story";
-import { hall, residence } from "../dai-noi-sources";
+import { exhibition, residence } from "../dai-noi-sources";
 
 const { story, storyCitations, question } = buildStory("cung-dien-tho", {
-  start: pair(
-    "Chúng ta đã đến cung Diên Thọ, điểm dừng cuối cùng trong Đại Nội. Sau những sân rộng dành cho các buổi đại lễ, mời bạn đi chậm lại để nhìn một khu nhà ở phía tây Hoàng thành. Đây từng là nơi ở của các bà Hoàng thái hậu.",
-    "We’ve reached Diên Thọ Palace, our last stop in the Imperial City. After the broad ceremonial courtyards, slow down to take in this group of buildings in the western part of the enclosure. This was home to the empress dowagers."
-  ),
-  names: cited(
-    "Qua các đời vua, cung lần lượt mang tên Trường Thọ, Từ Thọ, Gia Thọ, Ninh Thọ rồi Diên Thọ.[] Tên thay đổi, nhưng bạn vẫn nghe chữ Thọ lặp lại, như một lời chúc mẹ sống lâu.",
-    "Over successive reigns the palace was called Trường Thọ, Từ Thọ, Gia Thọ, Ninh Thọ and finally Diên Thọ.[] The names change, but listen for Thọ in each one: a wish for a mother’s long life.",
+  arrival: cited(
+    "Từ sân Thế Miếu, chúng ta đến cung Diên Thọ, điểm dừng cuối cùng trong Đại Nội. Chữ “cung” ở đây chỉ cả một khu nhà ở của các bà Hoàng thái hậu, với khoảng hai mươi công trình lớn nhỏ nằm trong một vòng tường gạch hình chữ nhật.[] Để hình dung một ngày ở đây, bạn thử bắt đầu từ lối vào phía nam.",
+    "From the courtyard of Thế Miếu we’ve come to Diên Thọ, the last stop on our walk. The palace was home to the empress dowagers, but the word “palace” here means a whole group of some twenty buildings inside a rectangular brick enclosure.[] To picture a day here, start with the entrance on the south.",
     residence
   ),
-  resident: cited(
-    "Trong số những người từng sống ở đây có bà Từ Dũ, mẹ vua Tự Đức, người đã ở cung này suốt năm mươi ba năm.[] Khi đi qua các gian, bạn thử hình dung một ngày của bà, từ lúc tiếp khách đến khi trở về phòng riêng.",
-    "Từ Dũ, the mother of Emperor Tự Đức, lived here for fifty-three years.[] As you look through the rooms, imagine a day in her life, from receiving guests to retiring to a private room.",
+  entrance: cited(
+    "Cửa phía nam có tên là Thọ Chỉ. Qua cửa, bạn gặp một bức bình phong trước khi đến chính điện Diên Thọ.[] Nếu hình dung mình bước qua cổng, bạn sẽ nhận ra rằng muốn nhìn rõ ngôi điện phía sau, trước hết phải đưa mắt qua khỏi bức bình phong.",
+    "The southern gate is called Thọ Chỉ. As you enter, a screen wall stands between you and the main hall of Diên Thọ.[] Imagine coming through the gate and looking past the screen for your first glimpse of the hall beyond.",
     residence
   ),
-  screen: pair(
-    "Từ cửa Thọ Chỉ ở phía nam, một bức bình phong dài hai mươi mốt mét chắn tầm nhìn. Phía sau bình phong là chính điện Diên Thọ. Lấy chính điện làm mốc, phía đông có Trường Du Tạ, phía tây là Khương Ninh Các.",
-    "From Thọ Chỉ Gate on the south, a screen wall twenty-one metres long interrupts the view. Behind it stands Diên Thọ’s main hall. With that hall as your landmark, Trường Du Pavilion is to the east and Khương Ninh Pavilion to the west."
+  sides: cited(
+    "Lấy chính điện làm mốc, phía tây có Khương Ninh Các, phía bắc là điện Thọ Ninh, còn phía đông có Trường Du Tạ.[] Bạn hãy nhớ chữ “tạ” ở cuối tên ấy, vì câu chuyện của chúng ta sắp đi từ trong điện ra mặt nước.",
+    "Use the main hall as your landmark. Khương Ninh Pavilion lies to the west and Thọ Ninh Hall to the north, while to the east is Trường Du Tạ.[] Keep that last name in mind as we move from the hall towards the water.",
+    residence
   ),
-  walk: pair(
-    "Bây giờ bạn thử nhìn theo những mái ngói thấp của hành lang. Chúng nối các tòa nhà chính trong cung với nhau. Hãy tưởng tượng trời Huế vừa đổ mưa, bạn sẽ thấy ngay sự tiện lợi của một lối đi có mái che từ nhà này sang nhà khác.",
-    "Now follow the tiled roofs of the corridors with your eyes. They connect the main buildings of the residence. Imagine a sudden shower in Huế and you’ll appreciate the convenience of a sheltered walk from one building to another."
+  lake: cited(
+    "Trường Du Tạ được dựng bằng gỗ vào năm 1849 trên một hồ hình chữ nhật.[] Từ vị trí của tòa nhà trên mặt nước, bạn có thể hình dung vì sao các bà thái hậu lại đến đây hóng mát và thư giãn.",
+    "Built in 1849, the wooden Trường Du Pavilion stands over a rectangular lake.[] Picture its position over the water and you can see why the empress dowagers came here to catch the breeze and relax.",
+    exhibition
   ),
-  rooms: pair(
-    "Trong chính điện, bàn ghế tiếp khách đặt ở giữa. Hai gian hai bên được ngăn kín làm phòng nghỉ. Trên cột treo tranh gương vẽ cảnh kinh đô và những hiện tượng thời tiết. Bạn thử hình dung một người thợ sắp đặt nét bút đầu tiên lên mặt kính.",
-    "Inside the hall, tables and chairs for receiving guests occupy the centre. The bays to either side were enclosed as private rooms. Glass paintings on the columns depict the capital and its weather. Imagine an artist about to make the first brushstroke on the glass."
+  theatre: cited(
+    "Ở một góc khác của cung, lầu Tịnh Minh lại gợi nhớ đến những buổi diễn tuồng. Năm 1927, dưới thời Bảo Đại, tòa lầu này được xây trên nền Thông Minh Đường, một nhà hát tuồng từng có trong Đại Nội.[] Vì vậy, khi nghe hai cái tên ấy, bạn hãy hình dung hai công trình nối tiếp nhau trên cùng một nền đất.",
+    "Elsewhere in the residence, Tịnh Minh Pavilion brings us back to the theatre. Built in 1927 under Bảo Đại, it occupies the site of Thông Minh Đường, once a theatre for tuồng, or Vietnamese classical opera.[] The two names belong to successive buildings on the same spot.",
+    exhibition
   ),
-  glass: cited(
-    "Người thợ pha bột màu với keo rồi vẽ ngược ở mặt sau để người xem nhìn từ mặt trước. Nếu tự tay viết tên mình theo cách ấy, bạn sẽ bắt đầu từ bên nào? Xin cảm ơn bạn đã cùng tôi đi từ Ngọ Môn đến cung Diên Thọ.[]",
-    "The artist mixed pigments with glue and painted in reverse on the back for the viewer to see from the front. If you wrote your name that way, which side would you start from? Thank you for walking with me from Ngọ Môn to Diên Thọ Palace.[]",
-    hall
+  wells: cited(
+    "Mặt nước ở đây không chỉ có hồ để hóng mát. Quanh cung còn có bốn giếng lấy nước sinh hoạt, còn trong vườn người ta trồng vải, nhãn, khế và cả cây cảnh.[] Từ khoảng sân rộng trước điện Thái Hòa đến những giếng nước trong vườn, bạn muốn giữ lại hình ảnh nào của Đại Nội? Cảm ơn bạn đã cùng tôi đi từ Ngọ Môn đến đây.",
+    "The lake wasn’t the only water here. Four wells supplied water for daily use, and the gardens grew lychees, longans and star fruit alongside ornamental plants.[] From the great courtyard of Thái Hòa to these garden wells, which image will you remember? Thank you for walking with me from Ngọ Môn.",
+    residence
   ),
 });
 
 const quiz: QuizQuestion[] = [
-  question("history", "names",
-    pair("Tên nào đứng ngay trước Diên Thọ trong chuỗi tên gọi?", "Which name immediately preceded Diên Thọ in the sequence?"),
-    [pair("Ninh Thọ", "Ninh Thọ"), pair("Trường Thọ", "Trường Thọ"), pair("Gia Thọ", "Gia Thọ"), pair("Từ Thọ", "Từ Thọ")],
-    pair("Trước khi mang tên Diên Thọ, cung được gọi là Ninh Thọ.", "The palace was called Ninh Thọ immediately before Diên Thọ.")),
-  question("history", "resident",
-    pair("Bà Từ Dũ là mẹ của vị vua nào?", "Whose mother was Từ Dũ?"),
-    [pair("Tự Đức", "Tự Đức"), pair("Gia Long", "Gia Long"), pair("Minh Mạng", "Minh Mạng"), pair("Khải Định", "Khải Định")],
-    pair("Bà Từ Dũ, mẹ vua Tự Đức, sống ở cung này 53 năm.", "Từ Dũ, mother of Tự Đức, lived at the palace for 53 years.")),
-  question("place", "screen",
-    pair("Công trình nào ở ngay sau bình phong?", "What stands behind the screen wall?"),
-    [pair("Chính điện Diên Thọ", "Diên Thọ main hall"), pair("Khương Ninh Các", "Khương Ninh Pavilion"), pair("Trường Du Tạ", "Trường Du Pavilion"), pair("Lầu Tịnh Minh", "Tịnh Minh Tower")],
-    pair("Chính điện nằm sau bình phong dài 21 mét.", "The main hall stands behind a 21-metre screen wall.")),
-  question("meaning", "walk",
-    pair("Các hành lang có mái giúp ích gì?", "What do the covered corridors provide?"),
-    [pair("Lối đi nối các nhà chính", "Sheltered links between the main buildings"), pair("Chỗ đặt bếp", "A kitchen area"), pair("Nơi cất kiệu", "Palanquin storage"), pair("Sân hành lễ", "A ceremonial court")],
-    pair("Hành lang có mái ngói nối các công trình chính trong cung.", "Tile-roofed corridors connect the main buildings.")),
-  question("place", "rooms",
-    pair("Nơi tiếp khách được bố trí ở đâu?", "Where were visitors received?"),
-    [pair("Giữa chính điện", "In the centre of the hall"), pair("Trong phòng nghỉ", "In a private room"), pair("Bên ngoài bình phong", "Outside the screen wall"), pair("Ở cửa Thọ Chỉ", "At Thọ Chỉ Gate")],
-    pair("Bàn ghế tiếp khách đặt giữa chính điện, phòng nghỉ ở hai bên.", "Reception furniture occupied the centre, with private rooms on either side.")),
-  question("meaning", "glass",
-    pair("Vì sao người thợ vẽ ngược ở mặt sau?", "Why paint in reverse on the back?"),
-    [pair("Để xem từ mặt trước", "To view from the front"), pair("Để in lên vải", "To print onto fabric"), pair("Để khắc lên gỗ", "To carve into wood"), pair("Để làm khuôn đúc", "To make a casting mould")],
-    pair("Tranh gương được vẽ ngược ở mặt sau để xem từ mặt trước.", "Reverse glass paintings are painted on the back and viewed from the front.")),
+  question("meaning", "arrival",
+    pair("Cung Diên Thọ từng là nơi ở của ai?", "Who lived at Diên Thọ Palace?"),
+    [pair("Các bà Hoàng thái hậu", "Empress dowagers"), pair("Các quan văn", "Civil officials"), pair("Sứ thần", "Envoys"), pair("Lính gác", "Guards")],
+    pair("Cung Diên Thọ là nơi ở của các bà Hoàng thái hậu.", "Diên Thọ housed the empress dowagers.")),
+  question("place", "entrance",
+    pair("Qua cửa Thọ Chỉ, bạn gặp gì trước chính điện?", "What stands between Thọ Chỉ Gate and the main hall?"),
+    [pair("Bình phong", "A screen wall"), pair("Tháp chuông", "A bell tower"), pair("Cầu đá", "A stone bridge"), pair("Nhà bia", "A stele pavilion")],
+    pair("Bình phong nằm giữa cửa Thọ Chỉ và chính điện.", "The screen wall stands between Thọ Chỉ Gate and the main hall.")),
+  question("place", "sides",
+    pair("Trường Du Tạ nằm ở phía nào của chính điện?", "Which side of the main hall is Trường Du on?"),
+    [pair("Đông", "East"), pair("Tây", "West"), pair("Bắc", "North"), pair("Nam", "South")],
+    pair("Trường Du Tạ ở phía đông của chính điện.", "Trường Du is east of the main hall.")),
+  question("history", "lake",
+    pair("Trường Du Tạ được xây dựng năm nào?", "When was Trường Du Pavilion built?"),
+    [pair("1849", "1849"), pair("1927", "1927"), pair("1837", "1837"), pair("1945", "1945")],
+    pair("Trường Du Tạ được dựng năm 1849 trên hồ hình chữ nhật.", "Trường Du Pavilion was built over a rectangular lake in 1849.")),
+  question("history", "theatre",
+    pair("Trước lầu Tịnh Minh, trên nền đất ấy từng có gì?", "What stood on the site before Tịnh Minh Pavilion?"),
+    [pair("Nhà hát tuồng", "A tuồng theatre"), pair("Nhà bia", "A stele pavilion"), pair("Cổng thành", "A city gate"), pair("Thư viện", "A library")],
+    pair("Lầu Tịnh Minh được xây trên nền nhà hát Thông Minh Đường.", "Tịnh Minh Pavilion was built on the site of Thông Minh Đường theatre.")),
+  question("meaning", "wells",
+    pair("Bốn giếng quanh cung được đào để làm gì?", "What were the four wells for?"),
+    [pair("Lấy nước sinh hoạt", "Supplying water for daily use"), pair("Thả cá", "Keeping fish"), pair("Làm sân khấu", "Staging performances"), pair("Đánh dấu bốn cổng", "Marking the four gates")],
+    pair("Bốn giếng cung cấp nước sinh hoạt.", "The four wells supplied water for daily use.")),
 ];
 
 export const cungDienTho: Stop = {
   id: "dai-noi-hue.cung-dien-tho",
   order: 8,
   name: pair("Cung Diên Thọ", "Diên Thọ Palace"),
-  summary: pair("Theo hành lang có mái đến chính điện và tìm hiểu cách vẽ tranh gương.", "Follow the covered corridors to the main hall and discover how reverse glass paintings were made."),
+  summary: pair("Từ cửa Thọ Chỉ đến mái tạ trên hồ, tìm hiểu nơi ở của các bà Hoàng thái hậu.", "From Thọ Chỉ Gate to a lakeside pavilion, explore the home of the empress dowagers."),
   story,
   storyCitations,
   facts: [
     {
-      label: pair("Bà Từ Dũ", "Từ Dũ"),
-      value: pair("Bà Từ Dũ, mẹ vua Tự Đức, sống ở cung này 53 năm.", "Từ Dũ, mother of Tự Đức, lived at the palace for 53 years."),
+      label: pair("Nơi ở trong cung", "Palace residents"),
+      value: pair("Cung Diên Thọ là nơi ở của các bà Hoàng thái hậu.", "Diên Thọ housed the empress dowagers."),
       sources: [residence],
     },
     {
-      label: pair("Hành lang", "Corridors"),
-      value: pair("Hành lang có mái ngói nối các công trình chính trong cung.", "Tile-roofed corridors connect the main buildings."),
+      label: pair("Lối vào phía nam", "Southern approach"),
+      value: pair("Bình phong nằm giữa cửa Thọ Chỉ và chính điện.", "The screen wall stands between Thọ Chỉ Gate and the main hall."),
       sources: [residence],
     },
     {
-      label: pair("Tranh gương", "Reverse glass painting"),
-      value: pair("Tranh gương được vẽ ngược ở mặt sau để xem từ mặt trước.", "Reverse glass paintings are painted on the back and viewed from the front."),
-      sources: [hall],
+      label: pair("Nhà tạ trên hồ", "Pavilion over the lake"),
+      value: pair("Trường Du Tạ được dựng năm 1849 trên hồ hình chữ nhật.", "Trường Du Pavilion was built over a rectangular lake in 1849."),
+      sources: [exhibition],
     },
   ],
   suggestedQuestions: [
-    pair("Tên nào đứng ngay trước Diên Thọ trong chuỗi tên gọi?", "Which name immediately preceded Diên Thọ in the sequence?"),
-    pair("Công trình nào ở ngay sau bình phong?", "What stands behind the screen wall?"),
-    pair("Nơi tiếp khách được bố trí ở đâu?", "Where were visitors received?"),
+    pair("Cung Diên Thọ từng là nơi ở của ai?", "Who lived at Diên Thọ Palace?"),
+    pair("Qua cửa Thọ Chỉ, bạn gặp gì trước chính điện?", "What stands between Thọ Chỉ Gate and the main hall?"),
+    pair("Trường Du Tạ nằm ở phía nào của chính điện?", "Which side of the main hall is Trường Du on?"),
   ],
   quiz,
   coords: { latitude: 16.4688556, longitude: 107.5753417 },
   coordsVerified: false,
   triggerRadiusM: 35,
-  sources: [residence, hall],
+  sources: [residence, exhibition],
 };

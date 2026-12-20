@@ -10,7 +10,7 @@ import { minhLau } from "./mm-minh-lau";
 // Walking order along the Thần đạo. Map coordinates await on-site verification.
 export const langMinhMang: Route = {
   id: "lang-minh-mang",
-  name: { vi: "Lăng Minh Mạng, Huế", en: "Tomb of Minh Mang, Hue" },
+  name: { vi: "Lăng Vua Minh Mạng, Huế", en: "Tomb of Minh Mang, Hue" },
   stops: [
     daiHongMon,
     biDinh,

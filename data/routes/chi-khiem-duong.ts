@@ -5,11 +5,11 @@ import { complex } from "../tu-duc-sources";
 
 const { story, storyCitations, question } = buildStory("chi-khiem-duong", {
   approach: pair(
-    "Chào bạn đến với lăng Tự Đức. Nếu đi từ cửa Vụ Khiêm qua miếu Sơn Thần, bạn sẽ gặp Chí Khiêm Đường bên trái đường chính. Trước khi đi tiếp về phía hồ, mời bạn dừng lại ở ngôi nhà này.",
+    "Chào bạn đến với lăng vua Tự Đức. Nếu đi từ cửa Vụ Khiêm qua miếu Sơn Thần, bạn sẽ gặp Chí Khiêm Đường bên trái đường chính. Trước khi đi tiếp về phía hồ, mời bạn dừng lại ở ngôi nhà này.",
     "Welcome to Tự Đức’s tomb. Coming from Vụ Khiêm Gate past the shrine of the mountain deity, you reach Chí Khiêm Hall on the left of the main path. Before heading towards the lake, pause here."
   ),
   shrine: cited(
-    "Tên gọi lăng Tự Đức dễ khiến ta nghĩ cả khu này chỉ dành để tưởng nhớ một người. Nhưng ở Chí Khiêm Đường, những người được thờ là các bà vợ của vua. Lát nữa, ở điện Hòa Khiêm, bạn sẽ gặp một cách thờ khác, với bài vị của vua và hoàng hậu đặt cùng một nơi.[]",
+    "Tên gọi lăng vua Tự Đức dễ khiến ta nghĩ cả khu này chỉ dành để tưởng nhớ một người. Nhưng ở Chí Khiêm Đường, những người được thờ là các bà vợ của vua. Lát nữa, ở điện Hòa Khiêm, bạn sẽ gặp một cách thờ khác, với bài vị của vua và hoàng hậu đặt cùng một nơi.[]",
     "The name Tự Đức’s tomb might suggest that the whole complex commemorates one person. Here at Chí Khiêm Hall, it is the emperor’s wives who are honoured. Later, at Hòa Khiêm Hall, you’ll find a different arrangement, with the memorial tablets of the emperor and empress together.[]",
     complex
   ),

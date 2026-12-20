@@ -11,6 +11,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json --noEmit",
     "generate-quiz": "tsc -p tsconfig.scripts.json && node --env-file-if-exists=.env .scripts-build/scripts/generate-quiz.js",
+    "test:assistant": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/test-assistant.js",
     "test:quiz": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/test-quiz.js",
     "simulate": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/simulate-walk.js",
     "export-stories": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/export-stories.js",

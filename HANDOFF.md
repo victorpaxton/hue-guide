@@ -46,7 +46,7 @@ hooks/useProximity.ts    Arrival detection, hysteresis, sofa steering
 ```
 
 Five destinations, all in Huế and all researched against cited sources: Đại
-Nội, Đường Lê Lợi, Chùa Thiên Mụ, Lăng Tự Đức and Lăng Minh Mạng. The Bách Khoa
+Nội, Đường Lê Lợi, Chùa Thiên Mụ, Lăng Vua Tự Đức and Lăng Vua Minh Mạng. The Bách Khoa
 TP.HCM GPS test route that used to sit here has been removed, so there is no
 longer any unsourced scaffolding prose in the repo.
 
