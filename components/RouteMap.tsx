@@ -9,6 +9,7 @@ export interface RouteMapProps {
   lang: Lang;
   fix: Fix | null;
   nearestStopId?: string;
+  playingStopId?: string;
   stampedIds: string[];
   onSelectStop: (stop: Stop) => void;
 }

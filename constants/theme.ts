@@ -19,6 +19,19 @@ export const colors = {
     goldWash: "#F8F1DE",
   },
 
+  map: {
+    land: "#F3EDDE",
+    garden: "#D7E3C7",
+    grove: "#BFD4B7",
+    water: "#A9D3D1",
+    waterInk: "#285D60",
+    sandstone: "#E2CFB9",
+    stoneEdge: "#C3A88E",
+    path: "#A58C72",
+    radiusStroke: "rgba(157,52,45,0.34)",
+    radiusFill: "rgba(157,52,45,0.07)",
+  },
+
   semantic: {
     success: "#2E7A3A",
     successWash: "#E8F3E9",

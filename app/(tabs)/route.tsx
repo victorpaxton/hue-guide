@@ -368,6 +368,7 @@ export default function RouteScreen() {
               lang={lang}
               fix={fix}
               nearestStopId={onSite ? nearest?.stop.id : undefined}
+              playingStopId={narration.playing ? narration.activeStopId ?? undefined : undefined}
               stampedIds={stampedIds}
               onSelectStop={openStop}
             />
