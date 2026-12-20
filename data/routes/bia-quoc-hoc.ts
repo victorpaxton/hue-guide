@@ -26,8 +26,8 @@ const { story, storyCitations, question } = buildStory("bia-quoc-hoc", {
     "The war remembered here took place far from Huế. It was the First World War, from 1914 to 1918. Those commemorated here died on battlefields in Europe."
   ),
   people: cited(
-    "Phan Thuận Hóa giải thích vì sao một đài tưởng niệm chiến tranh ở châu Âu lại được dựng trên bờ sông Hương: những người được tưởng niệm gồm người Việt từ các tỉnh Trung Kỳ sang tham chiến và người Pháp từng sống, làm việc ở Huế hoặc những nơi khác trong vùng.[]",
-    "Phan Thuận Hóa explains why a memorial to a war in Europe stands on the Perfume River: it honours Vietnamese people from central Vietnam who went to fight and French people who had lived or worked in Huế or elsewhere in the region.[]",
+    "Vì sao một đài tưởng niệm chiến tranh ở châu Âu lại được dựng trên bờ sông Hương? Những người được tưởng niệm gồm người Việt từ các tỉnh Trung Kỳ sang tham chiến và người Pháp từng sống, làm việc ở Huế hoặc những nơi khác trong vùng.[]",
+    "Why does a memorial to a war in Europe stand on the Perfume River? It honours Vietnamese people from central Vietnam who went to fight and French people who had lived or worked in Huế or elsewhere in the region.[]",
     study
   ),
   proposal: pair(
@@ -52,8 +52,8 @@ const { story, storyCitations, question } = buildStory("bia-quoc-hoc", {
     "Building began around the middle of May. By September 1920 the monument was complete. Construction itself took about four months, much less than the time from the formation of the commission to the inauguration."
   ),
   form: pair(
-    "Bây giờ, hãy lùi tầm mắt ra để nhìn toàn bộ công trình. Phan Thuận Hóa mô tả dáng đài như một bức bình phong lồng giữa một cổng tam quan lớn. Bạn hãy thử tách phần ở giữa ra khỏi hai khối nhỏ hai bên bằng mắt.",
-    "Now take in the whole structure. Phan Thuận Hóa describes a screen wall set within the outline of a large three-part gateway. Try picking out the central section with your eyes, separate from the two smaller structures at the sides."
+    "Bây giờ, hãy lùi tầm mắt ra để nhìn toàn bộ công trình. Dáng đài như một bức bình phong lồng giữa một cổng tam quan lớn. Bạn hãy thử tách phần ở giữa ra khỏi hai khối nhỏ hai bên bằng mắt.",
+    "Now take in the whole structure. You can see a screen wall set within the outline of a large three-part gateway. Try picking out the central section with your eyes, separate from the two smaller structures at the sides."
   ),
   roofs: cited(
     "Khi ngước nhìn tầng trên thu nhỏ như một căn gác, bạn hãy để ý những mái ngói ống tráng men màu. Cả hai tầng có mười hai mái, nằm trên phần đài có kết cấu bê tông cốt sắt.[]",
@@ -61,12 +61,12 @@ const { story, storyCitations, question } = buildStory("bia-quoc-hoc", {
     study
   ),
   openings: pair(
-    "Rồi hạ mắt dần về hai bên bức bình phong. Ở phần tiếp giáp, người thiết kế dùng những mảng chạm lộng với các ô lục giác, trông giống tổ ong. Tác giả bài khảo cứu nhận xét rằng những khoảng hở này tạo cảm giác nhẹ và thoáng cho đài.",
-    "Now let your gaze move down the sides of the screen. At the joins, look for panels of openwork with hexagonal openings like a honeycomb. The author notes how those gaps lend the monument a sense of lightness."
+    "Rồi hạ mắt dần về hai bên bức bình phong. Ở phần tiếp giáp, người thiết kế dùng những mảng chạm lộng với các ô lục giác, trông giống tổ ong. Những khoảng hở này tạo cảm giác nhẹ và thoáng cho đài.",
+    "Now let your gaze move down the sides of the screen. At the joins, look for panels of openwork with hexagonal openings like a honeycomb. Those gaps lend the monument a sense of lightness."
   ),
   faces: cited(
-    "Hai mặt bình phong kể hai phần của cùng một câu chuyện. Phan Thuận Hóa ghi lại rằng mặt trước từng có tên ba mươi mốt người Pháp, còn mặt sau ghi tên và quê quán của bảy mươi tám người Việt ở Trung Kỳ.[] Đó là cách bố trí ban đầu, không phải số tên bạn có thể đọc được hôm nay.",
-    "The two faces of the screen tell two sides of the same story. Phan Thuận Hóa records thirty-one French names on the original front, and the names and home places of seventy-eight people from central Vietnam on the back.[] Those are the original lists, not a count of names you can read today.",
+    "Hai mặt bình phong kể hai phần của cùng một câu chuyện. Mặt trước từng có tên ba mươi mốt người Pháp, còn mặt sau ghi tên và quê quán của bảy mươi tám người Việt ở Trung Kỳ.[] Đó là cách bố trí ban đầu, không phải số tên bạn có thể đọc được hôm nay.",
+    "The two faces of the screen tell two sides of the same story. There were thirty-one French names on the original front, and the names and home places of seventy-eight people from central Vietnam on the back.[] Those are the original lists, not a count of names you can read today.",
     study
   ),
   record: pair(

@@ -10,8 +10,8 @@ const { story, storyCitations, question } = buildStory("mm-buu-thanh", {
     centre
   ),
   wall: cited(
-    "Bạn còn nhớ vòng tường vuông quanh điện Sùng Ân không? Đến Bửu Thành, hình khép kín quanh đồi mộ là một đường tròn. Theo khảo tả của Mai Khắc Ứng, chu vi vòng thành này là hai trăm bảy mươi mét. Đỉnh đồi nằm trên chính đường Thần đạo mà ta đã theo từ cổng vào.[]",
-    "Remember the square wall around Sùng Ân Hall? Here the burial hill is enclosed by a circle. Mai Khắc Ứng gives the circumference of this wall as two hundred and seventy metres. The summit lies on the central axis we’ve followed from the entrance.[]",
+    "Bạn còn nhớ vòng tường vuông quanh điện Sùng Ân không? Đến Bửu Thành, hình khép kín quanh đồi mộ là một đường tròn. Chu vi vòng thành này là hai trăm bảy mươi mét. Đỉnh đồi nằm trên chính đường Thần đạo mà ta đã theo từ cổng vào.[]",
+    "Remember the square wall around Sùng Ân Hall? Here the burial hill is enclosed by a circle. The circumference of this wall is two hundred and seventy metres. The summit lies on the central axis we’ve followed from the entrance.[]",
     study
   ),
   burial: pair(
@@ -19,8 +19,8 @@ const { story, storyCitations, question } = buildStory("mm-buu-thanh", {
     "The emperor who chose the site and approved the plans did not live to see the work completed. Minh Mạng died early in 1841. Later that year, during Thiệu Trị’s reign, he was buried at Hiếu Lăng."
   ),
   finish: cited(
-    "Theo Trần Đức Anh Sơn, việc xây lăng kéo dài đến đầu năm 1843 mới hoàn tất.[] Dù vậy, đến năm 1844, Thiệu Trị vẫn giao Tạ Quang Cự và Hà Duy Phiên tu bổ Hiếu Lăng.[]",
-    "Trần Đức Anh Sơn dates the completion of the tomb to early 1843.[] Work didn’t end there, though: in 1844 Thiệu Trị assigned Tạ Quang Cự and Hà Duy Phiên to carry out repairs at Hiếu Lăng.[]",
+    "Việc xây lăng kéo dài đến đầu năm 1843 mới hoàn tất.[] Dù vậy, đến năm 1844, Thiệu Trị vẫn giao Tạ Quang Cự và Hà Duy Phiên tu bổ Hiếu Lăng.[]",
+    "The tomb was completed in early 1843.[] Work didn’t end there, though: in 1844 Thiệu Trị assigned Tạ Quang Cự and Hà Duy Phiên to carry out repairs at Hiếu Lăng.[]",
     centre, archives
   ),
   time: pair(
@@ -28,8 +28,8 @@ const { story, storyCitations, question } = buildStory("mm-buu-thanh", {
     "So if someone asks whether the emperor was buried before or after construction ended, you can separate the two dates. When his coffin passed through Đại Hồng Gate, work on the grounds was still under way."
   ),
   image: cited(
-    "Để khép lại, mời bạn hình dung toàn bộ đường đi như hình một người nằm nghỉ. Trong cách ví của Trần Đức Anh Sơn, núi Kim Phụng là chỗ gối đầu, hai nửa hồ Trừng Minh như hai cánh tay buông xuôi, chân duỗi về phía ngã ba sông. Bạn vừa đi dọc theo dáng người ấy từ phía chân lên đầu. Cảm ơn bạn đã cùng tôi đi qua Hiếu Lăng.[]",
-    "To end our walk, picture the whole site as a reclining figure. In Trần Đức Anh Sơn’s comparison, Kim Phụng Mountain supports the head, the two halves of Trừng Minh Lake form relaxed arms, and the feet stretch towards the river junction. You’ve just walked along that figure from feet towards head. Thank you for joining me at Hiếu Lăng.[]",
+    "Để khép lại, mời bạn hình dung toàn bộ đường đi như hình một người nằm nghỉ. Núi Kim Phụng là chỗ gối đầu, hai nửa hồ Trừng Minh như hai cánh tay buông xuôi, chân duỗi về phía ngã ba sông. Bạn vừa đi dọc theo dáng người ấy từ phía chân lên đầu. Cảm ơn bạn đã cùng tôi đi qua Hiếu Lăng.[]",
+    "To end our walk, picture the whole site as a reclining figure. Kim Phụng Mountain supports the head, the two halves of Trừng Minh Lake form relaxed arms, and the feet stretch towards the river junction. You’ve just walked along that figure from feet towards head. Thank you for joining me at Hiếu Lăng.[]",
     centre
   ),
 });

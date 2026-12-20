@@ -28,8 +28,8 @@ const { story, storyCitations, question } = buildStory("doi-ha-khe", {
     inscriptions
   ),
   works: cited(
-    "Mốc năm 1601 gắn với việc chúa Nguyễn Hoàng dựng chùa trên đồi Hà Khê. Minh Đức Triều Tâm Ảnh dùng chữ “làm lại” khi kể về việc này,[] nên ta có thể nhớ mốc ấy mà vẫn để ngỏ câu hỏi trên đồi đã có gì từ trước.",
-    "The year 1601 marks Nguyễn Hoàng’s work on the pagoda. Minh Đức Triều Tâm Ảnh describes it as rebuilding,[] so we can remember the date without assuming that nothing stood on the hill before.",
+    "Mốc năm 1601 gắn với việc chúa Nguyễn Hoàng dựng chùa trên đồi Hà Khê. Có lời kể dùng chữ “làm lại”,[] nên ta có thể nhớ mốc ấy mà vẫn để ngỏ câu hỏi trên đồi đã có gì từ trước.",
+    "The year 1601 marks Nguyễn Hoàng’s work on the pagoda. One account describes it as rebuilding,[] so we can remember the date without assuming that nothing stood on the hill before.",
     temple
   ),
 });

@@ -9,8 +9,8 @@ const { story, storyCitations, question } = buildStory("diem-phung-thi", {
     "At this stop, try a small movement. Lift your shoulders slightly and draw them in. If you were going to convey that posture in clay, where would you begin? With the face, the hands, or the curve of the shoulders?"
   ),
   gesture: cited(
-    "Nếu vừa thử rụt vai, bạn đã có một gợi ý để hình dung Bà Vú Già, tác phẩm nhỏ bằng đất nung của Điềm Phùng Thị. Phan Thanh Bình nhận ra dáng người co ro ấy chỉ từ một điểm nhấn trên khối đất.[]",
-    "If you’ve just hunched your shoulders, you already have a way into The Old Nurse, a small terracotta work by Điềm Phùng Thị. Phan Thanh Bình sees that huddled posture in a single accent in the clay.[]",
+    "Nếu vừa thử rụt vai, bạn đã có một gợi ý để hình dung Bà Vú Già, tác phẩm nhỏ bằng đất nung của Điềm Phùng Thị. Bạn có thể nhận ra dáng người co ro ấy chỉ từ một điểm nhấn trên khối đất.[]",
+    "If you’ve just hunched your shoulders, you already have a way into The Old Nurse, a small terracotta work by Điềm Phùng Thị. You can see that huddled posture in a single accent in the clay.[]",
     sculpture
   ),
   study: cited(
@@ -23,16 +23,16 @@ const { story, storyCitations, question } = buildStory("diem-phung-thi", {
     "Two other addresses trace the journey of her work to the public. In 1978 an exhibition of her sculptures took place at 16 Ngô Quyền Street in Hà Nội. The exhibition then travelled to Huế."
   ),
   collection: pair(
-    "Phan Thanh Bình nhớ lại lúc ấy có người ước Huế cũng có một bộ sưu tập như vậy. Đầu năm 1994, ông đã có thể giới thiệu với độc giả cả một không gian trưng bày ở Huế. Đó là địa chỉ thứ hai, số 1 Phan Bội Châu, khác với đường Lê Lợi mà bạn đang đi.",
-    "Phan Thanh Bình recalls people wishing Huế had a collection like it. By early 1994 he could describe a dedicated exhibition space in Huế. That’s our second address, 1 Phan Bội Châu Street, distinct from the street you’re walking along today."
+    "Lúc ấy có người ước Huế cũng có một bộ sưu tập như vậy. Đầu năm 1994, đã có cả một không gian trưng bày ở Huế. Đó là địa chỉ thứ hai, số 1 Phan Bội Châu, khác với đường Lê Lợi mà bạn đang đi.",
+    "People wished Huế had a collection like it. By early 1994 there was a dedicated exhibition space in Huế. That’s our second address, 1 Phan Bội Châu Street, distinct from the street you’re walking along today."
   ),
   form: pair(
     "Giờ hãy thử nhìn một tác phẩm khác qua lời mô tả của ông. Ở tượng thạch cao Người Đàn Bà Nhật Bản, phần đầu thu nhỏ, các khối lớn dần về phía dưới. Bạn thử dùng ngón tay vẽ trong không khí đường viền ấy.",
     "Now picture another work through his description. In the plaster sculpture Người Đàn Bà Nhật Bản, The Japanese Woman, the head is small and the forms broaden towards the base. Trace that outline in the air with a finger."
   ),
   modules: cited(
-    "Điều khiến Phan Thanh Bình chú ý là khả năng gợi ra bao nhiêu hình ảnh từ chỉ bảy khối cơ bản. Nếu gặp một tác phẩm ghép từ những khối ấy, bạn thử tưởng tượng nhấc một khối lên rồi xoay nghiêng. Cảm giác về dáng người có thay đổi không?[]",
-    "What strikes Phan Thanh Bình is how much the artist can suggest with just seven basic forms. If you come across a work assembled from those forms, imagine lifting one piece and tilting it. Does your sense of the figure’s posture change?[]",
+    "Điều đáng chú ý là khả năng gợi ra bao nhiêu hình ảnh từ chỉ bảy khối cơ bản. Nếu gặp một tác phẩm ghép từ những khối ấy, bạn thử tưởng tượng nhấc một khối lên rồi xoay nghiêng. Cảm giác về dáng người có thay đổi không?[]",
+    "What’s striking is how much the artist can suggest with just seven basic forms. If you come across a work assembled from those forms, imagine lifting one piece and tilting it. Does your sense of the figure’s posture change?[]",
     sculpture
   ),
 });

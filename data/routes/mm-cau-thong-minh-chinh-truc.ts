@@ -15,13 +15,13 @@ const { story, storyCitations, question } = buildStory("mm-cau-thong-minh-chinh-
     archives
   ),
   span: cited(
-    "Theo khảo tả của Mai Khắc Ứng, cầu Thông Minh Chính Trực dài bốn mươi chín mét, rộng bốn mét. Hai hàng lan can thưa giúp bạn vẫn nhìn thấy mặt nước khi đi từ đồi Tam Tài sang phía Bửu Thành.[]",
-    "Mai Khắc Ứng describes Thông Minh Chính Trực Bridge as forty-nine metres long and four metres wide. Its open railings leave the water in view as you cross from Tam Tài Hill towards Bửu Thành.[]",
+    "Cầu Thông Minh Chính Trực dài bốn mươi chín mét, rộng bốn mét. Hai hàng lan can thưa giúp bạn vẫn nhìn thấy mặt nước khi đi từ đồi Tam Tài sang phía Bửu Thành.[]",
+    "Thông Minh Chính Trực Bridge is forty-nine metres long and four metres wide. Its open railings leave the water in view as you cross from Tam Tài Hill towards Bửu Thành.[]",
     study
   ),
   sun: cited(
-    "Thử ghép đường cong của mặt nước với vòng tường tròn ở phía trước. Trong cách đọc của Trần Đức Anh Sơn, Bửu Thành tròn tượng trưng cho mặt trời. Vậy là trong cùng một tầm nhìn, ta có cả mặt trời lẫn vầng trăng non.[]",
-    "Put the curve of the water together with the round wall ahead. In Trần Đức Anh Sơn’s interpretation, the circular Bửu Thành enclosure represents the sun. That gives us both sun and crescent moon in a single view.[]",
+    "Thử ghép đường cong của mặt nước với vòng tường tròn ở phía trước. Bửu Thành tròn có thể tượng trưng cho mặt trời. Vậy là trong cùng một tầm nhìn, ta có cả mặt trời lẫn vầng trăng non.[]",
+    "Put the curve of the water together with the round wall ahead. The circular Bửu Thành enclosure can represent the sun. That gives us both sun and crescent moon in a single view.[]",
     centre
   ),
   yin: pair(

@@ -9,8 +9,8 @@ const { story, storyCitations, question } = buildStory("dien-dai-hung", {
     "Pause outside Đại Hùng Hall, the main hall of Thiên Mụ Pagoda. If people are worshipping, please keep the entrance clear. To picture the surroundings of this hall more than three centuries ago, we’ll turn to an account carved in stone."
   ),
   work: cited(
-    "Năm 1714, chúa Nguyễn Phúc Chu cho trùng tu chùa trên quy mô lớn. Trong lời kể của chúa được Phan Hứa Thụy dẫn lại, điện Đại Hùng nằm trong một danh sách dài. Bên cạnh những ngôi điện còn có nhà thuyết pháp, lầu kinh, nhà ăn và nhà thiền.[]",
-    "In 1714 Lord Nguyễn Phúc Chu undertook a major rebuilding of the pagoda. In his account, quoted by Phan Hứa Thụy, Đại Hùng Hall appears in a long list. Alongside the halls were a place for teaching, a scripture repository, a dining hall and a meditation hall.[]",
+    "Năm 1714, chúa Nguyễn Phúc Chu cho trùng tu chùa trên quy mô lớn. Trong lời kể của chúa, điện Đại Hùng nằm trong một danh sách dài. Bên cạnh những ngôi điện còn có nhà thuyết pháp, lầu kinh, nhà ăn và nhà thiền.[]",
+    "In 1714 Lord Nguyễn Phúc Chu undertook a major rebuilding of the pagoda. In his account, Đại Hùng Hall appears in a long list. Alongside the halls were a place for teaching, a scripture repository, a dining hall and a meditation hall.[]",
     inscriptions
   ),
   account: pair(

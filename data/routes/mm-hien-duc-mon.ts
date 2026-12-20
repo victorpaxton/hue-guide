@@ -9,8 +9,8 @@ const { story, storyCitations, question } = buildStory("mm-hien-duc-mon", {
     "Pause before Hiển Đức Gate. Since Đại Hồng Gate we’ve passed the ceremonial court and the stele pavilion. This gateway marks the beginning of a different space, the worship precinct. Above the gate is a lookout pavilion."
   ),
   shape: cited(
-    "Nhìn từ trên cao, bạn sẽ thấy một vòng tường vuông bao quanh khu tẩm điện. Với Trần Đức Anh Sơn, bốn cạnh tường gợi hình ảnh mặt đất trong quan niệm trời tròn, đất vuông.[]",
-    "From above, a square wall encloses the worship precinct. To Trần Đức Anh Sơn, those four sides evoke the earth in the traditional idea of a round sky and a square earth.[]",
+    "Nhìn từ trên cao, bạn sẽ thấy một vòng tường vuông bao quanh khu tẩm điện. Bốn cạnh tường gợi hình ảnh mặt đất trong quan niệm trời tròn, đất vuông.[]",
+    "From above, a square wall encloses the worship precinct. Those four sides evoke the earth in the traditional idea of a round sky and a square earth.[]",
     centre
   ),
   royals: pair(
@@ -18,8 +18,8 @@ const { story, storyCitations, question } = buildStory("mm-hien-duc-mon", {
     "At the centre stands Sùng Ân Hall. It houses the memorial tablets of Minh Mạng and Empress Tá Thiên Nhân. At the stele pavilion we heard about a son writing of his father. Here the family story takes the form of two memorial tablets honoured in the same hall."
   ),
   bays: cited(
-    "Mời bạn nhìn ngôi điện theo chiều ngang. Mai Khắc Ứng mô tả hai nếp nhà nối nhau: tiền điện bảy gian, chính điện năm gian. Nếu chỉ nhìn mặt trước, bạn sẽ dễ bỏ qua sự thay đổi số gian từ trước ra sau.[]",
-    "Look across the width of the hall. Mai Khắc Ứng describes two connected buildings: a front hall with seven bays and a main hall with five. From the façade alone it’s easy to miss that change in width from front to back.[]",
+    "Mời bạn nhìn ngôi điện theo chiều ngang. Hai nếp nhà nối nhau: tiền điện bảy gian, chính điện năm gian. Nếu chỉ nhìn mặt trước, bạn sẽ dễ bỏ qua sự thay đổi số gian từ trước ra sau.[]",
+    "Look across the width of the hall. There are two connected buildings: a front hall with seven bays and a main hall with five. From the façade alone it’s easy to miss that change in width from front to back.[]",
     study
   ),
   record: cited(

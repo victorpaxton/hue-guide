@@ -10,8 +10,8 @@ const { story, storyCitations, question } = buildStory("vuon-thap", {
     guide
   ),
   community: pair(
-    "Khi kể về những đổi thay ở chùa sau năm 1945, tác giả Minh Đức Triều Tâm Ảnh nhắc đến Hòa thượng Đôn Hậu cùng các vị cao tăng trong phong trào chấn hưng Phật giáo. Một việc các vị làm là sắp xếp lại không gian thờ tự.",
-    "Writing about changes here after 1945, Minh Đức Triều Tâm Ảnh describes Đôn Hậu working with other senior monks during the Buddhist revival. One of their tasks was to reorganise the places of worship."
+    "Sau năm 1945, Hòa thượng Đôn Hậu cùng các vị cao tăng tham gia phong trào chấn hưng Phật giáo. Một việc các vị làm là sắp xếp lại không gian thờ tự.",
+    "After 1945, Đôn Hậu worked with other senior monks during the Buddhist revival. One of their tasks was to reorganise the places of worship."
   ),
   shrine: cited(
     "Một trong những thay đổi ấy là nơi thờ Quan Công được sửa thành điện Địa Tạng.[] Nếu nghe hai tên gọi trong những câu chuyện về chùa ở hai thời khác nhau, bạn có thể nối chúng với cùng một nơi.",
@@ -24,13 +24,13 @@ const { story, storyCitations, question } = buildStory("vuon-thap", {
     temple
   ),
   materials: cited(
-    "Việc sửa chùa còn tùy vào vật liệu người thợ có trong tay: khi thiếu gỗ, họ thay một số chi tiết bằng bê tông cốt thép, còn khi thiếu gạch Bát Tràng, họ dùng xi măng làm nền. Minh Đức Triều Tâm Ảnh tiếc rằng qua những lần sửa chữa, nhiều nét trang trí tinh tế đã mất.[]",
-    "Repairs depended on what the builders had to hand. When timber was scarce, they used reinforced concrete for some elements, and when Bát Tràng tiles were unavailable, they used cement for the floor. Minh Đức Triều Tâm Ảnh regrets the fine decorative details lost in the course of those repairs.[]",
+    "Việc sửa chùa còn tùy vào vật liệu người thợ có trong tay: khi thiếu gỗ, họ thay một số chi tiết bằng bê tông cốt thép, còn khi thiếu gạch Bát Tràng, họ dùng xi măng làm nền. Qua những lần sửa chữa, nhiều nét trang trí tinh tế đã mất.[]",
+    "Repairs depended on what the builders had to hand. When timber was scarce, they used reinforced concrete for some elements, and when Bát Tràng tiles were unavailable, they used cement for the floor. Fine decorative details were lost in the course of those repairs.[]",
     temple
   ),
   time: cited(
-    "Khi trở ra, bạn hãy nhìn lại ngọn tháp, nhất là những mảng rêu mà Minh Đức Triều Tâm Ảnh muốn người tu sửa cân nhắc trước khi cạo bỏ.[] Với ông, đó cũng là một phần vẻ đẹp của thời gian. Còn bạn sẽ giữ lại chi tiết nào trong ký ức về chùa Thiên Mụ?",
-    "On the way out, take another look at the tower, especially the patches of moss that Minh Đức Triều Tâm Ảnh asks restorers to think twice about removing.[] To him, they are part of the beauty of age. What detail will you keep in your own memory of Thiên Mụ?",
+    "Khi trở ra, bạn hãy nhìn lại ngọn tháp, nhất là những mảng rêu mà người tu sửa có thể cân nhắc trước khi cạo bỏ.[] Đó cũng là một phần vẻ đẹp của thời gian. Còn bạn sẽ giữ lại chi tiết nào trong ký ức về chùa Thiên Mụ?",
+    "On the way out, take another look at the tower, especially the patches of moss that restorers might think twice about removing.[] They are part of the beauty of age. What detail will you keep in your own memory of Thiên Mụ?",
     temple
   ),
 });

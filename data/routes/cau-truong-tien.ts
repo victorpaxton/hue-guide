@@ -14,13 +14,13 @@ const { story, storyCitations, question } = buildStory("cau-truong-tien", {
     bridge
   ),
   debate: cited(
-    "Vậy trước cây cầu sắt có từng có một cây cầu khác ở đây không? Trong bài Lại nói chuyện cầu Tràng Tiền, Quách Tấn kể lại những cuộc trò chuyện khiến ông đặt câu hỏi ấy. Một đầu mối được đem ra bàn là tuổi của câu ca dao quen thuộc về sáu vài, mười hai nhịp.[]",
-    "Was there another bridge here before the iron one? In an essay on Tràng Tiền, Quách Tấn recalls conversations that led him to ask just that. One clue under discussion was the age of a familiar folk verse about the bridge, with its count of six and twelve.[]",
+    "Vậy trước cây cầu sắt có từng có một cây cầu khác ở đây không? Một đầu mối được đem ra bàn là tuổi của câu ca dao quen thuộc về sáu vài, mười hai nhịp.[]",
+    "Was there another bridge here before the iron one? One clue under discussion was the age of a familiar folk verse about the bridge, with its count of six and twelve.[]",
     debate
   ),
   record: pair(
-    "Hồ Tấn Phan và Nguyễn Thị Như Trang thử một cách khác. Họ đặt hai bản Đại Nam nhất thống chí cạnh nhau. Cùng là sách địa chí của triều Nguyễn, nhưng một bản thuộc đời Tự Đức, một bản thuộc đời Duy Tân. Điều họ tìm là sự thay đổi trong cách sách ghi lại việc qua sông.",
-    "Hồ Tấn Phan and Nguyễn Thị Như Trang took a different approach. They compared two editions of Đại Nam nhất thống chí, a Nguyễn geographical survey. One dates from Tự Đức’s reign, the other from Duy Tân’s. They looked for a change in how the river crossing was recorded."
+    "Thử đặt hai bản Đại Nam nhất thống chí cạnh nhau. Cùng là sách địa chí của triều Nguyễn, nhưng một bản thuộc đời Tự Đức, một bản thuộc đời Duy Tân. Điều cần tìm là sự thay đổi trong cách sách ghi lại việc qua sông.",
+    "Compare two editions of Đại Nam nhất thống chí, a Nguyễn geographical survey. One dates from Tự Đức’s reign, the other from Duy Tân’s. Look for a change in how the river crossing was recorded."
   ),
   sections: pair(
     "Trong bản sau, mục về bến đò ghi tên Trường Tiền. Lật sang mục cầu, bạn lại gặp tên ấy, lần này là cầu sắt ở phía đông nam Kinh thành. Sách chia cầu thành sáu gian. Giờ bạn hãy nhìn lại đường cong lặp đi lặp lại trên mặt sông.",

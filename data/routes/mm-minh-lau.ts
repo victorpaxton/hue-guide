@@ -9,8 +9,8 @@ const { story, storyCitations, question } = buildStory("mm-minh-lau", {
     "From Hoằng Trạch Gate, look for three bridges leading towards the pavilion on the hill. As you face inwards, Tả Phù is on the left and Hữu Bật on the right. The middle bridge, on the central axis, is Trung Đạo."
   ),
   height: cited(
-    "Trước khi đi lên, bạn thử đưa mắt từ mặt cầu đến mái lầu. Mai Khắc Ứng nhận xét rằng chính vì ba cây cầu nằm thấp, tòa lầu trên đồi Tam Tài trông như vươn cao hơn khi nhìn từ đây.[]",
-    "Before going up, let your gaze travel from the deck of the bridge to the roof. Mai Khắc Ứng notes that the low approach of all three bridges makes the pavilion on Tam Tài Hill look taller from here.[]",
+    "Trước khi đi lên, bạn thử đưa mắt từ mặt cầu đến mái lầu. Chính vì ba cây cầu nằm thấp, tòa lầu trên đồi Tam Tài trông như vươn cao hơn khi nhìn từ đây.[]",
+    "Before going up, let your gaze travel from the deck of the bridge to the roof. The low approach of all three bridges makes the pavilion on Tam Tài Hill look taller from here.[]",
     study
   ),
   form: pair(
@@ -23,8 +23,8 @@ const { story, storyCitations, question } = buildStory("mm-minh-lau", {
     archives
   ),
   meaning: cited(
-    "Trần Đức Anh Sơn đọc cặp trụ như một lời nhắc rằng nhà vua đã hoàn thành công đức trước khi về cõi vĩnh hằng.[] Từ hai trụ trên cao, giờ bạn hãy nhìn xuống chân đồi để nối câu chuyện ấy với công sức xây dựng khu lăng.",
-    "Trần Đức Anh Sơn reads the pillars as suggesting that the emperor had completed his life’s work before passing into eternity.[] From the two pillars high up, let your gaze drop to the foot of the hill and consider the work of shaping the grounds.",
+    "Cặp trụ như một lời nhắc rằng nhà vua đã hoàn thành công đức trước khi về cõi vĩnh hằng.[] Từ hai trụ trên cao, giờ bạn hãy nhìn xuống chân đồi để nối câu chuyện ấy với công sức xây dựng khu lăng.",
+    "The pillars suggest that the emperor had completed his life’s work before passing into eternity.[] From the two pillars high up, let your gaze drop to the foot of the hill and consider the work of shaping the grounds.",
     centre
   ),
   earth: cited(

@@ -9,8 +9,8 @@ const { story, storyCitations, question } = buildStory("thap-phuoc-duyen", {
     "Find a spot clear of the path and look up from the foot of Phước Duyên Tower. Count the levels slowly. In his inscription about the tower, Emperor Thiệu Trị takes his readers from the first storey all the way up to the seventh."
   ),
   construction: cited(
-    "Trước khi theo lời vua lên từng tầng, hãy nghe ông kể về lúc xây tháp. Qua bản văn Phan Hứa Thụy giới thiệu, nhà vua nói chính mình định quy cách rồi giao Hoàng Văn Hậu lo việc xây cất. Công việc bắt đầu năm Giáp Thìn, tức 1844, và hoàn tất vào năm Ất Tị, 1845.[]",
-    "Before following him upwards, listen to how he describes the building work. In the text presented by Phan Hứa Thụy, the emperor says he set the specifications himself and put Hoàng Văn Hậu in charge of construction. Work began in 1844, the year Giáp Thìn, and ended in 1845, the year Ất Tị.[]",
+    "Trước khi theo lời vua lên từng tầng, hãy nghe ông kể về lúc xây tháp. Trong bản văn, nhà vua nói chính mình định quy cách rồi giao Hoàng Văn Hậu lo việc xây cất. Công việc bắt đầu năm Giáp Thìn, tức 1844, và hoàn tất vào năm Ất Tị, 1845.[]",
+    "Before following him upwards, listen to how he describes the building work. In the text, the emperor says he set the specifications himself and put Hoàng Văn Hậu in charge of construction. Work began in 1844, the year Giáp Thìn, and ended in 1845, the year Ất Tị.[]",
     inscriptions
   ),
   order: pair(

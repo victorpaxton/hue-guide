@@ -20,8 +20,8 @@ const { story, storyCitations, question } = buildStory("dien-kien-trung", {
     palace
   ),
   arches: cited(
-    "Bạn thử bắt đầu từ những ô cửa vòm trên mặt tiền rồi nhìn lên phần mái. Khi đọc ảnh cũ, Lê Vũ Trường Giang nhận ra nét Tân cổ điển châu Âu ở mặt tiền, còn ảnh hưởng Á Đông lại hiện rõ ở những chi tiết trang trí trên mái, diềm và lan can.[] Cùng một tòa nhà, nhưng mỗi lần đổi tầm mắt, bạn lại có thêm một cách nhìn.",
-    "Start with the arched openings on the façade, then look up towards the roof. Reading historic photographs, Lê Vũ Trường Giang identifies European Neoclassical forms in the façade and East Asian influences in the ornament on the roof, eaves and railings.[] Shifting your gaze brings a different part of the design into focus.",
+    "Bạn thử bắt đầu từ những ô cửa vòm trên mặt tiền rồi nhìn lên phần mái. Khi đọc ảnh cũ, bạn có thể nhận ra nét Tân cổ điển châu Âu ở mặt tiền, còn ảnh hưởng Á Đông lại hiện rõ ở những chi tiết trang trí trên mái, diềm và lan can.[] Cùng một tòa nhà, nhưng mỗi lần đổi tầm mắt, bạn lại có thêm một cách nhìn.",
+    "Start with the arched openings on the façade, then look up towards the roof. In historic photographs, you can see European Neoclassical forms in the façade and East Asian influences in the ornament on the roof, eaves and railings.[] Shifting your gaze brings a different part of the design into focus.",
     palace
   ),
   ceramic: cited(

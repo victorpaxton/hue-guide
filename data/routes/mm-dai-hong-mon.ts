@@ -10,8 +10,8 @@ const { story, storyCitations, question } = buildStory("mm-dai-hong-mon", {
     centre
   ),
   roof: cited(
-    "Nhìn thẳng, bạn sẽ thấy ba lối đi, nhưng khi ngước lên theo những tầng mái cao thấp, bạn có thể hiểu vì sao Trần Đức Anh Sơn đếm được tới hai mươi bốn lá mái trên cùng một cổng. Trong các hình trang trí, hãy thử tìm cá chép hóa rồng và rồng giữa mây.[]",
-    "Look straight ahead for the three passages, then raise your eyes to the roofs at different heights. Trần Đức Anh Sơn counts twenty-four roof sections on this one gate. Among the decorations, look for a carp turning into a dragon and dragons among clouds.[]",
+    "Nhìn thẳng, bạn sẽ thấy ba lối đi, nhưng khi ngước lên theo những tầng mái cao thấp, bạn có thể đếm được tới hai mươi bốn lá mái trên cùng một cổng. Trong các hình trang trí, hãy thử tìm cá chép hóa rồng và rồng giữa mây.[]",
+    "Look straight ahead for the three passages, then raise your eyes to the roofs at different heights. You can count twenty-four roof sections on this one gate. Among the decorations, look for a carp turning into a dragon and dragons among clouds.[]",
     centre
   ),
   closed: cited(

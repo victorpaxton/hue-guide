@@ -13,8 +13,8 @@ const { story, storyCitations, question } = buildStory("minh-khiem-duong", {
     "Whether you can go in today or are looking from outside, picture the theatre from the ground up. A raised platform paved in Bát Tràng tiles has a stone edging. Above it stands a building with three main bays and two side wings."
   ),
   columns: cited(
-    "Khi hình dung những hàng cột gỗ chạy dọc ngang nhà hát, bạn sẽ thấy vì sao Phan Thuận An chú ý đến gian giữa. Nếu giữ đều khoảng cách giữa các cột, nơi ấy sẽ có thêm hai cột, nhưng người thợ đã để trống cả hai chỗ để diễn viên có thể di chuyển.[]",
-    "Picture the rows of wooden columns running along and across the theatre, and you’ll see why Phan Thuận An draws attention to the central bay. Regular spacing would have put two more columns there, but the builders left both positions open so performers could move.[]",
+    "Khi hình dung những hàng cột gỗ chạy dọc ngang nhà hát, bạn hãy chú ý đến gian giữa. Nếu giữ đều khoảng cách giữa các cột, nơi ấy sẽ có thêm hai cột, nhưng người thợ đã để trống cả hai chỗ để diễn viên có thể di chuyển.[]",
+    "Picture the rows of wooden columns running along and across the theatre, and pay attention to the central bay. Regular spacing would have put two more columns there, but the builders left both positions open so performers could move.[]",
     theatre
   ),
   viewpoint: pair(
@@ -22,18 +22,18 @@ const { story, storyCitations, question } = buildStory("minh-khiem-duong", {
     "From the stage, look towards the wing nearest Lương Khiêm Hall. Its floor rises twenty centimetres above the three central bays. That small change in level marks the position of the ngự tọa, the emperor’s seat."
   ),
   stars: cited(
-    "Phía trên cả người xem và người diễn là một bầu trời thu nhỏ. Phan Thuận An mô tả mặt trời, mây trắng và khoảng năm mươi vì sao trên trần gỗ. Mỗi ngôi sao được làm bằng khuy đồng bọc một hạt thủy tinh. Khi thắp đèn, ánh sáng phản chiếu theo nhiều góc khiến sao như nhấp nháy.[]",
-    "Above spectators and performers was a sky in miniature. Phan Thuận An describes a sun, white clouds and about fifty stars on the wooden ceiling. Each star was a glass bead set in a brass button. When the lamps were lit, reflections at different angles made the stars appear to twinkle.[]",
+    "Phía trên cả người xem và người diễn là một bầu trời thu nhỏ. Có mặt trời, mây trắng và khoảng năm mươi vì sao trên trần gỗ. Mỗi ngôi sao được làm bằng khuy đồng bọc một hạt thủy tinh. Khi thắp đèn, ánh sáng phản chiếu theo nhiều góc khiến sao như nhấp nháy.[]",
+    "Above spectators and performers was a sky in miniature. A sun, white clouds and about fifty stars adorned the wooden ceiling. Each star was a glass bead set in a brass button. When the lamps were lit, reflections at different angles made the stars appear to twinkle.[]",
     theatre
   ),
   scripts: cited(
-    "Tự Đức không chỉ đến nhà hát để xem diễn. Phan Thuận An còn kể rằng nhà vua cùng các danh nho trong triều biên soạn và chỉnh lý tuồng.[]",
-    "Tự Đức came here not just to watch performances. Phan Thuận An describes him working with court scholars to compile and revise operas.[]",
+    "Tự Đức không chỉ đến nhà hát để xem diễn. Nhà vua cùng các danh nho trong triều biên soạn và chỉnh lý tuồng.[]",
+    "Tự Đức came here not just to watch performances. He worked with court scholars to compile and revise operas.[]",
     theatre
   ),
   text: pair(
-    "Ngay trong bài Khiêm Cung Ký, vua Tự Đức cũng nói đến Minh Khiêm Đường. Theo lời dịch được Phan Thuận An giới thiệu, nhà hát được chuẩn bị để khi đến chơi, nhà vua có thể nghe trình tấu âm nhạc. Chút nữa, ta sẽ đến nơi khắc bài viết ấy trên đá.",
-    "Tự Đức even mentions Minh Khiêm in his own account, the Khiêm Cung Ký. In the translation cited by Phan Thuận An, the theatre was made ready so that he could listen to music on his visits. We’ll soon reach the stone that carries this text."
+    "Ngay trong bài Khiêm Cung Ký, vua Tự Đức cũng nói đến Minh Khiêm Đường. Theo lời dịch, nhà hát được chuẩn bị để khi đến chơi, nhà vua có thể nghe trình tấu âm nhạc. Chút nữa, ta sẽ đến nơi khắc bài viết ấy trên đá.",
+    "Tự Đức even mentions Minh Khiêm in his own account, the Khiêm Cung Ký. In the translation, the theatre was made ready so that he could listen to music on his visits. We’ll soon reach the stone that carries this text."
   ),
 });
 
