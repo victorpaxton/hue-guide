@@ -36,13 +36,13 @@ const { story, storyCitations, question } = buildStory("mm-buu-thanh", {
 
 const quiz: QuizQuestion[] = [
   question("place", "steps",
-    pair("Trung tâm ghi nhận bao nhiêu bậc sau cầu?", "How many steps does the centre record beyond the bridge?"),
+    pair("Sau cầu có bao nhiêu bậc?", "How many steps are there beyond the bridge?"),
     [pair("33", "33"), pair("17", "17"), pair("24", "24"), pair("45", "45")],
     pair("Sau cầu Thông Minh Chính Trực là 33 bậc cấp dẫn lên phía Bửu Thành.", "Beyond Thông Minh Chính Trực Bridge, 33 steps lead up towards the enclosure.")),
   question("place", "wall",
     pair("Vòng tường Bửu Thành có hình gì?", "What shape is the Bửu Thành enclosure?"),
     [pair("Tròn", "Circular"), pair("Vuông", "Square"), pair("Bán nguyệt", "Crescent"), pair("Bát giác", "Octagonal")],
-    pair("Mai Khắc Ứng mô tả Bửu Thành hình tròn, chu vi 270 mét.", "Mai Khắc Ứng describes a circular enclosure 270 metres in circumference.")),
+    pair("Bửu Thành hình tròn, chu vi 270 mét.", "The circular enclosure measures 270 metres in circumference.")),
   question("history", "burial",
     pair("Vua Minh Mạng được an táng năm nào?", "When was Minh Mạng buried?"),
     [pair("1841", "1841"), pair("1840", "1840"), pair("1843", "1843"), pair("1844", "1844")],
@@ -58,7 +58,7 @@ const quiz: QuizQuestion[] = [
   question("meaning", "image",
     pair("Trong hình ảnh người nằm nghỉ, hai nửa hồ được ví với gì?", "In the reclining figure, what do the two halves of the lake suggest?"),
     [pair("Hai cánh tay", "The arms"), pair("Đôi chân", "The feet"), pair("Chiếc gối", "The pillow"), pair("Mái tóc", "The hair")],
-    pair("Trần Đức Anh Sơn ví hai nửa hồ Trừng Minh với hai cánh tay.", "Trần Đức Anh Sơn compares the two halves of Trừng Minh Lake to a pair of arms.")),
+    pair("Hai nửa hồ Trừng Minh được ví với hai cánh tay.", "The two halves of Trừng Minh Lake are compared to a pair of arms.")),
 ];
 
 export const buuThanh: Stop = {
@@ -86,7 +86,7 @@ export const buuThanh: Stop = {
     },
   ],
   suggestedQuestions: [
-    pair("Trung tâm ghi nhận bao nhiêu bậc sau cầu?", "How many steps does the centre record beyond the bridge?"),
+    pair("Sau cầu có bao nhiêu bậc?", "How many steps are there beyond the bridge?"),
     pair("Vua Minh Mạng được an táng năm nào?", "When was Minh Mạng buried?"),
     pair("Vì sao cần phân biệt năm 1841 với năm 1843?", "Why distinguish 1841 from 1843?"),
   ],

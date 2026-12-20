@@ -60,7 +60,7 @@ const quiz: QuizQuestion[] = [
     [pair("Song song", "Parallel"), pair("Vuông góc", "At right angles"), pair("Nối đuôi", "End to end"), pair("Hình vòng tròn", "In a circle")],
     pair("Nhà chơi và hành lang có mái nối hai dãy nhà song song.", "A recreation space and covered corridors linked the parallel blocks.")),
   question("place", "rooms",
-    pair("Sân vận động nằm ở đâu theo bản mô tả?", "Where does the account place the sports ground?"),
+    pair("Sân vận động nằm ở đâu?", "Where was the sports ground?"),
     [pair("Phía sau trường", "Behind the school"), pair("Trên mái", "On the roof"), pair("Bên kia sông", "Across the river"), pair("Giữa hành lang", "In the corridor")],
     pair("Sân vận động phía sau trường dành cho rèn luyện thể chất.", "The sports ground behind the school was for physical exercise.")),
   question("history", "artist",
@@ -96,7 +96,7 @@ export const haiBaTrung: Stop = {
   suggestedQuestions: [
     pair("Mốc tháng 7 năm 1917 ghi nhận việc gì?", "What happened in July 1917?"),
     pair("Tên Đồng Khánh gắn với ai trong gia đình vua Khải Định?", "Whose reign name was Đồng Khánh in Khải Định’s family?"),
-    pair("Sân vận động nằm ở đâu theo bản mô tả?", "Where does the account place the sports ground?"),
+    pair("Sân vận động nằm ở đâu?", "Where was the sports ground?"),
   ],
   quiz,
   coords: { latitude: 16.461867, longitude: 107.58429 },

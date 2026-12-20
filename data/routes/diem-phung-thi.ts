@@ -39,9 +39,9 @@ const { story, storyCitations, question } = buildStory("diem-phung-thi", {
 
 const quiz: QuizQuestion[] = [
   question("meaning", "gesture",
-    pair("Phan Thanh Bình nhận ra dáng gì trong Bà Vú Già?", "What posture does Phan Thanh Bình see in The Old Nurse?"),
+    pair("Bạn có thể nhận ra dáng gì trong Bà Vú Già?", "What posture can you see in The Old Nurse?"),
     [pair("Rụt vai co ro", "Huddled shoulders"), pair("Vươn tay cao", "Arms stretched high"), pair("Chạy nhanh", "Running fast"), pair("Ngửa đầu ra sau", "Head thrown back")],
-    pair("Phan Thanh Bình đọc ra dáng rụt vai từ một điểm nhấn trên khối đất nung.", "Phan Thanh Bình sees hunched shoulders in a single accent in the terracotta.")),
+    pair("Có thể nhận ra dáng rụt vai từ một điểm nhấn trên khối đất nung.", "Hunched shoulders are suggested by a single accent in the terracotta.")),
   question("history", "study",
     pair("Trước khi theo đuổi điêu khắc, bà học ngành gì ở Hà Nội?", "What did she study in Hà Nội before pursuing sculpture?"),
     [pair("Y khoa", "Medicine"), pair("Kiến trúc", "Architecture"), pair("Âm nhạc", "Music"), pair("Luật", "Law")],
@@ -51,17 +51,17 @@ const quiz: QuizQuestion[] = [
     [pair("Hà Nội", "Hà Nội"), pair("Paris", "Paris"), pair("Đà Nẵng", "Đà Nẵng"), pair("Hội An", "Hội An")],
     pair("Triển lãm từ phố Ngô Quyền ở Hà Nội được chuyển vào Huế.", "The exhibition travelled from Ngô Quyền Street in Hà Nội to Huế.")),
   question("history", "collection",
-    pair("Không gian ở số 1 Phan Bội Châu được nhắc đến vào năm nào?", "What year does the account associate with the space at 1 Phan Bội Châu?"),
+    pair("Đến đầu năm nào, Huế đã có không gian trưng bày ở số 1 Phan Bội Châu?", "In what year was there already an exhibition space at 1 Phan Bội Châu?"),
     [pair("1994", "1994"), pair("1978", "1978"), pair("1920", "1920"), pair("1948", "1948")],
-    pair("Phan Thanh Bình mô tả không gian trưng bày ở Huế đầu năm 1994.", "Phan Thanh Bình describes the exhibition space in Huế in early 1994.")),
+    pair("Đầu năm 1994, Huế đã có không gian trưng bày này.", "By early 1994, Huế had this exhibition space.")),
   question("place", "form",
     pair("Trong Người Đàn Bà Nhật Bản, các khối lớn dần về đâu?", "Where do the forms grow larger in The Japanese Woman?"),
     [pair("Phía dưới", "Towards the base"), pair("Phía đầu", "Towards the head"), pair("Bên trái", "To the left"), pair("Bên phải", "To the right")],
-    pair("Theo bài viết, tượng có đầu nhỏ và phần dưới lớn dần.", "The essay describes a small head and forms broadening below.")),
+    pair("Tượng có đầu nhỏ và phần dưới lớn dần.", "The sculpture has a small head and broadens towards the base.")),
   question("meaning", "modules",
-    pair("Phan Thanh Bình nhấn mạnh khả năng nào của bảy khối?", "What does Phan Thanh Bình emphasise about the seven forms?"),
+    pair("Bảy khối cơ bản có khả năng gì?", "What can the seven basic forms do?"),
     [pair("Gợi nhiều hình ảnh", "Evoking many images"), pair("Chỉ tạo một tư thế", "Allowing only one pose"), pair("Chỉ dùng được với đá", "Working only in stone"), pair("Buộc mọi tượng cùng cỡ", "Making every sculpture the same size")],
-    pair("Theo Phan Thanh Bình, bảy khối cơ bản mở ra nhiều cách biểu đạt.", "For Phan Thanh Bình, seven basic forms allow many kinds of expression.")),
+    pair("Bảy khối cơ bản mở ra nhiều cách biểu đạt.", "Seven basic forms allow many kinds of expression.")),
 ];
 
 export const diemPhungThi: Stop = {
@@ -89,7 +89,7 @@ export const diemPhungThi: Stop = {
     },
   ],
   suggestedQuestions: [
-    pair("Phan Thanh Bình nhận ra dáng gì trong Bà Vú Già?", "What posture does Phan Thanh Bình see in The Old Nurse?"),
+    pair("Bạn có thể nhận ra dáng gì trong Bà Vú Già?", "What posture can you see in The Old Nurse?"),
     pair("Triển lãm năm 1978 đến Huế từ đâu?", "Where did the 1978 exhibition come to Huế from?"),
     pair("Trong Người Đàn Bà Nhật Bản, các khối lớn dần về đâu?", "Where do the forms grow larger in The Japanese Woman?"),
   ],

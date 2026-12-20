@@ -35,7 +35,7 @@ const { story, storyCitations, question } = buildStory("lang-khiem-tho", {
 
 const quiz: QuizQuestion[] = [
   question("place", "path",
-    pair("Theo mô tả, đường khuất giữa hàng cây gì gần lăng bà?", "Which trees hide the path near the empress’s tomb in this account?"),
+    pair("Đường khuất giữa hàng cây gì gần lăng bà?", "Which trees hide the path near the empress’s tomb?"),
     [pair("Sứ", "Frangipani"), pair("Thông", "Pine"), pair("Tre", "Bamboo"), pair("Đa", "Banyan")],
     pair("Đường lát gạch Bát Tràng khuất giữa những cây sứ gần lăng hoàng hậu.", "The Bát Tràng brick path disappears among frangipani trees near the empress’s tomb.")),
   question("place", "hall",
@@ -85,7 +85,7 @@ export const langKhiemTho: Stop = {
     },
   ],
   suggestedQuestions: [
-    pair("Theo mô tả, đường khuất giữa hàng cây gì gần lăng bà?", "Which trees hide the path near the empress’s tomb in this account?"),
+    pair("Đường khuất giữa hàng cây gì gần lăng bà?", "Which trees hide the path near the empress’s tomb?"),
     pair("Nhóm CyArk đến ghi nhận lăng hoàng hậu vào mùa hè năm nào?", "When did CyArk document the empress’s tomb?"),
     pair("Trong đợt khảo sát, nhóm dùng gì ngoài máy ảnh và thiết bị bay?", "What did the survey team use alongside cameras and a drone?"),
   ],

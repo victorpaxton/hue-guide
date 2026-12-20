@@ -44,9 +44,9 @@ const { story, storyCitations, question } = buildStory("saigon-morin", {
 
 const quiz: QuizQuestion[] = [
   question("history", "name",
-    pair("Theo khách sạn, ai cho xây Grand Hôtel de Hué?", "Whom does the hotel credit with building the Grand Hôtel de Hué?"),
+    pair("Ai cho xây Grand Hôtel de Hué?", "Who had the Grand Hôtel de Hué built?"),
     [pair("Bogaert", "Bogaert"), pair("Wladimir Morin", "Wladimir Morin"), pair("Albert Sallet", "Albert Sallet"), pair("Léopold Cadière", "Léopold Cadière")],
-    pair("Khách sạn ghi nhận ông Bogaert cho xây Grand Hôtel de Hué năm 1901.", "The hotel credits Bogaert with having the Grand Hôtel de Hué built in 1901.")),
+    pair("Ông Bogaert cho xây Grand Hôtel de Hué năm 1901.", "Bogaert had the Grand Hôtel de Hué built in 1901.")),
   question("place", "cinema",
     pair("Rạp Cinéma Morin nằm ở đâu?", "Where was Cinéma Morin?"),
     [pair("Trong tòa nhà chính", "In the main building"), pair("Trên cầu", "On the bridge"), pair("Trong trường học", "In a school"), pair("Ở bến đò", "At the ferry landing")],
@@ -94,7 +94,7 @@ export const saigonMorin: Stop = {
     },
   ],
   suggestedQuestions: [
-    pair("Theo khách sạn, ai cho xây Grand Hôtel de Hué?", "Whom does the hotel credit with building the Grand Hôtel de Hué?"),
+    pair("Ai cho xây Grand Hôtel de Hué?", "Who had the Grand Hôtel de Hué built?"),
     pair("Độc giả tìm đến không gian nào ở Morin?", "Which space drew readers to the Morin?"),
     pair("Cơ sở nào dùng tòa nhà làm trụ sở năm 1957?", "Which institution used the building as its headquarters in 1957?"),
   ],
