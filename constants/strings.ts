@@ -151,6 +151,10 @@ const strings = {
   takePhoto: { vi: "Chụp ảnh kỷ niệm", en: "Take a photo" },
   retakePhoto: { vi: "Chụp lại", en: "Retake" },
   keepPhoto: { vi: "Lưu vào hộ chiếu", en: "Keep it" },
+  photoSaveFailed: {
+    vi: "Không lưu được ảnh. Hãy kiểm tra dung lượng trống rồi thử lại. Dấu của bạn vẫn được giữ.",
+    en: "Couldn’t save the photo. Check your storage and try again. Your stamp is safe.",
+  },
   notEarnedYet: { vi: "Chưa nhận", en: "Not earned" },
   passportEmpty: {
     vi: "Nghe câu chuyện và trả lời câu hỏi để sưu tầm con dấu.",

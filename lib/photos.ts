@@ -22,27 +22,24 @@ function passportDirectory(): Directory {
   return new Directory(Paths.document, "passport");
 }
 
-/** Stop ids contain a dot but no path separator, so they are safe as filenames. */
-function fileNameFor(stopId: string): string {
-  return `${stopId}.jpg`;
-}
-
-/**
- * Move a freshly captured photo into permanent storage.
- *
- * Returns the filename to persist — never a URI. Throws if the capture cannot
- * be moved, so the caller can leave the stamp photo-less rather than record a
- * photo that is not there.
- */
-export function savePassportPhoto(stopId: string, capturedUri: string): string {
+// A new filename prevents the image cache from showing the previous capture.
+export async function savePassportPhoto(
+  stopId: string,
+  capturedUri: string,
+  previous?: string
+): Promise<string> {
   const dir = passportDirectory();
   if (!dir.exists) dir.create({ intermediates: true });
 
-  const name = fileNameFor(stopId);
-  const target = new File(dir, name);
-  if (target.exists) target.delete();
-
-  new File(capturedUri).move(target);
+  const name = `${stopId}-${Date.now()}.jpg`;
+  await new File(capturedUri).move(new File(dir, name));
+  if (previous && previous !== name) {
+    try {
+      new File(dir, previous).delete();
+    } catch {
+      // The replacement is already saved; a missing old file is harmless.
+    }
+  }
   return name;
 }
 
@@ -53,8 +50,7 @@ export function savePassportPhoto(stopId: string, capturedUri: string): string {
  * directory and may well have been purged, and the passport is designed to fall
  * back to the stop's own photograph rather than show an empty slot.
  */
-export function passportPhotoUri(fileName: string | undefined): string | undefined {
-  if (!fileName) return undefined;
+export async function passportPhotoUri(fileName: string): Promise<string | undefined> {
   try {
     const file = new File(passportDirectory(), fileName);
     return file.exists ? file.uri : undefined;

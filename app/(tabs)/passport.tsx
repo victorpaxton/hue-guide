@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -36,6 +37,27 @@ function earnedDate(isoDate: string, lang: Lang): string {
     day: "numeric",
     month: "short",
   });
+}
+
+interface SouvenirProps {
+  file: string;
+}
+
+// Leave the stop photograph visible until the saved image is available.
+function Souvenir({ file }: SouvenirProps) {
+  const [uri, setUri] = useState<string>();
+
+  useEffect(() => {
+    let current = true;
+    passportPhotoUri(file).then((value) => {
+      if (current) setUri(value);
+    }).catch(() => {
+      // Private browsing or a cleared database can make a photo unavailable.
+    });
+    return () => { current = false; };
+  }, [file]);
+
+  return uri ? <Image source={{ uri }} style={styles.photo} contentFit="cover" /> : null;
 }
 
 export default function PassportScreen() {
@@ -133,11 +155,6 @@ export default function PassportScreen() {
               <View style={styles.grid}>
                 {getStops(route.id).map((stop) => {
                   const stamp = stamps[stop.id];
-                  // Falls back on its own: a souvenir saved by an older build
-                  // lived in the cache directory and may be gone, in which case
-                  // the stop's own photograph shows through rather than a
-                  // broken tile.
-                  const souvenir = passportPhotoUri(stamp?.photoFile);
                   const place = getStopPhoto(stop.id);
 
                   return (
@@ -169,8 +186,8 @@ export default function PassportScreen() {
                         />
                       )}
 
-                      {souvenir !== undefined && (
-                        <Image source={{ uri: souvenir }} style={styles.photo} contentFit="cover" />
+                      {stamp?.photoFile && (
+                        <Souvenir key={stamp.photoFile} file={stamp.photoFile} />
                       )}
 
                       {stamp ? (

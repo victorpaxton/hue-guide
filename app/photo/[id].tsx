@@ -27,6 +27,8 @@ export default function PhotoScreen() {
   const [ready, setReady] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const camera = useRef<CameraView>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const stop = getStop(id);
   if (!stop) return <NotFound what="stop" id={id} />;
@@ -36,18 +38,23 @@ export default function PhotoScreen() {
     if (photo) setPreview(photo.uri);
   };
 
-  // The capture lands in the cache directory, which the OS may purge and whose
-  // path does not survive a reinstall. Move it into permanent storage first and
-  // record only the filename; a failure here leaves the stamp without a
-  // souvenir, which is better than a stamp pointing at a file that is not there.
-  const keep = () => {
-    if (!preview) return;
+  const keep = async () => {
+    if (!preview || saving) return;
+    const stamp = useAppStore.getState().stamps[stop.id];
+    if (!stamp) return;
+    setSaving(true);
+    setSaveFailed(false);
     try {
-      setPhoto(stop.id, savePassportPhoto(stop.id, preview));
+      const file = await savePassportPhoto(stop.id, preview, stamp.photoFile);
+      // A reset while the write was pending must not recreate an earned stamp.
+      if (useAppStore.getState().stamps[stop.id] === stamp) setPhoto(stop.id, file);
     } catch {
-      // Keeping the photo is the optional half of the stamp.
+      setSaveFailed(true);
+      setSaving(false);
+      return;
     }
-    router.back();
+    if (router.canGoBack()) router.back();
+    else router.replace("/passport");
   };
 
   if (!permission) return <View style={styles.screen} />;
@@ -83,11 +90,17 @@ export default function PhotoScreen() {
 
       {preview ? (
         <View className="gap-3">
-          <PrimaryButton label={s("keepPhoto", lang)} onPress={keep} />
+          {saveFailed && <Text className="body-sm text-error">{s("photoSaveFailed", lang)}</Text>}
+          <PrimaryButton label={s("keepPhoto", lang)} onPress={keep} disabled={saving} />
           <PrimaryButton
             label={s("retakePhoto", lang)}
             variant="outline"
-            onPress={() => setPreview(null)}
+            disabled={saving}
+            onPress={() => {
+              setSaveFailed(false);
+              setReady(false);
+              setPreview(null);
+            }}
           />
         </View>
       ) : (
