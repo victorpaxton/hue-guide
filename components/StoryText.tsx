@@ -38,7 +38,7 @@ export function StoryText({ story, citations = [], lang, onCollapse }: StoryText
       {story.slice(citations.at(-1)?.offset[lang] ?? 0)}
     </>
   );
-  if (words < 100) return <Text className="body-lg">{content}</Text>;
+  if (words < 100) return <Text className="body-lg text-justify">{content}</Text>;
 
   // Vietnamese whitespace separates syllables, English whitespace separates words.
   const minutes = Math.max(1, Math.round(words / (lang === "vi" ? 190 : 145)));
@@ -48,7 +48,7 @@ export function StoryText({ story, citations = [], lang, onCollapse }: StoryText
         <Ionicons name="headset-outline" size={16} color={colors.neutral.textSecondary} />
         <Text className="caption">≈ {minutes} {s("minutes", lang)}</Text>
       </View>
-      <Text className="body-lg" numberOfLines={expanded ? undefined : 6}>{content}</Text>
+      <Text className="body-lg text-justify" numberOfLines={expanded ? undefined : 6}>{content}</Text>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded }}

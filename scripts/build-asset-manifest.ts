@@ -19,6 +19,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 import { routes } from "../data/routes";
+import { audioPath } from "../lib/assets/audioPath";
 import type { Lang } from "../types/heritage";
 
 const ROOT = process.cwd();
@@ -75,7 +76,7 @@ for (const route of routes) {
     // device text-to-speech, so its absence is not a defect to report.
     for (const lang of LANGS) {
       const audio = path.join(ROOT, "assets", "audio", route.id, `${slug}.${lang}.mp3`);
-      if (fs.existsSync(audio)) files.push(stage(audio, route.id, `audio/${slug}.${lang}.mp3`));
+      if (fs.existsSync(audio)) files.push(stage(audio, route.id, audioPath(slug, lang)));
     }
   }
 

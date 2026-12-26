@@ -99,7 +99,7 @@ export default function StopScreen() {
         <Text style={styles.heroTitle}>{t(stop.name, lang)}</Text>
       </HeroImage>
 
-      <Text className="body-md text-text-secondary">{t(stop.summary, lang)}</Text>
+      <Text className="body-md text-text-secondary text-justify">{t(stop.summary, lang)}</Text>
 
       {/* The primary act of this screen, so it looks like it. */}
       <TouchableOpacity
@@ -180,7 +180,7 @@ export default function StopScreen() {
               {fact.sources?.length ? (
                 <View className="gap-1">
                   <Text className="h4">{t(fact.label, lang)}</Text>
-                  <Text className="body-sm">{t(fact.value, lang)}</Text>
+                  <Text className="body-sm text-justify">{t(fact.value, lang)}</Text>
                   {fact.sources.map((source) => (
                     <SourceLink key={source.title} source={source} lang={lang} compact />
                   ))}

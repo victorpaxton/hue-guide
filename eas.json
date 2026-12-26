@@ -11,6 +11,7 @@
         "buildType": "apk"
       },
       "env": {
+        "EXPO_PUBLIC_AI_BASE_URL": "https://hue-guide.netlify.app",
         "EXPO_PUBLIC_ASSET_BASE_URL": "https://res.cloudinary.com/dwajaledd/{kind}/upload/ai-cultural"
       }
     },
@@ -20,6 +21,7 @@
         "buildType": "apk"
       },
       "env": {
+        "EXPO_PUBLIC_AI_BASE_URL": "https://hue-guide.netlify.app",
         "EXPO_PUBLIC_ASSET_BASE_URL": "https://res.cloudinary.com/dwajaledd/{kind}/upload/ai-cultural"
       }
     },
@@ -29,6 +31,7 @@
         "buildType": "app-bundle"
       },
       "env": {
+        "EXPO_PUBLIC_AI_BASE_URL": "https://hue-guide.netlify.app",
         "EXPO_PUBLIC_ASSET_BASE_URL": "https://res.cloudinary.com/dwajaledd/{kind}/upload/ai-cultural"
       }
     }

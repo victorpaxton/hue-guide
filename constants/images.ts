@@ -98,17 +98,9 @@ export function getStopPhoto(stopId: string): AssetSource | undefined {
   return localUri(routeId, rel.photo(slug)) ?? stopPreviews[stopId];
 }
 
-/**
- * Recorded narration, if this destination has been downloaded.
- *
- * Nothing is bundled: a stop with no downloaded track is read aloud by device
- * text-to-speech, which is the same path every un-recorded stop already uses.
- */
+/** Prefer downloaded Vietnamese readings, then stream. English uses device speech. */
 export function getStopAudio(stopId: string, lang: "vi" | "en"): AssetSource | undefined {
   const { routeId, slug } = split(stopId);
-  // Use device speech until recordings match the revised scripts.
-  if (["dai-noi-hue", "le-loi-hue", "thien-mu-hue", "lang-tu-duc", "lang-minh-mang"].includes(routeId)) {
-    return undefined;
-  }
+  if (lang !== "vi") return undefined;
   return localUri(routeId, rel.audio(slug, lang));
 }

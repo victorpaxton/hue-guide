@@ -1,5 +1,7 @@
 import { Directory, File, Paths } from "expo-file-system";
 
+import { audioPath } from "./audioPath";
+
 /**
  * Where a destination's downloaded media lives.
  *
@@ -21,5 +23,5 @@ export function routeFile(routeId: string, relativePath: string): File {
 export const rel = {
   hero: () => "hero.jpg",
   photo: (slug: string) => `photos/${slug}.jpg`,
-  audio: (slug: string, lang: string) => `audio/${slug}.${lang}.mp3`,
+  audio: audioPath,
 };

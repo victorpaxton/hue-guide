@@ -30,7 +30,8 @@ import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, fontSize, lineHeight, motion, radius, shadow } from "@/constants/theme";
 import { getStop, t } from "@/lib/content";
-import { hasApiKey, speakers, type SpeakerId } from "@/lib/discussion";
+import { speakers, type SpeakerId } from "@/lib/discussion";
+import { hasGuideEndpoint, QUESTION_LIMIT } from "@/lib/guideApi";
 import { useAppStore } from "@/store/appStore";
 import { keyFor, useDiscussionStore } from "@/store/discussionStore";
 
@@ -132,7 +133,7 @@ export default function DiscussionScreen() {
 
   if (!stop) return <NotFound what="stop" id={id} />;
 
-  const keyMissing = !hasApiKey();
+  const keyMissing = !hasGuideEndpoint() || (entry?.phase === "failed" && entry.error === "no-key");
   const failed = entry?.phase === "failed" || keyMissing;
   const shown = turns?.slice(0, revealed) ?? [];
   const typing = Boolean(turns) && revealed < (turns?.length ?? 0);
@@ -241,6 +242,7 @@ export default function DiscussionScreen() {
       {ready && !failed && (
         <View style={[styles.composer, { paddingBottom: Math.max(insets.bottom, COMPOSER_PAD) }]}>
           <TextInput
+            maxLength={QUESTION_LIMIT}
             style={styles.input}
             value={draft}
             onChangeText={setDraft}

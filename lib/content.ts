@@ -1,4 +1,4 @@
-import { routes } from "@/data/routes";
+import { routes } from "../data/routes";
 import type { Lang, Localized, Route, Stop } from "@/types/heritage";
 
 export { routes };

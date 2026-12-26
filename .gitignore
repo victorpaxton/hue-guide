@@ -30,14 +30,24 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
+# Local configuration, credentials and per-user tooling
 .env
-.env*.local
+.env.*
+!.env.example
+.claude/settings.local.json
+*.keystore
+credentials.json
+*.log
 
 # typescript
 *.tsbuildinfo
 
-example
+# Local recording imports and competition paperwork (not the app's MP3s)
+/GHI *HUE GUIDE*/
+/GHI *HUE GUIDE*.zip
+/*.docx
+/*.doc
+/~$*
 
 # generated native folders
 /ios

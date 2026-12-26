@@ -6,7 +6,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import { PressableScale } from "@/components/PressableScale";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, motion, radius, shadow } from "@/constants/theme";
-import { hasApiKey } from "@/lib/assistant";
+import { hasGuideEndpoint } from "@/lib/guideApi";
 import { useAppStore } from "@/store/appStore";
 
 /**
@@ -43,9 +43,7 @@ export const ASSISTANT_FAB_STACK = ASSISTANT_FAB_SIZE + BUBBLE_GAP + BUBBLE_MAX_
 export function AssistantFab() {
   const lang = useAppStore((state) => state.lang);
 
-  // Without a key the chat cannot answer, so the invitation would lead to a
-  // screen that only apologises. The button stays; the promise does not.
-  const inviting = hasApiKey();
+  const inviting = hasGuideEndpoint();
 
   const open = () => router.push("/assistant");
 

@@ -82,8 +82,8 @@ const strings = {
   },
   clearChat: { vi: "Xoá cuộc trò chuyện", en: "Clear chat" },
   assistantNoKey: {
-    vi: "Chưa cấu hình khoá API. Xem README.",
-    en: "No API key configured. See the README.",
+    vi: "Trợ lý AI hiện chưa được bật.",
+    en: "AI assistance is not enabled right now.",
   },
 
   // Classmates' discussion

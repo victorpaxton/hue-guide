@@ -18,8 +18,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { assistantStarters, s } from "@/constants/strings";
 import { colors, fontFamily, radius, shadow } from "@/constants/theme";
-import { askAssistant, hasApiKey, type GuideTurn } from "@/lib/assistant";
+import { askAssistant, type GuideTurn } from "@/lib/assistant";
 import { getStop, t } from "@/lib/content";
+import { hasGuideEndpoint, QUESTION_LIMIT } from "@/lib/guideApi";
 import { useAppStore } from "@/store/appStore";
 import { useAssistantStore } from "@/store/assistantStore";
 
@@ -90,9 +91,7 @@ export default function AssistantScreen() {
     };
   }, []);
 
-  // Without a key there is nothing to send, so say so once and shut the
-  // composer rather than letting every message fail the same way.
-  const keyMissing = !hasApiKey();
+  const keyMissing = !hasGuideEndpoint();
 
   const send = async (question: string) => {
     const text = question.trim();
@@ -253,6 +252,7 @@ export default function AssistantScreen() {
         ]}
       >
         <TextInput
+          maxLength={QUESTION_LIMIT}
           value={draft}
           onChangeText={setDraft}
           placeholder={s("askPlaceholder", lang)}

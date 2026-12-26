@@ -1,12 +1,11 @@
 # Photo attribution
 
-Stand-in photographs from Wikimedia Commons, bundled while the route is not yet
-photographed on site. Every one is freely licensed; the licence is listed below
-and must be honoured if the app ships with these images.
+This inventory records provenance, not permission to republish every file.
+**Review the seven non-Commons entries below, missing credits, and all
+share-alike obligations before distribution.** Some images predate restorations.
+Check previews, full-resolution files and screenshots separately.
 
-**Replace these before release.** They are here so the app can be designed and
-reviewed against real imagery, not because they are the right pictures — several
-predate the 2024 restorations the content describes.
+## Đại Nội Huế
 
 | File | Subject | Licence |
 | --- | --- | --- |
@@ -45,18 +44,12 @@ resizing for a preview is a derivative. If that is awkward for release, replace
 those two rather than quietly ignoring it — they are the Hai Bà Trưng and Bia
 Quốc Học previews.
 
-## Lăng Tự Đức và Lăng Minh Mạng — partial sets
+## Lăng Vua Tự Đức and Lăng Vua Minh Mạng
 
-Only stops whose Commons photograph names the feature in its own title were
-used. The rest ship without a picture and fall back to the plain indigo frame,
-because a photograph of a different building captioned as this stop would be
-exactly the kind of quiet falsehood the content rules exist to prevent.
-
-Still missing for want of a named photograph: Chí Khiêm Đường, Bửu Thành and
-Lăng Khiêm Thọ at Lăng Tự Đức, and Đồi Hà Khê at Chùa Thiên Mụ. Lăng Minh
-Mạng is now complete. Minh Khiêm Đường, Bi Đình, Đại Hồng Môn, cầu Thông Minh
-Chính Trực and Tháp Phước Duyên were filled from Commons and are listed in the
-full-resolution table below rather than repeated here.
+The inventory below is incomplete. Verify the credits for Chí Khiêm Đường,
+Bửu Thành and Lăng Khiêm Thọ at Lăng Vua Tự Đức, and Đồi Hà Khê at Chùa
+Thiên Mụ. These files are present in both image tiers. Additional Commons
+photographs are listed in the full-resolution table below.
 
 | File | Subject | Licence | Author | Commons file |
 | --- | --- | --- | --- | --- |
@@ -67,25 +60,16 @@ full-resolution table below rather than repeated here.
 | `lang-minh-mang/minh-lau.jpg` | Minh Lâu | CC BY 4.0 | Chainwit. | `Lăng Minh Mạng - Minh Lâu (2024) - img 01.jpg` |
 | `lang-minh-mang/buu-thanh.jpg` | Bửu Thành | CC BY 4.0 | Chainwit. | `Lăng Minh Mạng - Bửu thành (2024) - img 01.jpg` |
 
-**One of these is share-alike as well** — `lang-tu-duc/khiem-cung-mon.jpg`
-(CC BY-SA 3.0) — carrying the same obligation as the Hai Bà Trưng and Bia Quốc
-Học previews above. That is three share-alike files in the bundle, all of them
-cropped and resized, which is a derivative in each case.
+The Khiêm Cung Môn photograph is also share-alike (CC BY-SA 3.0).
+Preserve the licence and credit when cropping or resizing.
 
 ## Full-resolution set, staged for offline download
 
-Everything above describes the 480 px files bundled in the app. These are the
-~1280 px versions staged by `npm run build-manifest` and uploaded to Cloudinary,
-which the app downloads to replace the previews in place.
-
-**Both tiers must come from the same photograph.** The downloaded file
-substitutes for the preview at runtime, so a mismatched pair would make the
-picture visibly change under the visitor once a download finished. That is why
-no full-resolution file exists for any stop whose preview came from a
-non-Commons source — those stops stay on their bundled preview, and are the
-gaps in the manifest rather than a mistake in it.
-
-Five stops below had no photograph at all before this and gained both tiers.
+The app bundles previews from `assets/images/preview/`. The media build stages
+the corresponding files from `assets/images/routes/` and `assets/images/stops/`.
+The two tiers should show the same subject and photograph. All five covers
+and 32 stops have files in both tiers; the historical table below is not a
+complete rights audit.
 
 | File | Licence | Author | Commons file |
 | --- | --- | --- | --- |
@@ -114,10 +98,8 @@ Minh Mạng`, where Commons editors placed it, and checked by eye — it shows t
 causeway over hồ Tân Nguyệt with its gateway. Categorisation by an editor is
 weaker evidence than a title, so re-check it before release.
 
-**Share-alike now runs to seven files**, five of them added here. These are
-published to a public CDN as well as bundled, so the obligation is live rather
-than theoretical: a credits screen naming author and licence per photograph is
-the cheapest way to satisfy every one of them at once.
+Provide author and licence credits for distributed copies, including the CDN.
+Verify source links and share-alike requirements for each adaptation.
 
 ## Not from Commons — clear these before release
 
@@ -129,10 +111,9 @@ the cheapest way to satisfy every one of them at once.
 | `routes/lang-minh-mang.jpg` | `statics.vinpearl.com` (Vinpearl) | Commercial marketing image; source was 700 px, so the 800 px bundle is a slight upscale |
 | `routes/lang-tu-duc.jpg` | `queenbus.com.vn` | Tour operator's blog; source was 735 px, so a slight upscale. **Origin unknown** — the filename ends `Anh_-Suu-tam`, "photo: collected", so the site is not claiming it either |
 
-All three were supplied by the project owner, cropped to 16:9 and resized to
-800 px. The Lăng Tự Đức one replaced a CC BY-SA 4.0 Commons photograph by
-Barrysphere (`Tu-Duc-Royal-Tomb.jpg`), which is why the share-alike count above
-dropped from four to three.
+All three covers were cropped to 16:9 and resized. The Lăng Tự Đức cover
+replaced a CC BY-SA 4.0 Commons photograph by Barrysphere
+(`Tu-Duc-Royal-Tomb.jpg`); that licence does not cover the replacement.
 
 ### Stop previews
 
@@ -143,18 +124,7 @@ dropped from four to three.
 | `thien-mu-hue/dien-dai-hung.jpg` | `cdn.xanhsm.com` (Xanh SM) | Ride-hailing operator's marketing blog; origin unstated |
 | `thien-mu-hue/vuon-thap.jpg` | `cdn.xanhsm.com` (Xanh SM) | As above, and **it arrived watermarked** — a star device top-right and a `yougovn.com` wordmark up the left edge and along the bottom, so the real origin is a third site again. Cropped in on three edges to remove them |
 
-**These seven files are the only bundled images in the repo that do not come
-from Wikimedia Commons and carry no stated free licence.** Everything else here
-is CC BY, CC BY-SA, CC0 or public domain with the author recorded. News
-photographs, marketing images from a hotel group and a ride-hailing operator,
-and re-posted images of unstated origin are all presumed all-rights-reserved
-unless the publisher says otherwise, so each needs permission or replacing with
-a Commons file before the app is distributed. Left in deliberately at the
-owner's request, and flagged here so nobody discovers them at release.
-
-Cropping a watermark out removes the credit, not the copyright — `vuon-thap.jpg`
-is the weakest of the seven and the first one to replace.
-
-One Chùa Thiên Mụ stop — Đồi Hà Khê — still has no photograph and falls back
-to the plain indigo frame, along with three stops at Lăng Tự Đức.
-
+These seven entries have no documented free licence. Obtain permission or
+replace them with cleared alternatives before redistribution. Check both
+resolutions and derived screenshots. Removing a watermark does not confer
+rights; prioritise replacing `vuon-thap.jpg`.

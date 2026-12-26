@@ -24,14 +24,14 @@ async function main() {
   const flag = process.argv.indexOf("--stop");
   const stop = routes.flatMap((route) => route.stops).find((item) => flag >= 0 && item.id === process.argv[flag + 1]);
   if (!stop) throw new Error("Usage: npm run generate-quiz -- --stop dai-noi-hue.ngo-mon");
-  const key = process.env.GEMINI_API_KEY || process.env.EXPO_PUBLIC_GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("Set GEMINI_API_KEY for editorial generation");
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     signal: AbortSignal.timeout(120000),
     body: JSON.stringify({
-      model: process.env.EXPO_PUBLIC_GEMINI_MODEL || "gemini-3.5-flash-lite",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: instructions },

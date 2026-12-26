@@ -1,37 +1,13 @@
-# Adding a destination
+# Authoring a Hue Guide destination
 
-What to collect, what the code needs, and the rules the compiler cannot check
-for you. The authoritative types are in `types/heritage.ts` — if this file and
-that file ever disagree, that file wins.
+Use [the shared types](../../types/heritage.ts) as the schema. For a working example, compare [Ngọ Môn](ngo-mon.ts), [Đại Nội Huế](dai-noi-hue.ts) and the [route registry](index.ts). Do not duplicate the TypeScript schema in documentation.
 
----
+## 1. Prepare the content
 
-## 1. What you actually need to collect
-
-Per **destination**:
-
-| Thing | Notes |
-| --- | --- |
-| Slug | kebab-case, unique. `thien-mu-hue`. Becomes the route id and the prefix of every stop id. |
-| Name (vi + en) | Shown on the destination picker. |
-| Hero photo | One landscape image, ~1200px wide. |
-| 6–10 stops | Fewer than 6 feels thin; more than 10 is a long walk. |
-
-Per **stop** — this is the list to fill in on site:
-
-| Thing | Notes |
-| --- | --- |
-| Slug | kebab-case, unique *within* the destination. `dien-thai-hoa`. |
-| Order | 1-based, in walking sequence. |
-| Name (vi + en) | Short. Appears on the card and the lock screen. |
-| Summary (vi + en) | One line for the route list. |
-| Story (vi + en) | Aim for 3–5 minutes; never pad thin evidence. |
-| 2–3 facts (vi + en) | Label, value and links to the exact supporting sources. |
-| 2–3 suggested questions (vi + en) | Optional. Nothing renders these since the chat became global — see `types/heritage.ts`. |
-| Reviewed question bank | For revised stops, 15 bilingual questions when supported. See the rules below. |
-| **Coordinates** | **Latitude/longitude, 6 decimals, captured standing there.** |
-| Photo | Optional but the card looks unfinished without one. |
-| Sources | Required for all heritage claims. See the policy below. |
+- Pick a stable kebab-case route ID and a slug for each stop. A full stop ID is `<routeId>.<stopSlug>`. Stamps, progress and media depend on these identifiers. Do not rename them when correcting a display title.
+- Arrange stops in walking order, numbered from 1. Provide Vietnamese and English names, summaries, stories, three sourced facts per stop, a reviewed question bank and links to the original publications. Write Vietnamese royal tomb titles as “Lăng Vua Tự Đức” and “Lăng Vua Minh Mạng”.
+- Use `pair`, `cited` and `buildStory` in [data/story.ts](../story.ts). Keep source objects shared across the story, facts and stop. `suggestedQuestions` is a required array even when empty. It and the optional `prediction` do not open a screen on arrival.
+- Keep modern article authors out of narration and questions unless attribution is needed to distinguish a contested interpretation. Retain relevant historical people, inscriptions and official works. Keep links and citations even when shortening spoken attribution.
 
 ### Write for the ear
 
@@ -80,191 +56,24 @@ Apply this policy to each new or revised stop. Older entries are not precedents.
 
 ---
 
-## 2. Coordinates are the part that decides whether the app works
+## 2. Write the story check
 
-Everything else is text you can fix from a desk. A coordinate that is wrong by
-100 m makes the stop unreachable and looks exactly like a broken app — this has
-already cost one field trip.
+- Use balanced banks: equal numbers of `history`, `place` and `meaning` questions, at least two per category. Do not pad the bank with unsupported trivia. Prefer causes, consequences and meaning.
+- Use unique IDs and prompts, four distinct choices in each language, a zero-based correct index, a bilingual explanation and verbatim evidence from the narration. Verify both translations and distractors. A story answer must be findable in that stop’s own story.
+- Never infer an observation answer from a photograph, a map or a guess. It must be verified on site or stated explicitly by the stop’s sources. Do not bypass narration evidence checks in the current listening banks.
+- The app draws three questions and shuffles answer positions. A perfect attempt after at least 90% listening earns the stamp, including in sofa mode. The assistant and discussion do not supply answers to the quiz engine.
+- Optional editorial tool: `npm run generate-quiz -- --stop dai-noi-hue.ngo-mon` sends the narration to Gemini and writes a draft under `.scripts-build/`. Use a local `GEMINI_API_KEY` and review every question before incorporating it. This is not part of the visitor flow.
 
-- **Capture on site**, standing where the visitor will stand. A pin dropped on
-  a satellite map is good enough for sofa mode and nothing else.
-- Set `coordsVerified: true` **only** when it came from a real GPS fix on site.
-- **Six decimal places.** Five is ~1 m, four is ~11 m and starts to matter.
-- **No two stops closer than `2 × triggerRadiusM`.** At the default 35 m that
-  means **70 m minimum** between any pair — not just consecutive ones. Closer
-  than that and their trigger circles overlap: the visitor walks into two stops
-  at once and only the nearer one narrates.
-- `triggerRadiusM: 35` is the default. Raise it for a big open plaza, lower it
-  for tightly packed courtyards — but keep the 2× spacing rule true.
+## 3. Verify coordinates
 
-`npm run simulate` reports the worst case for you — it cannot fail the build on
-overlap, because Đại Nội legitimately has some. Read the number. Run it
-before believing a route is walkable.
+Capture latitude and longitude on site where the visitor will stand, with six decimal places. Leave `coordsVerified: false` for map estimates. Check the approach in both directions and keep the guide in the foreground. GPS accuracy varies.
 
----
+Use 35 m as a starting trigger radius. Aim to keep each pair of stops farther apart than the sum of their radii. Where paths double back or circles overlap, inspect the arrival sequence in `npm run simulate` and test on site. A passing simulation does not certify GPS accuracy.
 
-## 3. The schema
+## 4. Register and publish
 
-```ts
-interface Route {
-  id: string;              // "thien-mu-hue"
-  name: Localized;
-  stops: Stop[];
-}
-
-interface Stop {
-  id: string;              // "thien-mu-hue.thap-phuoc-duyen"  <- MUST be prefixed
-  order: number;           // 1-based, walking order
-  name: Localized;
-  summary: Localized;      // one line
-  story: Localized;        // 300-450 words per language
-  facts: Fact[];
-  suggestedQuestions: Localized[];
-  quiz: QuizQuestion[];
-  coords: { latitude: number; longitude: number };
-  coordsVerified: boolean;
-  triggerRadiusM: number;
-  prediction?: Prediction;   // authored only — nothing renders it, see below
-  sources: Source[];
-}
-
-// Unused by the app. It backed a pre-story screen that intercepted every
-// arrival, so nothing ever auto-played into a pocket; the screen went, the
-// writing stayed. Intended to come back as spoken narration rather than a
-// screen, so `prompt` and `reveal` should still read aloud well.
-interface Prediction {
-  id: string;
-  prompt: Localized;
-  options: Localized[];
-  correctIndex: number;
-  reveal: Localized;         // one line of payoff, answering the prompt
-}
-
-type Localized = { vi: string; en: string };   // BOTH always required
-interface Fact   { label: Localized; value: Localized }
-interface Source { title: string; url?: string }
-
-interface QuizQuestion {
-  id: string;              // "tm-thap-q1" — short, unique
-  prompt: Localized;
-  options: Localized[];    // 3 is the house style
-  correctIndex: number;    // 0-based
-  hint: Localized;         // points at the line of the story that answers it
-}
-```
-
-**Stop ids are namespaced on purpose.** Stamps and listening progress persist
-under the stop id, so two destinations both using `ngo-mon` — plausible, the
-name recurs across Vietnamese citadels — would have one visitor's stamp
-silently satisfy the other.
-
----
-
-## 4. Rules TypeScript will not catch
-
-- **Both languages, always.** A missing `vi` or `en` is a type error, but a
-  Vietnamese string left in English is not. Check every field.
-- **Every `"story"` quiz answer must be findable in that stop's own story.** A
-  question needing outside knowledge is a bad question, not a hard one. `hint`
-  exists to quote the line that answers it — if you cannot write the hint from
-  the story, the question is wrong.
-- **`why` is not optional in spirit.** It is shown after a *correct* answer, and
-  it is the only part of the check that teaches rather than tests. A question
-  someone gets right and learns nothing from has wasted their attention.
-- **`kind: "observation"` answers are found on the building, not in the audio.**
-  Write the `hint` to say *where to look*, not what the story said. These are
-  the best questions in the app and the easiest to fabricate: **never author one
-  from a photograph, a map, or a plausible guess.** Check it standing there, or
-  keep it to something the stop's `sources` already state outright. A wrong
-  observation question is worse than a dull recall one, because the visitor is
-  looking straight at the evidence that contradicts you.
-- **Story checks are retryable.** The app shuffles answer positions and selects
-  up to three questions per attempt. A perfect attempt earns the stamp.
-  For revised banks aim for five questions each on history, place and meaning.
-  Keep categories balanced with at least two each for varied retries. Use
-  four distinct choices, one unambiguous answer and a verbatim bilingual
-  excerpt. Use `buildStory` in `data/story.ts` to share evidence with narration.
-- **Prefer understanding to trivia.** Ask about events, causes and consequences
-  rather than making visitors memorize isolated dates or measurements.
-- **Every heritage claim goes in `sources`.** Write the text from the sources,
-  not the sources from the text. Inventing a plausible citation to make a
-  paragraph look researched is worse than shipping it uncited.
-- **The assistant chat no longer reads your text at all.** It used to be
-  per-stop and could only rephrase the curated content; it is now one global
-  ungrounded chatbot that is given none of it. So nothing you write here
-  reaches it, and nothing it says reaches a stop screen. What you author is
-  still the only thing the app itself claims — write it as though the chat did
-  not exist, because for your purposes it does not.
-- **Lora is never used below 20px** and neither font is Poppins — irrelevant to
-  content, but it is why long Vietnamese names still render cleanly.
-
----
-
-## 5. Wiring a new destination in
-
-1. Create `data/routes/<slug>.ts` exporting a `Route` (template below).
-2. Register it in `data/routes/index.ts` — add to the `routes` array.
-3. Drop the hero photo at `assets/images/stops/<slug>.jpg` and register it in
-   `constants/images.ts` under `routePhotos`.
-4. Drop stop photos in the same folder and register them under `stopPhotos`,
-   keyed by the **full namespaced stop id**. A bare id silently matches nothing.
-5. If the photos are not yours, record author and licence in
-   `assets/images/stops/ATTRIBUTION.md`.
-6. Recorded narration is optional — register it under `stopAudio` if you have
-   it. Stops without a recording are read aloud by text-to-speech, which is a
-   supported path, not a fallback hack.
-
----
-
-## 6. Template
-
-```ts
-import type { Route } from "@/types/heritage";
-
-export const thienMuHue: Route = {
-  id: "thien-mu-hue",
-  name: { vi: "Chùa Thiên Mụ", en: "Thien Mu Pagoda" },
-  stops: [
-    {
-      id: "thien-mu-hue.thap-phuoc-duyen",
-      order: 1,
-      name: { vi: "", en: "" },
-      summary: { vi: "", en: "" },
-      story: { vi: "", en: "" },
-      facts: [{ label: { vi: "", en: "" }, value: { vi: "", en: "" } }],
-      suggestedQuestions: [{ vi: "", en: "" }],
-      quiz: [
-        {
-          id: "tm-thap-q1",
-          prompt: { vi: "", en: "" },
-          options: [
-            { vi: "", en: "" },
-            { vi: "", en: "" },
-            { vi: "", en: "" },
-          ],
-          correctIndex: 0,
-          hint: { vi: "", en: "" },
-        },
-      ],
-      coords: { latitude: 0, longitude: 0 },
-      coordsVerified: false,
-      triggerRadiusM: 35,
-      sources: [],
-    },
-  ],
-};
-```
-
----
-
-## 7. Before calling it done
-
-```bash
-npm run typecheck     # both languages present, shapes correct
-npm run lint
-npm run simulate      # every stop arrives once; checks trigger-circle spacing
-```
-
-`npm run simulate` picks up new routes automatically — it walks whatever is in
-`data/routes/index.ts`. Watch two columns: `max N in range` must be 1, and the
-arrival count must equal the stop count.
+1. Create the stop and route modules in `data/routes/`. Register the route in `index.ts`. Update route expectations in `scripts/test-quiz.ts` and destination counts in the README.
+2. Put full photos in `assets/images/routes/<routeId>.jpg` and `assets/images/stops/<routeId>/<stopSlug>.jpg`. Place matching previews in `assets/images/preview/routes/` and `assets/images/preview/<routeId>/`. Register static imports in `routePreviews` and `stopPreviews` in `constants/images.ts`. Use the full stop ID for stop previews. Record author, origin, licence and edits in [photo credits](../../assets/images/stops/ATTRIBUTION.md).
+3. Use `npm run export-stories -- vi <routeId>` to prepare recording scripts in `.audio-src/`. Provide a matching human reading at `assets/audio/<routeId>/<stopSlug>.vi.mp3`. When remote media is configured, Vietnamese playback expects the file to exist; a missing remote recording is not a reliable device-speech fallback. English uses device speech.
+4. The assistant selects passages from the current guide. The separate classmate discussion can use material from `data/references/`. If updating snapshots, review permissions first: `npm run build-references` fetches sources and rewrites generated files for **all** routes. Check the diff, provenance and rights before committing. Generated text is not evidence of accuracy.
+5. Run `npm run typecheck`, `npm run lint`, `npm run test:quiz`, `npm run test:assistant` and `npm run simulate`. Check both languages, links, audio, arrival, quiz retries and the passport. Follow the [media publishing steps](../../README.md#publish-media-and-web-builds) only when ready to publish.
