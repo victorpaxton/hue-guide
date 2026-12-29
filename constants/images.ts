@@ -6,7 +6,7 @@
  * the namespaced stop ids (`dai-noi-hue.ngo-mon`) — a bare id silently matches
  * nothing and the stop degrades without an error.
  *
- * **Only previews ship in the app.** Stop photos are bundled at 480px and route
+ * **Only previews ship in the app.** Historical stop photos are bundled at 480px and route
  * heroes at 800px, about half a megabyte for both destinations. The
  * full-resolution photos in `assets/images/stops/` and the narration in
  * `assets/audio/` are *not* bundled — they are staged by
@@ -24,6 +24,8 @@
  *   assets/audio/<routeId>/<slug>.<lang>.mp3    narration, upload only
  *   assets/images/preview/...                   bundled
  */
+import { storyPhotos } from "@/constants/storyPhotos";
+import { getCollection } from "@/lib/content";
 import { localUri, rel } from "@/lib/assets/cache";
 
 /**
@@ -94,6 +96,7 @@ export function getRoutePhoto(routeId: string): AssetSource | undefined {
 }
 
 export function getStopPhoto(stopId: string): AssetSource | undefined {
+  if (getCollection(stopId)) return storyPhotos[stopId]?.source;
   const { routeId, slug } = split(stopId);
   return localUri(routeId, rel.photo(slug)) ?? stopPreviews[stopId];
 }
@@ -101,6 +104,6 @@ export function getStopPhoto(stopId: string): AssetSource | undefined {
 /** Prefer downloaded Vietnamese readings, then stream. English uses device speech. */
 export function getStopAudio(stopId: string, lang: "vi" | "en"): AssetSource | undefined {
   const { routeId, slug } = split(stopId);
-  if (lang !== "vi") return undefined;
+  if (lang !== "vi" || getCollection(stopId)) return undefined;
   return localUri(routeId, rel.audio(slug, lang));
 }

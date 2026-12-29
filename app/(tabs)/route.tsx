@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { router, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -203,7 +203,7 @@ export default function RouteScreen() {
   }, [locationMode]);
 
   const route = getRoute(routeId);
-  const stops = getStops(routeId);
+  const stops = useMemo(() => getStops(routeId), [routeId]);
 
   // Stamps are stored flat across every destination, so the count shown here
   // has to be narrowed to this route's stops rather than the whole passport.
@@ -364,6 +364,7 @@ export default function RouteScreen() {
         {mapOpen && (
           <View style={shadow.card}>
             <RouteMap
+              key={routeId}
               stops={stops}
               lang={lang}
               fix={fix}

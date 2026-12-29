@@ -1,7 +1,17 @@
+import { collections } from "../data/collections";
 import { routes } from "../data/routes";
-import type { Lang, Localized, Route, Stop } from "@/types/heritage";
+import type { GuideStory, Lang, Localized, Route, Stop } from "@/types/heritage";
 
-export { routes };
+export { collections, routes };
+
+// Only the passport, story lookup and AI need both. Map and replay stay route-only.
+export const guideGroups: { id: string; name: Localized; stops: GuideStory[] }[] = [
+  ...routes, ...collections,
+];
+export const allStories = guideGroups.flatMap(group => group.stops);
+export function getCollection(id: string) {
+  return collections.find(group => group.stops.some(story => story.id === id));
+}
 
 /**
  * Stops of one route, in walking order.
@@ -20,12 +30,8 @@ export function getRoute(routeId: string): Route | undefined {
 }
 
 /** Stop ids are globally unique, so this needs no route to disambiguate. */
-export function getStop(stopId: string): Stop | undefined {
-  for (const route of routes) {
-    const stop = route.stops.find((candidate) => candidate.id === stopId);
-    if (stop) return stop;
-  }
-  return undefined;
+export function getStop(stopId: string): GuideStory | undefined {
+  return allStories.find(story => story.id === stopId);
 }
 
 /** The destination a stop belongs to — for lock-screen metadata and the guide. */

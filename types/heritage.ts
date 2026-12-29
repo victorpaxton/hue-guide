@@ -93,9 +93,9 @@ export interface Prediction {
   reveal: Localized;
 }
 
-export interface Stop {
+export interface GuideStory {
   id: string;
-  /** Position in the walking route, 1-based. */
+  /** Position in the route or collection, 1-based. */
   order: number;
   name: Localized;
   /** One line, shown in the route list. */
@@ -125,6 +125,10 @@ export interface Stop {
   prediction?: Prediction;
   /** Reviewed bank. Short legacy banks use all their questions. */
   quiz: QuizQuestion[];
+  sources: Source[];
+}
+
+export interface Stop extends GuideStory {
   coords: Coords;
   /**
    * False until the coordinate has been captured on site with a real GPS fix.
@@ -132,7 +136,6 @@ export interface Stop {
    */
   coordsVerified: boolean;
   triggerRadiusM: number;
-  sources: Source[];
 }
 
 export interface Route {

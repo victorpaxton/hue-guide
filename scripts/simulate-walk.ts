@@ -11,10 +11,69 @@
  * runs in bare Node, which has no alias resolution. Everything it reaches is
  * the real module the app uses, not a copy.
  */
+import assert from "node:assert/strict";
+
+import { panoramaUrl, tourScene, tourCompleted } from "../lib/panorama";
+import { tourFrame } from "../lib/tourCamera";
 import { decideArrival } from "../lib/arrival";
 import { distanceM, lerpCoords } from "../lib/geo";
 import { routes } from "../data/routes";
 import type { Coords, Route, Stop } from "../types/heritage";
+
+// Only the current walk's narration can drive its immersive viewer.
+const imperial = routes.find(route => route.id === "dai-noi-hue")!.stops;
+const gate = imperial.find(stop => stop.id === "dai-noi-hue.ngo-mon")!;
+const other = imperial.find(stop => stop !== gate)!;
+assert.match(panoramaUrl(gate.id)!, /^https:\/\/www\.google\.com\/maps\/embed\?/);
+assert.equal(tourScene(imperial, gate.id, true)?.url, panoramaUrl(gate.id));
+assert.equal(tourScene(imperial, other.id, true)?.stop, other);
+const views = imperial.map(stop => {
+  const url = tourScene(imperial, stop.id, true)?.url;
+  assert.ok(url?.startsWith("https://www.google.com/maps/embed?pb="), stop.id);
+  return url;
+});
+assert.equal(new Set(views).size, imperial.length);
+assert.equal(panoramaUrl("unknown.stop"), undefined);
+const mappedViews = new Set<string>();
+for (const route of routes) {
+  const urls = route.stops.map(stop => panoramaUrl(stop.id)).filter(url => url !== undefined);
+  assert.ok(urls.length > 0, route.id);
+  for (const url of urls) {
+    assert.ok(url.startsWith("https://www.google.com/maps/embed?pb="));
+    const panorama = url.match(/!1s([^!]+)/)?.[1];
+    assert.ok(panorama && !mappedViews.has(panorama), url);
+    mappedViews.add(panorama);
+  }
+}
+assert.equal(tourScene(imperial, "food.tra-sen", true), undefined);
+assert.equal(tourScene(imperial, gate.id, false), undefined);
+
+// Guided mode waits for actual completion, never the stamp threshold or pause.
+assert.equal(tourCompleted(gate.id, gate.id, false, false), false);
+assert.equal(tourCompleted(gate.id, "other.route", true, false), false);
+assert.equal(tourCompleted(gate.id, gate.id, true, true), false);
+assert.equal(tourCompleted(gate.id, gate.id, true, false), true);
+
+// Camera follows motion, not a compass. Missing or remote fixes frame the route.
+const start = { latitude: 16.46, longitude: 107.58 };
+const east = { ...start, longitude: 107.581 };
+const path = [start, east];
+const north = { ...east, latitude: 16.461 };
+const midway = lerpCoords(east, north, 0.5);
+assert.equal(tourFrame([...path, north], midway, null, null, false).bearing, 0);
+const opening = tourFrame(path, null, null, null, false);
+assert.equal(opening.bearing, 90);
+assert.deepEqual(opening.center, [start.longitude, start.latitude]);
+const moving = tourFrame(path, east, null, opening, false);
+assert.equal(moving.bearing, 90);
+assert.deepEqual(moving.center, [east.longitude, east.latitude]);
+const jitter = tourFrame(path, { ...east, latitude: 16.460001 }, null, moving, false);
+assert.deepEqual(jitter, moving);
+const arrived = tourFrame(path, east, east, moving, true);
+assert.equal(arrived.duration, 0);
+assert.ok(arrived.pitch < moving.pitch);
+assert.equal(tourFrame(path, start, null, moving, false).bearing, -90);
+assert.deepEqual(tourFrame(path, { ...east, latitude: 20 }, null, null, false), opening);
 
 /**
  * Walking order, exactly as the app computes it.

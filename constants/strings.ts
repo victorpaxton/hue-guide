@@ -1,25 +1,60 @@
 import type { Lang, Localized } from "@/types/heritage";
 
-/** UI chrome only. Heritage content lives in data/routes/. */
+/** UI chrome only. Stories live in data/routes/ and data/collections/. */
 const strings = {
+  postcardMap: { vi: "Khám phá", en: "Explore" },
+  postcardTour: { vi: "360° Tham quan", en: "360° Tour" },
+  tourEnter: { vi: "Tham quan", en: "Explore" },
+  tourExit: { vi: "Thoát tham quan", en: "Exit tour" },
+  tourQuizLocked: { vi: "Nghe ít nhất 90% câu chuyện để mở khóa.", en: "Listen to at least 90% of the story to unlock." },
+  tourQuiz: { vi: "Làm bài kiểm tra", en: "Take quiz" },
+  backToTour: { vi: "Về chuyến tham quan", en: "Back to tour" },
+  tourList: { vi: "Danh sách điểm dừng", en: "Stop list" },
+  tourPrev: { vi: "Điểm trước", en: "Previous stop" },
+  tourMap: { vi: "Bản đồ", en: "Map" },
+  tourReturn: { vi: "Về điểm dừng", en: "Show stop" },
+  tourClose: { vi: "Đóng", en: "Close" },
+  tourRead: { vi: "Lời kể", en: "Transcript" },
+  tourReplay: { vi: "Nghe lại", en: "Replay" },
+  viewPanorama: { vi: "Xem 360°", en: "View in 360°" },
+  tourCoverage: { vi: "điểm có ảnh 360°", en: "stops in 360°" },
+  photoCredit: { vi: "Ảnh", en: "Image" },
+  tourPhoto: { vi: "Ảnh địa điểm", en: "Stop photo" },
+  mapTour: { vi: "Khám phá lộ trình 3D", en: "Explore route in 3D" },
+  mapOverview: { vi: "Về bản đồ 2D", en: "Return to 2D map" },
+  mapFollow: { vi: "Theo dõi hành trình", en: "Resume camera follow" },
   routeTitle: { vi: "Lộ trình", en: "Route" },
-  destinations: { vi: "Điểm đến", en: "Destinations" },
+  destinations: { vi: "Khám phá Huế", en: "Explore Huế" },
+  historyTab: { vi: "Lịch sử", en: "History" },
+  natureTab: { vi: "Thiên nhiên", en: "Nature" },
+  foodTab: { vi: "Ẩm thực", en: "Cuisine" },
+  artsTab: { vi: "Văn hóa", en: "Arts" },
+  craftsTab: { vi: "Làng nghề", en: "Crafts" },
+  walksLabel: { vi: "hành trình", en: "walks" },
+  storiesLabel: { vi: "câu chuyện", en: "stories" },
+  historyTheme: { vi: "Lịch sử và Di sản", en: "History & Heritage" },
+  backToExplore: { vi: "Về khám phá", en: "Back to Explore" },
+  collectionComplete: { vi: "Bạn đã sưu tầm đủ dấu của chủ đề này.", en: "You collected every stamp in this topic." },
   destinationsIntro: {
-    vi: "Chọn một nơi để bắt đầu chuyến đi bộ.",
-    en: "Choose somewhere to start your walk.",
+    vi: "Chọn một hành trình hoặc nghe câu chuyện theo chủ đề.",
+    en: "Choose a walk or listen to a story by topic.",
   },
   stopsLabel: { vi: "điểm dừng", en: "stops" },
+  heritagePassport: { vi: "Hộ chiếu di sản", en: "Heritage passport" },
+  previousPage: { vi: "Trang trước", en: "Previous page" },
+  nextPage: { vi: "Trang sau", en: "Next page" },
+  memories: { vi: "Kỷ niệm", en: "Memories" },
   passportTitle: { vi: "Hộ chiếu", en: "Passport" },
   settingsTitle: { vi: "Cài đặt", en: "Settings" },
   assistantTitle: { vi: "Trợ lý AI", en: "AI assistant" },
   assistantLabel: { vi: "Trợ lý AI", en: "AI assistant" },
   assistantIntro: {
-    vi: "Mình chỉ tìm câu trả lời trong các câu chuyện và thông tin chính của các điểm dừng. AI có thể chọn nhầm đoạn, nên bạn hãy xem lại điểm dừng ghi bên dưới nhé.",
-    en: "I only search the stories and key facts in this guide. AI can pick the wrong passage, so check the stop named below each excerpt.",
+    vi: "Mình chỉ tìm câu trả lời trong nội dung Hue Guide. AI có thể chọn nhầm đoạn, nên bạn hãy xem lại tên câu chuyện ghi bên dưới nhé.",
+    en: "I only search the stories and key facts in this guide. AI can pick the wrong passage, so check the story named below each excerpt.",
   },
   assistantNotFound: {
-    vi: "Xin lỗi bạn, mình chưa tìm thấy thông tin này trong các điểm dừng của Hue Guide. Bạn có thể tìm hiểu thêm từ nguồn chính thức hoặc hỏi hướng dẫn viên tại điểm tham quan nhé.",
-    en: "Sorry, I couldn’t find that in Hue Guide’s stops. You might like to check an official source or ask a guide at the site.",
+    vi: "Xin lỗi bạn, mình chưa tìm thấy thông tin này trong các câu chuyện của Hue Guide. Bạn có thể tìm hiểu thêm từ nguồn chính thức hoặc hỏi hướng dẫn viên tại điểm tham quan nhé.",
+    en: "Sorry, I couldn’t find that in Hue Guide’s stories. You might like to check an official source or ask a guide at the site.",
   },
   checkTitle: { vi: "Kiểm tra câu chuyện", en: "Story check" },
 
@@ -77,8 +112,8 @@ const strings = {
   // The floating button's opener. Offers help rather than announcing itself —
   // "Trợ lý AI" is already written on the screen it opens.
   assistantGreeting: {
-    vi: "Bạn muốn tìm hiểu thêm về điểm dừng nào?",
-    en: "Which stop would you like to explore?",
+    vi: "Bạn muốn tìm hiểu thêm về điều gì?",
+    en: "What would you like to explore?",
   },
   clearChat: { vi: "Xoá cuộc trò chuyện", en: "Clear chat" },
   assistantNoKey: {
@@ -88,7 +123,7 @@ const strings = {
 
   // Classmates' discussion
   discussionTitle: { vi: "Các bạn thảo luận", en: "Classmates talking" },
-  discussionOpen: { vi: "Nghe các bạn bàn về điểm này", en: "Hear classmates discuss this stop" },
+  discussionOpen: { vi: "Nghe các bạn bàn về câu chuyện", en: "Hear classmates discuss this story" },
   discussionOpenHint: {
     vi: "Ba bạn cùng lớp trao đổi về câu chuyện bạn vừa nghe",
     en: "Three classmates talking over the story you just heard",
@@ -98,8 +133,8 @@ const strings = {
   // stop's cited story and is written in the voice of people.
   discussionLabel: { vi: "Hội thoại do AI dựng", en: "Conversation built by AI" },
   discussionGrounded: {
-    vi: "Dựa trên câu chuyện và nguồn của điểm dừng này.",
-    en: "Based on this stop's own story and sources.",
+    vi: "Dựa trên câu chuyện này và các nguồn đi kèm.",
+    en: "Based on this story and its sources.",
   },
   discussionFailed: {
     vi: "Chưa tải được cuộc thảo luận. Cần mạng để dựng.",
@@ -137,7 +172,7 @@ const strings = {
   linkError: { vi: "Không mở được liên kết.", en: "Could not open link." },
   checkPassed: { vi: "Bạn đã nhận được con dấu!", en: "You earned the stamp!" },
   backToRoute: { vi: "Về lộ trình", en: "Back to route" },
-  alreadyStamped: { vi: "Bạn đã có con dấu ở điểm này.", en: "You already have this stamp." },
+  alreadyStamped: { vi: "Bạn đã có con dấu này.", en: "You already have this stamp." },
   checkLocked: {
     vi: "Nghe hết câu chuyện để mở khoá phần kiểm tra.",
     en: "Listen to the whole story to unlock the check.",
@@ -162,8 +197,8 @@ const strings = {
   },
   earnedOn: { vi: "Nhận ngày", en: "Earned" },
   routeComplete: {
-    vi: "Bạn đã đi hết lộ trình và nghe đủ tám câu chuyện.",
-    en: "You walked the whole route and heard all eight stories.",
+    vi: "Bạn đã sưu tầm đủ dấu của hành trình này.",
+    en: "You collected every stamp on this walk.",
   },
   skip: { vi: "Để sau", en: "Not now" },
   allowCamera: { vi: "Cho phép máy ảnh", en: "Allow camera" },

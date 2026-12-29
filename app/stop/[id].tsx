@@ -9,6 +9,7 @@ import { NotFound } from "@/components/NotFound";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { StoryText } from "@/components/StoryText";
+import { storyPhotos } from "@/constants/storyPhotos";
 import { getStopPhoto } from "@/constants/images";
 import { s } from "@/constants/strings";
 import {
@@ -20,7 +21,8 @@ import {
   radius,
   shadow,
 } from "@/constants/theme";
-import { getStop, t } from "@/lib/content";
+import { panoramaUrl } from "@/lib/panorama";
+import { getCollection, getStop, t } from "@/lib/content";
 import { canEarnStamp, useAppStore } from "@/store/appStore";
 import type { Lang, Source } from "@/types/heritage";
 
@@ -61,7 +63,11 @@ export default function StopScreen() {
   const stop = getStop(id);
   if (!stop) return <NotFound what="stop" id={id} />;
 
+  const collection = getCollection(stop.id);
   const photo = getStopPhoto(stop.id);
+  const credit = storyPhotos[stop.id];
+  const openCredit = (url: string) => Linking.openURL(url).catch(() => Alert.alert(s("linkError", lang)));
+  const panorama = process.env.EXPO_OS === "web" && panoramaUrl(stop.id);
   const isActive = narration.activeStopId === stop.id;
   const isPlaying = isActive && narration.playing;
   const isStamped = Boolean(stamps[stop.id]);
@@ -78,7 +84,7 @@ export default function StopScreen() {
     >
       <HeroImage
         source={photo}
-        height={300}
+        height={collection ? 190 : 300}
         square
         style={styles.hero}
         overlay={
@@ -94,10 +100,35 @@ export default function StopScreen() {
         }
       >
         <Text style={styles.heroOrder}>
-          {String(stop.order).padStart(2, "0")}
+          {collection ? t(collection.name, lang) : String(stop.order).padStart(2, "0")}
         </Text>
         <Text style={styles.heroTitle}>{t(stop.name, lang)}</Text>
       </HeroImage>
+      {credit && (
+        <View className="gap-1">
+          {credit.caption && <Text className="body-sm">{t(credit.caption, lang)}</Text>}
+          <Text
+            accessibilityRole="link"
+            className="caption text-text-secondary underline"
+            onPress={() => openCredit(credit.url)}
+          >
+            {s("photoCredit", lang)}: {credit.artist}
+          </Text>
+        </View>
+      )}
+      {panorama && (
+        <TouchableOpacity
+          accessibilityRole="button"
+          className="flex-row items-center justify-center gap-2 bg-surface rounded-full py-3"
+          onPress={() => {
+            if (!isActive) narration.playStop(stop.id);
+            router.push({ pathname: "/tour", params: { id: stop.id } });
+          }}
+        >
+          <Ionicons name="globe-outline" size={18} color={colors.primary.indigo} />
+          <Text className="h4">{s("viewPanorama", lang)}</Text>
+        </TouchableOpacity>
+      )}
 
       <Text className="body-md text-text-secondary text-justify">{t(stop.summary, lang)}</Text>
 

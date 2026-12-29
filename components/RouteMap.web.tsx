@@ -1,20 +1,29 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 
+import { router } from "expo-router";
 import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { useNarration } from "@/components/NarrationProvider";
+import { TourViews } from "@/components/TourViews";
 import { MapStopLabel, StopSeal, WalkerMarker } from "@/components/MapMarkers";
 
-import { heritageMap } from "@/constants/heritageMap";
+import { TourControls } from "@/components/TourControls";
+import { heritageMap, tourBuildings } from "@/constants/heritageMap";
 import { colors, radius } from "@/constants/theme";
+import { useTourCamera } from "@/hooks/useTourCamera";
+import type { TourFrame } from "@/lib/tourCamera";
 import { t } from "@/lib/content";
+import { panoramaUrl } from "@/lib/panorama";
 import { circleRing } from "@/lib/geo";
 import type { Fix } from "@/lib/location/types";
 import type { Lang, Stop } from "@/types/heritage";
 
 export interface RouteMapProps {
   stops: Stop[];
+  fullscreen?: boolean;
+  hidden?: boolean;
   lang: Lang;
   fix: Fix | null;
   nearestStopId?: string;
@@ -22,6 +31,12 @@ export interface RouteMapProps {
   stampedIds: string[];
   onSelectStop: (stop: Stop) => void;
 }
+
+const overview = {
+  padding: { top: 52, bottom: 82, left: 26, right: 26 },
+  maxZoom: 17,
+  duration: 0,
+};
 
 type GL = typeof import("maplibre-gl");
 
@@ -34,6 +49,8 @@ type GL = typeof import("maplibre-gl");
  */
 export function RouteMap({
   stops,
+  fullscreen = false,
+  hidden = false,
   lang,
   fix,
   nearestStopId,
@@ -46,6 +63,63 @@ export function RouteMap({
   const [ready, setReady] = useState<{ gl: GL; map: MlMap } | null>(null);
   const [preview, setPreview] = useState<string>();
   const focused = stops.find((stop) => stop.id === (preview ?? playingStopId ?? nearestStopId));
+
+  const move = useCallback(
+    (frame: TourFrame | null, duration: number) => {
+      const map = ready?.map;
+      if (!map) return;
+      if (frame) {
+        const { center, pitch, bearing, zoom } = frame;
+        map.easeTo({
+          center,
+          pitch,
+          bearing,
+          zoom,
+          duration,
+          // Keep a steady pace between fixes rather than braking at every tick.
+          ...(frame.easing === "linear" ? { easing: (t: number) => t } : {}),
+        });
+      } else {
+        const bounds = new ready.gl.LngLatBounds();
+        stops.forEach(({ coords }) => bounds.extend([coords.longitude, coords.latitude]));
+        map.easeTo({ ...map.cameraForBounds(bounds, overview), bearing: 0, pitch: 0, duration });
+      }
+    },
+    [ready, stops],
+  );
+  const tour = useTourCamera(stops, fix, playingStopId, !!ready, move, fullscreen);
+  const { release, tilted } = tour;
+  const coverage = stops.filter((stop) => panoramaUrl(stop.id)).length;
+  const { activeStopId, playStop } = useNarration();
+  const selectView = (view: string) => {
+    if (view === "360°") {
+      const stop =
+        stops.find((item) => item.id === activeStopId) ??
+        stops.find((item) => item.id === nearestStopId) ??
+        stops[0];
+      if (activeStopId !== stop.id) playStop(stop.id);
+      router.push({ pathname: "/tour", params: { id: stop.id } });
+      return;
+    }
+    if (tilted !== (view === "3D")) tour.toggle();
+    else if (tour.exploring) tour.recenter();
+  };
+
+  useEffect(() => {
+    if (!ready || !tilted) return;
+    const { map } = ready;
+    map.addLayer(tourBuildings, "street-names");
+    const explore = (event: { originalEvent?: unknown }) => {
+      if (event.originalEvent) release();
+    };
+    map.on("movestart", explore);
+    map.on("dragstart", release);
+    return () => {
+      map.off("movestart", explore);
+      map.off("dragstart", release);
+      if (map.getLayer(tourBuildings.id)) map.removeLayer(tourBuildings.id);
+    };
+  }, [ready, release, tilted]);
 
   const routeLine = useMemo<GeoJSON.Feature>(
     () => ({
@@ -99,11 +173,7 @@ export function RouteMap({
         style: heritageMap,
         bounds,
         // Leave space for the floating name and two lines of attribution.
-        fitBoundsOptions: {
-          padding: { top: 52, bottom: 82, left: 26, right: 26 },
-          maxZoom: 17,
-          duration: 0,
-        },
+        fitBoundsOptions: overview,
         attributionControl: { compact: true },
         // The map sits inside a scrolling page: without this, one-finger
         // drags on a phone pan the map and the page can't be scrolled.
@@ -178,48 +248,65 @@ export function RouteMap({
   }, [ready, radii, routeLine]);
 
   return (
-    <div
-      style={{ position: "relative", height: 348, borderRadius: radius.card, overflow: "hidden" }}
-    >
-      <div ref={containerRef} style={{ height: "100%", width: "100%" }} />
-      {ready &&
-        stops.map((stop) => (
-          <MapPin key={stop.id} {...ready} coords={stop.coords}>
-            <button
-              type="button"
-              aria-label={`${stop.order} · ${t(stop.name, lang)}`}
-              onMouseEnter={() => setPreview(stop.id)}
-              onMouseLeave={() => setPreview(undefined)}
-              onFocus={() => setPreview(stop.id)}
-              onBlur={() => setPreview(undefined)}
-              onClick={(event) => {
-                event.stopPropagation();
-                onSelectStop(stop);
-              }}
-              style={{
-                border: 0,
-                background: "transparent",
-                padding: 0,
-                cursor: "pointer",
-                borderRadius: 10,
-              }}
-            >
-              <StopSeal
-                order={stop.order}
-                stamped={stampedIds.includes(stop.id)}
-                nearby={stop.id === nearestStopId}
-                playing={stop.id === playingStopId}
-              />
-            </button>
-          </MapPin>
-        ))}
-      {ready && fix && (
-        <MapPin {...ready} coords={fix} walker>
-          <WalkerMarker />
-        </MapPin>
+    <>
+      {!fullscreen && (
+        <TourViews
+          lang={lang}
+          coverage={coverage ? `${coverage}/${stops.length}` : ""}
+          active={tilted ? "3D" : "2D"}
+          select={selectView}
+        />
       )}
-      {focused && <MapStopLabel name={t(focused.name, lang)} />}
-    </div>
+      <div
+        inert={hidden}
+        style={{
+          position: "relative",
+          height: fullscreen ? "100%" : 348,
+          borderRadius: fullscreen ? 0 : radius.card,
+          overflow: "hidden",
+        }}
+      >
+        <div ref={containerRef} style={{ height: "100%", width: "100%" }} />
+        {ready &&
+          stops.map((stop) => (
+            <MapPin key={stop.id} {...ready} coords={stop.coords}>
+              <button
+                type="button"
+                aria-label={`${stop.order} · ${t(stop.name, lang)}`}
+                onMouseEnter={() => setPreview(stop.id)}
+                onMouseLeave={() => setPreview(undefined)}
+                onFocus={() => setPreview(stop.id)}
+                onBlur={() => setPreview(undefined)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectStop(stop);
+                }}
+                style={{
+                  border: 0,
+                  background: "transparent",
+                  padding: 0,
+                  cursor: "pointer",
+                  borderRadius: 10,
+                }}
+              >
+                <StopSeal
+                  order={stop.order}
+                  stamped={stampedIds.includes(stop.id)}
+                  nearby={stop.id === nearestStopId}
+                  playing={stop.id === playingStopId}
+                />
+              </button>
+            </MapPin>
+          ))}
+        {ready && fix && (
+          <MapPin {...ready} coords={fix} walker>
+            <WalkerMarker />
+          </MapPin>
+        )}
+        {focused && <MapStopLabel name={t(focused.name, lang)} />}
+        {ready && <TourControls lang={lang} tour={tour} hideToggle={!fullscreen} />}
+      </div>
+    </>
   );
 }
 

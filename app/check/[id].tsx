@@ -3,7 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
+import Animated, { FadeInDown, Keyframe, useReducedMotion } from "react-native-reanimated";
 
 import { useNarration } from "@/components/NarrationProvider";
 import { NotFound } from "@/components/NotFound";
@@ -11,10 +11,17 @@ import { PrimaryButton } from "@/components/PrimaryButton";
 import { QuizOption, type OptionState } from "@/components/QuizOption";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, gradients, motion, radius, shadow } from "@/constants/theme";
-import { getStop, t } from "@/lib/content";
+import { getCollection, getStop, t } from "@/lib/content";
 import { drawAttempt } from "@/lib/storyCheck";
 import { canEarnStamp, useAppStore } from "@/store/appStore";
-import type { Stop } from "@/types/heritage";
+import type { GuideStory } from "@/types/heritage";
+
+// A quick downward press leaves the seal at rest, like ink on paper.
+const stampPress = new Keyframe({
+  0: { opacity: 0, transform: [{ scale: 1.38 }, { rotate: "-8deg" }] },
+  60: { opacity: 1, transform: [{ scale: 0.94 }, { rotate: "-2deg" }] },
+  100: { opacity: 1, transform: [{ scale: 1 }, { rotate: "0deg" }] },
+}).duration(360);
 
 export default function StoryCheckScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -28,14 +35,18 @@ export default function StoryCheckScreen() {
 }
 
 interface StoryCheckProps {
-  stop: Stop;
+  stop: GuideStory;
 }
 
 function StoryCheck({ stop }: StoryCheckProps) {
   const lang = useAppStore((state) => state.lang);
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const fromTour = from === "tour" && router.canGoBack();
+  const standalone = Boolean(getCollection(stop.id));
   const earnStamp = useAppStore((state) => state.earnStamp);
   const stamped = useAppStore((state) => Boolean(state.stamps[stop.id]));
   const narration = useNarration();
+  const reduced = useReducedMotion();
   const [attempt, setAttempt] = useState(() => drawAttempt(stop.quiz));
   const { questions } = attempt;
 
@@ -161,12 +172,8 @@ function StoryCheck({ stop }: StoryCheckProps) {
         showsVerticalScrollIndicator={false}
       >
         {passed ? (
-          // The one moment in the app that is purely a reward, so it is the one
-          // place the motion is allowed to overshoot.
           <Animated.View
-            entering={ZoomIn.springify()
-              .damping(motion.spring.pop.damping)
-              .stiffness(motion.spring.pop.stiffness)}
+            entering={reduced || result !== "passed" ? undefined : stampPress}
             style={shadow.raised}
           >
             <LinearGradient
@@ -223,7 +230,8 @@ function StoryCheck({ stop }: StoryCheckProps) {
                 variant="outline"
                 onPress={() => {
                   narration.playStop(stop.id, true);
-                  router.dismissTo(`/stop/${stop.id}`);
+                  if (fromTour) router.back();
+                  else router.dismissTo(`/stop/${stop.id}`);
                 }}
               />
             </>
@@ -236,12 +244,10 @@ function StoryCheck({ stop }: StoryCheckProps) {
             />
           )}
           <PrimaryButton
-            label={s("backToRoute", lang)}
+            label={s(fromTour ? "backToTour" : standalone ? "backToExplore" : "backToRoute", lang)}
             variant="ghost"
-            // Not dismissAll: the first screen in the stack is Destinations, so
-            // that would send someone who just earned a stamp back to the home
-            // list rather than to the route they are walking.
-            onPress={() => router.dismissTo("/route")}
+            // A standalone story has no walking route. Keep the selected topic on return.
+            onPress={() => fromTour ? router.back() : router.dismissTo(standalone ? "/" : "/route")}
           />
         </View>
       </ScrollView>

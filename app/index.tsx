@@ -1,46 +1,37 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeInDown } from "react-native-reanimated";
+import { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Animated, { FadeInDown, useReducedMotion, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ASSISTANT_FAB_STACK, AssistantFab } from "@/components/AssistantFab";
 import { GradientHeader } from "@/components/GradientHeader";
-import { HeroImage } from "@/components/HeroImage";
-import { OfflineBadge } from "@/components/OfflineBadge";
+import { JourneyPostcard } from "@/components/JourneyPostcard";
+import { MiniPlayer } from "@/components/MiniPlayer";
+import { useNarration } from "@/components/NarrationProvider";
 import { PressableScale } from "@/components/PressableScale";
+import { StoryPostcard } from "@/components/StoryPostcard";
+import { TopicSelector } from "@/components/TopicSelector";
 import { getRoutePhoto } from "@/constants/images";
 import { s } from "@/constants/strings";
 import {
   colors,
   fontFamily,
   fontSize,
-  letterSpacing,
   lineHeight,
   motion,
   radius,
   shadow,
   tabBar,
 } from "@/constants/theme";
-import { routeProgress, routes, t } from "@/lib/content";
+import { allStories, collections, routes, t } from "@/lib/content";
 import { useAppStore } from "@/store/appStore";
-import { useAssetStore } from "@/store/assetStore";
 import type { Route } from "@/types/heritage";
 
 /** How far the progress card rides up over the header's bottom edge. */
 const CARD_OVERLAP = 44;
-
-/**
- * Room under the last destination card for the floating assistant.
- *
- * Measures the button *and* its bubble, which is permanent — derived from the
- * component rather than guessed, so resizing either cannot leave the last
- * card's download row stranded underneath. The safe-area inset is added on top
- * at the call site: this screen is outside the tabs, so nothing else is already
- * clearing the bottom edge for it.
- */
-const FAB_CLEARANCE = ASSISTANT_FAB_STACK + 24;
 
 /**
  * The way in.
@@ -56,9 +47,14 @@ export default function DestinationsScreen() {
   const setActiveRoute = useAppStore((state) => state.setActiveRoute);
 
   const stampedIds = Object.keys(stamps);
-  const totalStops = routes.reduce((sum, route) => sum + route.stops.length, 0);
+  const totalStops = allStories.length;
+  const [selected, setSelected] = useState("history");
+  const collection = collections.find(group => group.id === selected);
+  const reduced = useReducedMotion();
+  const narration = useNarration();
+  const showPlayer = Boolean(narration.activeStopId) && narration.progress < 1;
 
-  const assetStates = useAssetStates();
+  const scrollY = useSharedValue(0);
   const insets = useSafeAreaInsets();
 
   const open = (route: Route) => {
@@ -71,28 +67,48 @@ export default function DestinationsScreen() {
       {/* The header paints behind the status bar, so its glyphs have to invert. */}
       <StatusBar style="light" />
 
-      <ScrollView
+      <Animated.ScrollView
+        onScroll={(event) => { scrollY.value = event.nativeEvent.contentOffset.y; }}
+        scrollEventThrottle={32}
         contentContainerStyle={[
           styles.scroll,
-          { paddingBottom: insets.bottom + FAB_CLEARANCE },
+          { paddingBottom: insets.bottom + 24 + (showPlayer ? 84 : 0) },
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <GradientHeader overlap={CARD_OVERLAP}>
-          <View className="flex-row items-start justify-between gap-3">
-            <View className="flex-1">
-              <Text style={styles.headerTitle}>{s("destinations", lang)}</Text>
-              <Text style={styles.headerSub}>{s("destinationsIntro", lang)}</Text>
+        <GradientHeader overlap={CARD_OVERLAP} source={getRoutePhoto("le-loi-hue")} animateCover={!reduced}>
+          <View className="flex-row items-start justify-between gap-2">
+            <View className="flex-1 py-2">
+              <View className="flex-row items-center gap-2 mb-2">
+                <Image
+                  source={require("@/public/icon-192.png")}
+                  accessibilityLabel="Logo Hue Guide"
+                  style={styles.logo}
+                />
+                <Text style={styles.brand}>HUE GUIDE</Text>
+              </View>
             </View>
 
             <PressableScale
-              onPress={() => setLang(lang === "vi" ? "en" : "vi")}
+              onPress={() => router.push("/assistant")}
+              accessibilityLabel={s("assistantTitle", lang)}
+              style={styles.assistant}
+            >
+              <MaterialCommunityIcons name="robot-happy-outline" size={23} color={colors.neutral.onDark} />
+            </PressableScale>
+
+            <PressableScale
+              onPress={() => {
+                if (narration.playing && narration.activeStopId) narration.toggle(narration.activeStopId);
+                setLang(lang === "vi" ? "en" : "vi");
+              }}
               scaleTo={0.92}
               style={styles.langPill}
             >
               <Text style={styles.langLabel}>{lang.toUpperCase()}</Text>
             </PressableScale>
           </View>
+          <Text style={styles.headerSub}>{s("destinationsIntro", lang)}</Text>
         </GradientHeader>
 
         <View style={styles.body}>
@@ -100,118 +116,86 @@ export default function DestinationsScreen() {
               is, and it puts the one number the visitor cares about at the seam
               between the two halves of the screen. */}
           <Animated.View
-            entering={FadeInDown.duration(motion.duration.base)}
-            style={[styles.summary, shadow.raised, { marginTop: -CARD_OVERLAP }]}
+            entering={reduced ? undefined : FadeInDown.duration(motion.duration.base)}
+            style={{ marginTop: -CARD_OVERLAP }}
           >
-            <View style={styles.summaryIcon}>
-              <Ionicons name="ribbon" size={19} color={colors.primary.gold} />
-            </View>
-            <View className="flex-1">
-              <Text className="h4">
-                {stampedIds.length}/{totalStops} {s("stamps", lang).toLowerCase()}
-              </Text>
-              <View style={styles.summaryTrack}>
-                <View
-                  style={[
-                    styles.summaryFill,
-                    { width: `${totalStops ? (stampedIds.length / totalStops) * 100 : 0}%` },
-                  ]}
-                />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={s("passportTitle", lang)}
+              onPress={() => router.push("/passport")}
+              style={[styles.summary, shadow.raised]}
+            >
+              <View style={styles.summaryIcon}>
+                <Ionicons name="ribbon" size={19} color={colors.primary.gold} />
               </View>
-            </View>
+              <View className="flex-1">
+                <Text className="h4">
+                  {stampedIds.length}/{totalStops} {s("stamps", lang).toLowerCase()}
+                </Text>
+                <View style={styles.summaryTrack}>
+                  <View
+                    style={[
+                      styles.summaryFill,
+                      { width: `${totalStops ? (stampedIds.length / totalStops) * 100 : 0}%` },
+                    ]}
+                  />
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.primary.indigo} />
+            </Pressable>
           </Animated.View>
 
-          <View className="gap-4">
-            {routes.map((route, index) => {
-              const { earned, total } = routeProgress(route.id, stampedIds);
-              const complete = earned === total;
+          <TopicSelector lang={lang} selected={selected} onSelect={setSelected} />
 
-              return (
-                <Animated.View
-                  key={route.id}
-                  entering={FadeInDown.delay((index + 1) * motion.stagger).duration(
-                    motion.duration.base
-                  )}
-                  style={[styles.card, shadow.raised]}
-                >
-                  <PressableScale onPress={() => open(route)} scaleTo={0.985}>
-                    <HeroImage
-                      source={getRoutePhoto(route.id)}
-                      height={230}
-                      flatBottom
-                      overlay={
-                        <>
-                          <View />
-                          <View style={[styles.countChip, complete && styles.countChipDone]}>
-                            <Ionicons
-                              name="ribbon"
-                              size={12}
-                              color={complete ? colors.neutral.onDark : colors.primary.gold}
-                            />
-                            <Text style={styles.countLabel}>
-                              {earned}/{total}
-                            </Text>
-                          </View>
-                        </>
-                      }
-                    >
-                      <Text style={styles.cardTitle}>{t(route.name, lang)}</Text>
-
-                      <View className="flex-row items-center gap-4 mt-1.5">
-                        <View className="flex-row items-center gap-1.5">
-                          <Ionicons name="footsteps" size={13} color={colors.neutral.onDark} />
-                          <Text style={styles.cardMeta}>
-                            {total} {s("stopsLabel", lang)}
-                          </Text>
-                        </View>
-
-                        <View style={styles.startRow}>
-                          <Text style={styles.startLabel}>{s("routeTitle", lang)}</Text>
-                          <Ionicons name="arrow-forward" size={13} color={colors.neutral.onDark} />
-                        </View>
-                      </View>
-                    </HeroImage>
-                  </PressableScale>
-
-                  <OfflineBadge
-                    state={assetStates.byRoute[route.id] ?? { phase: "absent", progress: 0, bytes: 0 }}
-                    lang={lang}
-                    onDownload={() => assetStates.download(route.id)}
-                    onRemove={() => assetStates.remove(route.id)}
-                  />
-                </Animated.View>
-              );
-            })}
-          </View>
+          <Animated.View key={selected} entering={reduced ? undefined : FadeInDown.duration(260)}>
+            <View className="flex-row items-center gap-2 mb-3">
+              <Text className="h3 flex-1">{collection ? t(collection.name, lang) : s("historyTheme", lang)}</Text>
+              <Text className="caption text-text-secondary">
+                {collection ? collection.stops.length : routes.length} {s(collection ? "storiesLabel" : "walksLabel", lang)}
+              </Text>
+            </View>
+            <View style={styles.walks}>
+            {collection ? collection.stops.map(story => (
+              <StoryPostcard
+                key={story.id}
+                story={story}
+                lang={lang}
+                scrollY={scrollY}
+                stamped={!!stamps[story.id]}
+                onPlay={() => {
+                  if (narration.activeStopId !== story.id || !narration.playing) {
+                    narration.playStop(story.id, narration.activeStopId === story.id && narration.progress >= 1);
+                  }
+                  router.push(`/stop/${story.id}`);
+                }}
+              />
+            )) : routes.map(route => (
+              <JourneyPostcard
+                key={route.id}
+                route={route}
+                lang={lang}
+                stampedIds={stampedIds}
+                scrollY={scrollY}
+                onMap={() => open(route)}
+                onTour={(stop) => {
+                  setActiveRoute(route.id);
+                  if (narration.activeStopId !== stop.id) narration.playStop(stop.id);
+                  router.push({ pathname: "/tour", params: { id: stop.id } });
+                }}
+              />
+            ))}
+            </View>
+          </Animated.View>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
-      {/* This screen sits outside the tabs, so it has no floating furniture to
-          stack against — it positions the button itself, at the same inset the
-          tab bar uses so the two agree wherever the visitor came from. */}
-      <View
-        style={[styles.fab, { bottom: insets.bottom + tabBar.gap }]}
-        pointerEvents="box-none"
-      >
-        <AssistantFab />
-      </View>
+      {showPlayer && (
+        <View style={[styles.fab, { bottom: insets.bottom + tabBar.gap }]}>
+          <MiniPlayer />
+        </View>
+      )}
     </View>
   );
-}
-
-/**
- * Download state for every destination.
- *
- * `revision` is read but unused: the media accessors are synchronous and
- * therefore not reactive, so subscribing to it is what re-renders these cards
- * when a download finishes.
- */
-function useAssetStates() {
-  const byRoute = useAssetStore((state) => state.byRoute);
-  const download = useAssetStore((state) => state.download);
-  const remove = useAssetStore((state) => state.remove);
-  useAssetStore((state) => state.revision);
-  return { byRoute, download, remove };
 }
 
 const styles = StyleSheet.create({
@@ -221,32 +205,45 @@ const styles = StyleSheet.create({
   },
   scroll: {
     // paddingBottom is applied at the call site: it has to include the
-    // safe-area inset to clear the floating assistant button.
+    // safe-area inset and room for the player when present.
   },
   body: {
+    alignSelf: "center", width: "100%", maxWidth: 800,
     paddingHorizontal: 16,
     gap: 20,
   },
-  fab: {
-    position: "absolute",
-    right: tabBar.inset,
-    alignItems: "flex-end",
+  logo: {
+    width: 56, height: 56, borderRadius: 15,
+    borderWidth: 1, borderColor: colors.neutral.onDark,
   },
-  headerTitle: {
+  brand: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.display,
-    lineHeight: lineHeight.display,
-    letterSpacing: letterSpacing.display,
+    fontSize: 18,
+    letterSpacing: 1,
     color: colors.neutral.onDark,
   },
+  walks: { gap: 18 },
+  fab: {
+    left: tabBar.inset,
+    position: "absolute",
+    right: tabBar.inset,
+
+  },
   headerSub: {
+    maxWidth: 370,
     fontFamily: fontFamily.regular,
     fontSize: fontSize.bodySm,
     lineHeight: lineHeight.bodySm,
-    color: colors.neutral.onDarkMuted,
+    color: colors.neutral.onDark,
     marginTop: 4,
   },
+  assistant: {
+    width: 44, height: 44, borderRadius: 22,
+    alignItems: "center", justifyContent: "center",
+    backgroundColor: "rgba(255,255,255,0.18)",
+  },
   langPill: {
+    minHeight: 44, justifyContent: "center",
     backgroundColor: "rgba(255,255,255,0.18)",
     borderRadius: radius.pill,
     paddingHorizontal: 14,
@@ -284,52 +281,5 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 3,
     backgroundColor: colors.primary.gold,
-  },
-  card: {
-    borderRadius: radius.hero,
-    backgroundColor: colors.neutral.card,
-    // Keeps the photograph's corners inside the card's, so the footer joins it
-    // without a seam.
-    overflow: "hidden",
-  },
-  cardTitle: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.h1,
-    lineHeight: lineHeight.h1,
-    letterSpacing: letterSpacing.h1,
-    color: colors.neutral.onDark,
-  },
-  cardMeta: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.caption,
-    lineHeight: lineHeight.caption,
-    color: colors.neutral.onDark,
-  },
-  startRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-  },
-  startLabel: {
-    fontFamily: fontFamily.semiBold,
-    fontSize: fontSize.caption,
-    color: colors.neutral.onDark,
-  },
-  countChip: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    backgroundColor: "rgba(11,16,32,0.55)",
-    borderRadius: radius.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  countChipDone: {
-    backgroundColor: colors.primary.gold,
-  },
-  countLabel: {
-    fontFamily: fontFamily.bold,
-    fontSize: 12,
-    color: colors.neutral.onDark,
   },
 });

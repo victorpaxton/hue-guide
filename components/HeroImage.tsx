@@ -3,6 +3,8 @@ import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
 import { StyleSheet, View, type ViewStyle } from "react-native";
 
+import Animated, { type useAnimatedStyle } from "react-native-reanimated";
+
 import type { AssetSource } from "@/constants/images";
 import { colors, photoScrim, radius } from "@/constants/theme";
 
@@ -19,6 +21,7 @@ interface HeroImageProps {
   /** Flatten the bottom corners where a footer is joined directly beneath. */
   flatBottom?: boolean;
   style?: ViewStyle;
+  photoStyle?: ReturnType<typeof useAnimatedStyle<ViewStyle>>;
 }
 
 /**
@@ -39,6 +42,7 @@ export function HeroImage({
   overlay,
   square,
   flatBottom,
+  photoStyle,
   style,
 }: HeroImageProps) {
   return (
@@ -55,12 +59,9 @@ export function HeroImage({
       ]}
     >
       {source ? (
-        <Image
-          source={source}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          transition={250}
-        />
+        <Animated.View style={[StyleSheet.absoluteFill, photoStyle]}>
+          <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
+        </Animated.View>
       ) : null}
 
       {children ? (

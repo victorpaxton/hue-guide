@@ -39,6 +39,7 @@ interface Narration {
    */
   starting: boolean;
   progress: number;
+  finished: boolean;
   playStop: (stopId: string, restart?: boolean) => void;
   toggle: (stopId: string) => void;
 }
@@ -111,12 +112,16 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
     });
   }, [player, recording, stop, routeOfStop, lang]);
 
-  const duration = status.duration ?? 0;
+  // The status hook can still hold the previous player's last event when
+  // changing stops. Never transfer its progress or completion to the next one.
+  const current = status.id === player.id;
+  const duration = current ? status.duration ?? 0 : 0;
   const position = status.currentTime ?? 0;
   const progress =
     source === "recording" ? (duration > 0 ? position / duration : 0) : speech.progress;
 
-  const playing = source === "recording" ? (status.playing ?? false) : speech.speaking;
+  const playing = source === "recording" ? current && status.playing : speech.speaking;
+  const finished = source === "recording" ? current && status.didJustFinish : speech.progress === 1;
 
   useEffect(() => {
     if (activeStopId && progress >= LISTENED_THRESHOLD) markListened(activeStopId);
@@ -175,8 +180,8 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<Narration>(
-    () => ({ activeStopId, source, playing, starting, progress, playStop, toggle }),
-    [activeStopId, source, playing, starting, progress, playStop, toggle]
+    () => ({ activeStopId, source, playing, starting, progress, finished, playStop, toggle }),
+    [activeStopId, source, playing, starting, progress, finished, playStop, toggle]
   );
 
   return <NarrationContext.Provider value={value}>{children}</NarrationContext.Provider>;

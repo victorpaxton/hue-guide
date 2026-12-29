@@ -2,6 +2,12 @@
 
 Use [the shared types](../../types/heritage.ts) as the schema. For a working example, compare [Ngọ Môn](ngo-mon.ts), [Đại Nội Huế](dai-noi-hue.ts) and the [route registry](index.ts). Do not duplicate the TypeScript schema in documentation.
 
+### Standalone stories
+
+For a topic that does not require a visit, use the existing examples in `data/collections/` instead of adding a walk or inventing coordinates. Keep the collection ID and story slug stable. Put exact publications in `sources.ts` and the reviewed allowlist in `scripts/source-policy.ts`. Each paragraph pairs the two spoken languages and lists its sources. The paragraph provides the evidence excerpt. The shared explanation for each pair also supplies one cited fact. Each of three check pairs has two distinct prompts with one-based evidence paragraph numbers. The first choice answers the first prompt; the second answers the second. The other choices must be wrong for both. Check every pairing in both languages and run the same quiz and assistant tests as for walks.
+
+The home cards and passport use symbols from `constants/storyIcons.ts` and the stories use device speech in both languages. Do not add these collections to the route media manifest. Keep editorial drafts in `docs/content/` in sync when changing narration.
+
 ## 1. Prepare the content
 
 - Pick a stable kebab-case route ID and a slug for each stop. A full stop ID is `<routeId>.<stopSlug>`. Stamps, progress and media depend on these identifiers. Do not rename them when correcting a display title.

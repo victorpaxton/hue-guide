@@ -1,4 +1,4 @@
-import type { Lang, Stop } from "../types/heritage";
+import type { Lang, GuideStory } from "../types/heritage";
 import { requestGuide } from "./guideApi";
 
 export type SpeakerId = "khoa" | "quan" | "vy";
@@ -61,12 +61,12 @@ export type ReplyResult =
   | { ok: true; turns: DiscussionTurn[] }
   | { ok: false; reason: "no-key" | "unreachable" };
 
-export async function generateDiscussion(stop: Stop, lang: Lang): Promise<DiscussionResult> {
+export async function generateDiscussion(stop: GuideStory, lang: Lang): Promise<DiscussionResult> {
   return requestGuide({ action: "open", lang, stopId: stop.id });
 }
 
 export async function replyInDiscussion(
-  stop: Stop,
+  stop: GuideStory,
   lang: Lang,
   turns: DiscussionTurn[],
   question: string

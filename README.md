@@ -6,6 +6,14 @@
 
 [Open the guide](https://hue-guide.netlify.app/) · [Project overview](https://hue-guide.netlify.app/landing) · [Content guidelines](data/routes/AUTHORING.md) · [Photo credits](assets/images/stops/ATTRIBUTION.md)
 
+## Choose a topic
+
+The home selector opens History & Heritage by default. These five walks keep their maps, route downloads and arrival playback. The other four topics open **22 standalone stories**: Nature & Geography (3), Huế Cuisine (7), Culture & Arts (5) and Traditional Crafts (7). Tap a story to start device speech in the selected language without starting a walk. Voices depend on the device. Select the stamp counter to open the shared passport.
+
+Each standalone story opens directly from a photographic postcard. Its [bundled image and licence](assets/images/preview/topics/ATTRIBUTION.md) are separate from the five downloadable walks. Context captions distinguish illustrative subjects from the places described. Maintain the matching credit in `constants/storyPhotos.ts` when changing an image.
+
+Both formats use the listening and quiz rules below. The new stories add 132 fixed questions. The 54 stories share one passport, guide assistant and discussion service; only physical stops participate in GPS and simulation. The app reads standalone content from [data/collections](data/collections/), not the [editorial drafts](docs/content/).
+
 ## Try a walk
 
 1. Choose a destination. **Sofa mode** is the default: play the simulated walk or jump to a stop. For an in-person visit, switch to real GPS in Settings and allow location access.
@@ -20,6 +28,16 @@
 | Chùa Thiên Mụ | 5 |
 | Lăng Vua Tự Đức | 7 |
 | Lăng Vua Minh Mạng | 6 |
+
+**Passport:** Select a topic to see stamp progress. Swipe between historical destinations or use the arrows. Tap an unearned seal to open its story, or an earned seal to add a souvenir. Saved photos appear in Memories. The newest award selects its page when opening the passport.
+
+**Homepage:** Tap a journey photograph or its folded-map icon for the map. Swipe the row of stop photographs and tap one to start the tour there, or tap the panorama icon to start at the first stop. Gold checkmarks show earned stamps. The download icon reveals offline controls; the assistant is beside the language switch.
+
+**Full-screen tour on web:** Choose **360°** on any of the five walks. Coverage: Đại Nội 8/8, Lê Lợi 6/6, Thiên Mụ 4/5, Tự Đức 6/7 and Minh Mạng 6/6. The car of Thích Quảng Đức and Chí Khiêm Đường use photos until suitable panoramas are verified. Some views are from nearby paths or courtyards, not the exact arrival coordinates. The player steps backward or forward; tap its title for the story and quiz, or the top counter to jump to a stop. The header quiz button unlocks at 90% listening and stays available on revisits. A gold checkmark marks an earned stamp. Opening the quiz pauses playback. When narration ends, the view stays in place. Take the quiz or choose the next stop. The last stop offers only the quiz. Pausing preserves the viewing angle. A transcript and map are available in the header. This virtual tour holds the separate simulated walk while open. Opening a panorama contacts Google using a fixed viewpoint, not the visitor’s GPS. No API key is needed. To add coverage, verify the scene and initial direction from Google Maps → Share → Embed a map and add the iframe URL by stable stop ID in `lib/panorama.ts`. Native builds retain the map and photos.
+
+**Optional Google Earth files:** `npm run export-earth` creates the five standalone `docs/earth/*.kml` files. The lines show stop order, not walking directions.
+
+**3D tour:** Tap **3D** on a walk’s map, then **Run** in Sofa mode. The camera follows the walker and settles on the narrated stop. Drag to explore (two fingers on mobile web), tap the location icon to follow again, or tap **2D** for the full route. These controls change the view, not playback or walking progress. Raised buildings use available OpenFreeMap heights, not verified reconstructions. Coverage varies. On Android and iOS, use a native build with MapLibre.
 
 The five routes contain **32 stops and 231 prewritten questions**. The map uses MapLibre with OpenFreeMap tiles and OpenStreetMap data. **Keep the guide in the foreground for GPS arrivals.** The current location provider does not implement background geofencing. Coordinates marked `coordsVerified: false` still need on-site checks.
 

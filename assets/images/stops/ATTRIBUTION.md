@@ -1,5 +1,7 @@
 # Photo attribution
 
+For the 22 standalone story images, see [topic image credits](../preview/topics/ATTRIBUTION.md).
+
 This inventory records provenance, not permission to republish every file.
 **Review the seven non-Commons entries below, missing credits, and all
 share-alike obligations before distribution.** Some images predate restorations.

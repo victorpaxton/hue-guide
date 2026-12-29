@@ -1,7 +1,7 @@
 import { references } from "../data/references";
 import { getRouteOfStop, t } from "../lib/content";
 import type { Discussion, DiscussionTurn, SpeakerId } from "../lib/discussion";
-import type { Lang, Stop } from "../types/heritage";
+import type { Lang, GuideStory } from "../types/heritage";
 import { complete } from "./gemini";
 
 /**
@@ -29,7 +29,7 @@ const MIN_PARAGRAPH = 80;
  * mentions the stele, the year and the weight, while a scraped navigation bar
  * mentions none of them and scores zero.
  */
-function referenceFor(stop: Stop, lang: Lang): string {
+function referenceFor(stop: GuideStory, lang: Lang): string {
   const terms = new Set<string>();
   const add = (value: string) => {
     for (const word of value.split(/[^\p{L}\p{N}]+/u)) {
@@ -87,7 +87,7 @@ function referenceFor(stop: Stop, lang: Lang): string {
  * from four sentences repeat each other. It is raw scraped text, so the prompt
  * warns that it is untidy; what it is not is invented.
  */
-function material(stop: Stop, lang: Lang): string {
+function material(stop: GuideStory, lang: Lang): string {
   const route = getRouteOfStop(stop.id);
 
   const here = [
@@ -134,8 +134,8 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
   const language = lang === "vi" ? "Vietnamese" : "English";
 
   return [
-    "Three students have just listened to a heritage guide at one stop on a",
-    "walk in Huế, Vietnam. Write the short conversation they have about it.",
+    "Three students have just listened to a Hue Guide story about Huế, Vietnam.",
+    "Write their short conversation. Do not assume they are physically there.",
     "",
     `Write entirely in ${language}.`,
     "",
@@ -143,7 +143,7 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "- KHOA remembers what the guide said and is the one who brings things up.",
     "- QUAN is curious, notices things, and is the one who asks questions.",
     "- VY has read the sources, answers carefully, and is the one who compares",
-    "  this place with other stops.",
+    "  details and, if provided, other stops.",
     "",
     "They are people, not three roles taking turns. Any of them may speak twice",
     "in a row. One of them may say nothing at all.",
@@ -195,8 +195,8 @@ function systemPrompt(lang: Lang, mode: "open" | "reply"): string {
     "   them directly when they have said something.",
     "7. Short turns, one or two sentences. They answer each other rather than",
     "   taking turns lecturing.",
-    "8. Comparisons with other stops are the most useful thing you can do,",
-    "   because each stop is narrated on its own and never mentions the rest.",
+    "8. Only compare stops listed under OTHER STOPS ON THIS ROUTE. If none",
+    "   are supplied, explore the details of this story alone.",
     "9. Write every year, number and measurement in digits, copied exactly from",
     "   the MATERIAL — 1871, not \"eighteen seventy-one\". Spelling a number out",
     "   in words is how a date gets corrupted.",
@@ -262,7 +262,7 @@ function parse(raw: string): Discussion | null {
   return turns.length > 0 ? { turns } : null;
 }
 
-export async function discuss(stop: Stop, lang: Lang, turns?: DiscussionTurn[]) {
+export async function discuss(stop: GuideStory, lang: Lang, turns?: DiscussionTurn[]) {
   const mode = turns ? "reply" : "open";
   const context = turns ? "\n\nCONVERSATION SO FAR:\n" + JSON.stringify(
     turns.map(({ speaker, text }) => ({ speaker: speaker.toUpperCase(), text }))

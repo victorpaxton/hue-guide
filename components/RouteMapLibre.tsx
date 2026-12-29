@@ -1,12 +1,15 @@
-import { Camera, GeoJSONSource, Layer, Map, Marker } from "@maplibre/maplibre-react-native";
-import { useMemo } from "react";
+import { Camera, type CameraRef, GeoJSONSource, Layer, Map, Marker } from "@maplibre/maplibre-react-native";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { MapStopLabel, StopSeal, WalkerMarker } from "@/components/MapMarkers";
 
 import type { RouteMapProps } from "@/components/RouteMap";
-import { heritageMap } from "@/constants/heritageMap";
+import { TourControls } from "@/components/TourControls";
+import { heritageMap, tourBuildings } from "@/constants/heritageMap";
 import { colors, radius } from "@/constants/theme";
+import { useTourCamera } from "@/hooks/useTourCamera";
+import type { TourFrame } from "@/lib/tourCamera";
 import { t } from "@/lib/content";
 import { boundsFor, circleRing } from "@/lib/geo";
 
@@ -36,6 +39,20 @@ export function RouteMapLibre({
 }: RouteMapProps) {
   const focused = stops.find((stop) => stop.id === (playingStopId ?? nearestStopId));
   const bounds = useMemo(() => boundsFor(stops.map((stop) => stop.coords)), [stops]);
+
+  const camera = useRef<CameraRef>(null);
+  const [ready, setReady] = useState(false);
+  const move = useCallback((frame: TourFrame | null, duration: number) => {
+    if (frame) {
+      const { center, pitch, bearing, zoom } = frame;
+      camera.current?.easeTo({
+        center, pitch, bearing, zoom, duration, easing: frame.easing,
+      });
+    } else {
+      camera.current?.fitBounds(bounds, { bearing: 0, pitch: 0, duration, easing: "ease" });
+    }
+  }, [bounds]);
+  const tour = useTourCamera(stops, fix, playingStopId, ready, move);
 
   const routeLine = useMemo<GeoJSON.Feature>(
     () => ({
@@ -72,6 +89,10 @@ export function RouteMapLibre({
       <Map
         style={styles.map}
         mapStyle={heritageMap}
+        onDidFinishLoadingStyle={() => setReady(true)}
+        onRegionWillChange={({ nativeEvent }) => {
+          if (nativeEvent.userInteraction) tour.release();
+        }}
         logo={false}
         compass={false}
         scaleBar={false}
@@ -80,7 +101,8 @@ export function RouteMapLibre({
         attribution
         attributionPosition={{ bottom: 8, right: 8 }}
       >
-        <Camera initialViewState={{ bounds }} />
+        <Camera ref={camera} initialViewState={{ bounds }} />
+        {tour.tilted && <Layer {...tourBuildings} beforeId="street-names" />}
 
         <GeoJSONSource id="stop-radii" data={radii}>
           <Layer id="stop-radii-fill" type="fill" style={{ fillColor: colors.map.radiusFill }} />
@@ -147,6 +169,7 @@ export function RouteMapLibre({
           </Marker>
         )}
       </Map>
+      {ready && <TourControls lang={lang} tour={tour} />}
       {focused && <MapStopLabel name={t(focused.name, lang)} />}
     </View>
   );

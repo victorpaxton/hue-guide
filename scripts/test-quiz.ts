@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 
+import { collections, getRouteOfStop, getStop, guideGroups } from "../lib/content";
 import { routes } from "../data/routes";
 import { daiNoiHue } from "../data/routes/dai-noi-hue";
 import { langMinhMang } from "../data/routes/lang-minh-mang";
@@ -17,7 +18,21 @@ for (const host of ["dantri.com.vn", "thanhnien.vn", "tuoitre.vn", "baogiaothong
   assert.equal(acceptedSource(`https://www.${host}/article`), false);
 }
 
-const stops = routes.flatMap((route) => route.stops);
+assert.equal(routes.length, 5);
+assert.deepEqual(collections.map(group => group.stops.length), [3, 7, 5, 7]);
+for (const group of collections) {
+  for (const story of group.stops) {
+    assert.equal(getRouteOfStop(story.id), undefined);
+    assert.equal(getStop(story.id), story);
+    assert.ok(!("coords" in story));
+    assert.equal(story.quiz.length, 6);
+    assert.equal(story.facts.length, 3);
+    const first = drawAttempt(story.quiz);
+    const retry = drawAttempt(story.quiz, first.history);
+    assert.equal(new Set([...first.questions, ...retry.questions].map(q => q.id)).size, 6);
+  }
+}
+const stops = guideGroups.flatMap((group) => group.stops);
 assert.equal(new Set(stops.map((stop) => stop.id)).size, stops.length);
 const reviewed = stops.filter((stop) =>
   stop.quiz.some((question) => question.category !== undefined)
@@ -94,7 +109,7 @@ for (const invalid of [
   assert.throws(() => validateBank([{ ...bank[0], ...invalid }, ...bank.slice(1)], ngoMon.story));
 }
 
-for (const stop of routes.flatMap((route) => route.stops)) {
+for (const stop of stops) {
   assert.ok(stop.quiz.length > 0, stop.id);
   const original = JSON.stringify(stop.quiz);
   let history: string[] = [];

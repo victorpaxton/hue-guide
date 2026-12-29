@@ -83,6 +83,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.neutral.background },
         }}
       >
+        <Stack.Screen name="tour" options={{ headerShown: false }} />
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         {/* The stop screen carries its own title; the rest would otherwise

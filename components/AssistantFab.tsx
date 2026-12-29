@@ -33,12 +33,8 @@ export const ASSISTANT_FAB_STACK = ASSISTANT_FAB_SIZE + BUBBLE_GAP + BUBBLE_MAX_
  * app's one loud colour and this is an action, so it is the right spend — gold
  * would not be, since gold means a stamp and nothing else.
  *
- * The bubble lives here rather than at either mount site so both get it
- * identically, and so the button owns the one thing it says. Positioning is
- * still the parent's job — `(tabs)/_layout.tsx` stacks this above the mini
- * player, `index.tsx` places it against the screen edge — because three pieces
- * of floating furniture each guessing their own offsets is exactly how they
- * drift apart.
+ * The tab layout stacks this above the mini player. The homepage has its
+ * own compact assistant shortcut in the header, clear of journey actions.
  */
 export function AssistantFab() {
   const lang = useAppStore((state) => state.lang);

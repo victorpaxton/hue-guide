@@ -6,6 +6,8 @@ import type { Lang, Stop } from "@/types/heritage";
 
 export interface RouteMapProps {
   stops: Stop[];
+  fullscreen?: boolean;
+  hidden?: boolean;
   lang: Lang;
   fix: Fix | null;
   nearestStopId?: string;

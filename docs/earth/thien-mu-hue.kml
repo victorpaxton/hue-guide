@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hue Guide · Chùa Thiên Mụ, Huế / Thien Mu Pagoda, Hue</name>
+    <Placemark>
+      <name>1. Đồi Hà Khê</name>
+      <description>&lt;b&gt;Hà Khê Hill&lt;/b&gt;&lt;p&gt;Nhìn đồi Hà Khê qua lời vua Thiệu Trị và nghe truyền thuyết Bà Trời.&lt;/p&gt;&lt;p&gt;See Hà Khê Hill through Thiệu Trị’s words and hear the legend of the Heavenly Lady.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/thien-mu-hue.doi-ha-khe"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5451</longitude><latitude>16.45195</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5451,16.45195,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>2. Tháp Phước Duyên</name>
+      <description>&lt;b&gt;Phước Duyên Tower&lt;/b&gt;&lt;p&gt;Đếm bảy tầng tháp theo văn bia và tìm hiểu quả chuông ra đời trước tháp.&lt;/p&gt;&lt;p&gt;Count the tower’s seven levels through the inscription and meet the older bell.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/thien-mu-hue.thap-phuoc-duyen"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.54503</longitude><latitude>16.45239</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.54503,16.45239,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>3. Chiếc Austin và Hòa thượng Thích Quảng Đức</name>
+      <description>&lt;b&gt;The Austin and Thích Quảng Đức&lt;/b&gt;&lt;p&gt;Chiếc xe ở Huế và lời kêu gọi bình đẳng tôn giáo năm 1963. Có nhắc đến tự thiêu.&lt;/p&gt;&lt;p&gt;The car in Huế and a 1963 appeal for religious equality. Mentions self-immolation.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/thien-mu-hue.xe-thich-quang-duc"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.54458</longitude><latitude>16.45325</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.54458,16.45325,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>4. Điện Đại Hùng và bia Ngự kiến Thiên Mụ tự</name>
+      <description>&lt;b&gt;Đại Hùng Hall and the Ngự kiến Thiên Mụ tự Stele&lt;/b&gt;&lt;p&gt;Từ điện Đại Hùng đến những dấu ấn khắc chồng lên chữ trên bia đá.&lt;/p&gt;&lt;p&gt;From Đại Hùng Hall to seals carved over the lettering of a stone stele.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/thien-mu-hue.dien-dai-hung"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.54466</longitude><latitude>16.4536</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.54466,16.4536,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>5. Vườn tháp</name>
+      <description>&lt;b&gt;The Stupa Garden&lt;/b&gt;&lt;p&gt;Dừng bên mộ tháp Hòa thượng Thích Đôn Hậu và nghĩ về những lần sửa chùa.&lt;/p&gt;&lt;p&gt;Pause by Thích Đôn Hậu’s memorial stupa and consider how the pagoda has changed.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/thien-mu-hue.vuon-thap"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.54535</longitude><latitude>16.45498</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.54535,16.45498,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Thứ tự tham quan / Stop sequence</name>
+      <description>Sơ đồ minh họa, không dùng để chỉ đường. / Illustrative only, not for navigation.</description>
+      <Style><LineStyle><color>ff2d349d</color><width>4</width></LineStyle></Style>
+      <LineString><tessellate>1</tessellate><coordinates>107.5451,16.45195,0 107.54503,16.45239,0 107.54458,16.45325,0 107.54466,16.4536,0 107.54535,16.45498,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

@@ -13,6 +13,7 @@
     "test:assistant": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/test-assistant.js",
     "test:quiz": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/test-quiz.js",
     "simulate": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/simulate-walk.js",
+    "export-earth": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/export-earth.js",
     "export-stories": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/export-stories.js",
     "build-manifest": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/build-asset-manifest.js",
     "upload-assets": "tsc -p tsconfig.scripts.json && node .scripts-build/scripts/upload-cloudinary.js",

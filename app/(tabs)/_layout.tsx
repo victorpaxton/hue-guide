@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Tabs, usePathname } from "expo-router";
 import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -23,6 +23,7 @@ import { useAppStore } from "@/store/appStore";
 export default function TabsLayout() {
   const lang = useAppStore((state) => state.lang);
   const insets = useSafeAreaInsets();
+  const passport = usePathname() === "/passport";
 
 const barBottom = insets.bottom + tabBar.gap;
 const isWeb = Platform.OS === "web";
@@ -92,9 +93,11 @@ tabBarStyle: {
         ]}
         pointerEvents="box-none"
       >
-        <View style={styles.fabRow} pointerEvents="box-none">
-          <AssistantFab />
-        </View>
+        {!passport && (
+          <View style={styles.fabRow} pointerEvents="box-none">
+            <AssistantFab />
+          </View>
+        )}
         <MiniPlayer />
       </View>
     </View>
