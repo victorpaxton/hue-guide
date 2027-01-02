@@ -1,5 +1,7 @@
 # Thiên nhiên và Địa lý · Ba chuyện bên dòng nước
 
+> Hồ sơ biên tập cũ, không còn dùng làm lời đọc. Xem [bản trích nguồn và bản dịch đang dùng](trich-doan.md).
+
 Bản nghe thử cho học sinh THCS, chưa phải tuyến đi bộ. Ba bài độc lập: lần theo một dòng sông, hình dung một cửa biển, đọc dấu hiệu từ hành vi của ếch. Đoạn chuyển từ sông Hương sang Tam Giang có thể nghe nối tiếp. Bạch Mã là một câu chuyện khác, không phải chặng tiếp theo trên đường đi của dòng nước ấy.
 
 ## 1. Sông Hương · Hai lần gặp nhau

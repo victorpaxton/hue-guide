@@ -76,7 +76,7 @@ export function MiniPlayer({ tour }: MiniPlayerProps) {
           onPress={tour.previous}
           style={[styles.skip, !tour.previous && styles.disabled]}
         >
-          <Ionicons name="play-skip-back" size={21} color={colors.neutral.onDark} />
+          <Ionicons name="play-skip-back" size={17} color={colors.neutral.onDark} />
         </TouchableOpacity>
       )}
       <TouchableOpacity
@@ -94,7 +94,7 @@ export function MiniPlayer({ tour }: MiniPlayerProps) {
       >
         <Ionicons
           name={playing ? "pause" : "play"}
-          size={19}
+          size={16}
           color={colors.primary.indigoDeep}
           // Optical centring: the play triangle's mass sits left of its box.
           style={playing ? undefined : styles.playGlyph}
@@ -109,7 +109,7 @@ export function MiniPlayer({ tour }: MiniPlayerProps) {
           onPress={tour.next}
           style={[styles.skip, !tour.next && styles.disabled]}
         >
-          <Ionicons name="play-skip-forward" size={21} color={colors.neutral.onDark} />
+          <Ionicons name="play-skip-forward" size={17} color={colors.neutral.onDark} />
         </TouchableOpacity>
       )}
       <View style={styles.track}>

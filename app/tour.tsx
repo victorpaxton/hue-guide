@@ -1,11 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
-import { router, useIsFocused, useLocalSearchParams } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { Link, router, useIsFocused, useLocalSearchParams } from "expo-router";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Community } from "@/components/Community";
 import { MiniPlayer } from "@/components/MiniPlayer";
 import { useNarration } from "@/components/NarrationProvider";
 import { NotFound } from "@/components/NotFound";
@@ -15,6 +16,7 @@ import { getStopPhoto } from "@/constants/images";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, radius } from "@/constants/theme";
 import { getRouteOfStop, getStops, t } from "@/lib/content";
+import { earthStopUrl } from "@/lib/earth";
 import { panoramaUrl, tourCompleted, tourScene } from "@/lib/panorama";
 import { canEarnStamp, useAppStore } from "@/store/appStore";
 import type { Route, Stop } from "@/types/heritage";
@@ -37,18 +39,23 @@ function Tour({ route, initialId }: TourProps) {
   const stamps = useAppStore((state) => state.stamps);
   const { activeStopId, finished, playing, starting, playStop, toggle } = useNarration();
   const focused = useIsFocused();
+  const entered = useRef(false);
+  useEffect(() => {
+    if (!entered.current && focused) {
+      entered.current = true;
+      if (activeStopId !== initialId) playStop(initialId);
+    }
+  }, [activeStopId, focused, initialId, playStop]);
   const reduced = useReducedMotion();
   const [sheet, setSheet] = useState<"list" | "text" | null>(null);
   const [showMap, setMap] = useState(false);
   const [pending, setPending] = useState<Stop>();
   // The selected scene belongs to the loaded story, including when paused.
   const stop =
-    pending ??
-    tourScene(stops, activeStopId, true)?.stop ??
-    stops.find((item) => item.id === initialId)!;
+    pending ?? tourScene(stops, activeStopId, true)?.stop ?? stops.find((item) => item.id === initialId)!;
   const stamped = Boolean(stamps[stop.id]);
   const listened = useAppStore((state) =>
-    canEarnStamp(state.listenedStopIds, state.locationMode, stop.id)
+    canEarnStamp(state.listenedStopIds, state.locationMode, stop.id),
   );
   const unlocked = stamped || listened;
   const index = stops.indexOf(stop);
@@ -92,7 +99,7 @@ function Tour({ route, initialId }: TourProps) {
           onPress={exit}
           style={styles.icon}
         >
-          <Ionicons name="arrow-back" size={22} color={ink} />
+          <Ionicons name="arrow-back" size={18} color={ink} />
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -100,21 +107,24 @@ function Tour({ route, initialId }: TourProps) {
           style={styles.title}
           onPress={() => setSheet("list")}
         >
-          <Text className="h4 flex-shrink" numberOfLines={1}>
-            {t(route.name, lang)}
-          </Text>
-          <Text style={styles.count}>
-            {index + 1}/{stops.length}
-          </Text>
-          <Ionicons name="chevron-down" size={15} color={ink} />
+          <View className="flex-shrink">
+            <Text className="h4" numberOfLines={1}>
+              {t(route.name, lang)}
+            </Text>
+            <Text style={styles.count}>
+              {index + 1}/{stops.length}
+            </Text>
+          </View>
+          <Ionicons name="chevron-down" size={13} color={ink} />
         </Pressable>
+        <Community key={stop.id} story={stop.id} compact />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={s("tourRead", lang)}
           style={styles.icon}
           onPress={() => setSheet("text")}
         >
-          <Ionicons name="reader-outline" size={20} color={ink} />
+          <Ionicons name="reader-outline" size={16} color={ink} />
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -131,8 +141,14 @@ function Tour({ route, initialId }: TourProps) {
         >
           <Ionicons
             name={stamped ? "checkmark-circle" : unlocked ? "clipboard-outline" : "lock-closed-outline"}
-            size={21}
-            color={stamped ? colors.primary.gold : unlocked ? colors.primary.indigo : colors.neutral.textSecondary}
+            size={17}
+            color={
+              stamped
+                ? colors.primary.gold
+                : unlocked
+                  ? colors.primary.indigo
+                  : colors.neutral.textSecondary
+            }
           />
         </Pressable>
         <Pressable
@@ -141,7 +157,7 @@ function Tour({ route, initialId }: TourProps) {
           style={styles.icon}
           onPress={() => setMap(!showMap)}
         >
-          <Ionicons name={showMap ? "close" : "map-outline"} size={20} color={ink} />
+          <Ionicons name={showMap ? "close" : "map-outline"} size={16} color={ink} />
         </Pressable>
       </View>
       <View style={styles.stage}>
@@ -162,6 +178,13 @@ function Tour({ route, initialId }: TourProps) {
             onSelectStop={visit}
           />
         </View>
+        {showMap && (
+          <Link href={earthStopUrl(stop)} target="_blank" rel="noopener noreferrer" asChild>
+            <Pressable className="absolute bottom-4 self-center rounded-full bg-indigo px-4 py-3">
+              <Text className="body-sm text-white">{s("tourEarth", lang)} ↗</Text>
+            </Pressable>
+          </Link>
+        )}
         {!showMap &&
           (url ? (
             <PanoramaFrame key={stop.id} title={t(stop.name, lang) + " 360°"} url={url} />
@@ -236,7 +259,7 @@ function Tour({ route, initialId }: TourProps) {
                 style={styles.icon}
                 onPress={() => setSheet(null)}
               >
-                <Ionicons name="close" size={22} color={ink} />
+                <Ionicons name="close" size={18} color={ink} />
               </Pressable>
             </View>
             <ScrollView
@@ -256,10 +279,8 @@ function Tour({ route, initialId }: TourProps) {
                   >
                     <Text style={styles.count}>{String(i + 1).padStart(2, "0")}</Text>
                     <Text className="body-md flex-1">{t(item.name, lang)}</Text>
-                    {stamps[item.id] && (
-                      <Ionicons name="ribbon" size={20} color={colors.primary.gold} />
-                    )}
-                    {item === stop && <Ionicons name="location" size={20} color={ink} />}
+                    {stamps[item.id] && <Ionicons name="ribbon" size={16} color={colors.primary.gold} />}
+                    {item === stop && <Ionicons name="location" size={16} color={ink} />}
                   </Pressable>
                 ))
               ) : (
@@ -289,7 +310,12 @@ const styles = StyleSheet.create({
   stage: { flex: 1, overflow: "hidden", backgroundColor: colors.neutral.textPrimary },
   hidden: { opacity: 0 },
   footer: { paddingHorizontal: 10, paddingTop: 7, paddingBottom: 16 },
-  modal: { flex: 1, justifyContent: "center", paddingHorizontal: 16, backgroundColor: "rgba(0,0,0,0.38)" },
+  modal: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 16,
+    backgroundColor: "rgba(0,0,0,0.38)",
+  },
   sheet: {
     alignSelf: "center",
     width: "100%",

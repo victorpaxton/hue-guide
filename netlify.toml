@@ -8,7 +8,28 @@
   to = "/stop/[id].html"
   status = 200
 
+[[redirects]]
+  from = "/check/:id"
+  to = "/check/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery/:id"
+  to = "/gallery/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/photo/:id"
+  to = "/photo/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/discussion/:id"
+  to = "/discussion/[id].html"
+  status = 200
+
 [functions]
+  external_node_modules = ["sharp", "pg"]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 

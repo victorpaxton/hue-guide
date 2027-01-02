@@ -4,7 +4,7 @@ import { s } from "../constants/strings";
 import { allStories, collections, guideGroups } from "../lib/content";
 import { askAssistant } from "../lib/assistant";
 import { generateDiscussion, replyInDiscussion } from "../lib/discussion";
-import guide, { config } from "../netlify/functions/guide";
+import { handleGuide as guide, config } from "../netlify/functions/guide";
 
 async function test() {
   process.env.GEMINI_API_KEY = "server-only-test-key";

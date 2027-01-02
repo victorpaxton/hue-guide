@@ -10,13 +10,15 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { AccountGate } from "@/components/AccountGate";
+import { PassportIcon } from "@/components/PassportIcon";
 import { PressableScale } from "@/components/PressableScale";
 import { TopicSelector } from "@/components/TopicSelector";
 import { getStopPhoto } from "@/constants/images";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, radius, shadow, tabScreenPadding } from "@/constants/theme";
 import { allStories, collections, getCollection, getRouteOfStop, routes, t } from "@/lib/content";
-import { passportPhotoUri } from "@/lib/photos";
+import { Souvenir } from "@/components/Souvenir";
 import { useAppStore } from "@/store/appStore";
 import type { GuideStory, Lang } from "@/types/heritage";
 
@@ -24,24 +26,6 @@ function earnedDate(isoDate: string, lang: Lang): string {
   return new Date(isoDate).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", {
     day: "numeric", month: "short",
   });
-}
-
-interface SouvenirProps {
-  file: string;
-}
-
-function Souvenir({ file }: SouvenirProps) {
-  const [uri, setUri] = useState<string>();
-  useEffect(() => {
-    let current = true;
-    passportPhotoUri(file).then(value => {
-      if (current) setUri(value);
-    }).catch(() => {
-      // Keep the landmark visible if the browser has cleared its photo store.
-    });
-    return () => { current = false; };
-  }, [file]);
-  return uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null;
 }
 
 function CoverShine() {
@@ -61,6 +45,10 @@ function CoverShine() {
 }
 
 export default function PassportScreen() {
+  return <AccountGate><MemberPassport /></AccountGate>;
+}
+
+function MemberPassport() {
   const stamps = useAppStore(state => state.stamps);
   const earned = allStories.filter(stop => stamps[stop.id]).sort((a, b) =>
     stamps[b.id].earnedAt.localeCompare(stamps[a.id].earnedAt));
@@ -74,6 +62,8 @@ interface PassportBookProps {
 
 function PassportBook({ earned }: PassportBookProps) {
   const lang = useAppStore(state => state.lang);
+  const nickname=useAppStore(state=>state.nickname);
+  const syncing=useAppStore(state=>state.syncing);
   const stamps = useAppStore(state => state.stamps);
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -109,21 +99,22 @@ function PassportBook({ earned }: PassportBookProps) {
         <View style={styles.book}>
           <View className="flex-row items-center justify-between">
             <Pressable accessibilityRole="button" className="flex-row items-center gap-1 py-3"
-              onPress={() => router.canGoBack() ? router.back() : router.replace("/")}>
-              <Ionicons name="chevron-back" size={18} color={colors.primary.indigo} />
+              onPress={() => router.dismissTo("/")}>
+              <Ionicons name="chevron-back" size={15} color={colors.primary.indigo} />
               <Text className="body-sm text-indigo">{s("destinations", lang)}</Text>
             </Pressable>
+            <View className="flex-row items-center"><Pressable accessibilityRole="button" accessibilityLabel={s("account",lang)} style={styles.nav} onPress={()=>router.push("/settings")}><Ionicons name="person-circle-outline" size={20} color={colors.primary.indigo}/></Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={s("assistantTitle", lang)}
               style={styles.nav} onPress={() => router.push("/assistant")}>
-              <MaterialCommunityIcons name="robot-happy-outline" size={24} color={colors.primary.indigo} />
-            </Pressable>
+              <MaterialCommunityIcons name="robot-happy-outline" size={20} color={colors.primary.indigo} />
+            </Pressable></View>
           </View>
           <LinearGradient colors={[colors.primary.indigo, colors.primary.indigoDeep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.cover, shadow.raised]}>
             <View style={styles.trim}>
               <View className="flex-row items-center gap-3">
-                <Image source={require("@/public/icon-192.png")} style={styles.logo} />
+                <PassportIcon size={40} />
                 <View className="flex-1">
-                  <Text style={styles.brand}>HUE GUIDE</Text>
+                  <Text numberOfLines={1} style={styles.brand}>{nickname||"HUE GUIDE"}</Text>
                   <Text className="h2 text-white">{s("heritagePassport", lang)}</Text>
                 </View>
               </View>
@@ -136,6 +127,7 @@ function PassportBook({ earned }: PassportBookProps) {
             </View>
             {!reduced && <CoverShine />}
           </LinearGradient>
+          {syncing&&<Text className="caption mt-2">{s("syncing",lang)}</Text>}
           <View className="my-4">
             <TopicSelector lang={lang} selected={topic} progress={progress} onSelect={id => {
               if (id === topic) return;
@@ -147,7 +139,7 @@ function PassportBook({ earned }: PassportBookProps) {
             <View className="flex-row items-center px-1">
               {!collection && <Pressable accessibilityRole="button" accessibilityLabel={s("previousPage", lang)}
                 disabled={page === 0} onPress={() => turn(page - 1)} style={styles.nav}>
-                <Ionicons name="chevron-back" size={22} color={page ? colors.primary.indigo : colors.neutral.border} />
+                <Ionicons name="chevron-back" size={18} color={page ? colors.primary.indigo : colors.neutral.border} />
               </Pressable>}
               <View className="flex-1 items-center py-2">
                 <Text className="h4 text-center">{t(group.name, lang)}</Text>
@@ -155,7 +147,7 @@ function PassportBook({ earned }: PassportBookProps) {
               </View>
               {!collection && <Pressable accessibilityRole="button" accessibilityLabel={s("nextPage", lang)}
                 disabled={page === pages.length - 1} onPress={() => turn(page + 1)} style={styles.nav}>
-                <Ionicons name="chevron-forward" size={22} color={page === pages.length - 1 ? colors.neutral.border : colors.primary.indigo} />
+                <Ionicons name="chevron-forward" size={18} color={page === pages.length - 1 ? colors.neutral.border : colors.primary.indigo} />
               </Pressable>}
             </View>
             {!collection && <View className="flex-row justify-center gap-1.5 mb-3">
@@ -186,7 +178,7 @@ function PassportBook({ earned }: PassportBookProps) {
                                 {stamp?.photoFile && <Souvenir key={stamp.photoFile} file={stamp.photoFile} />}
                               </View>
                               <View style={styles.badge}>
-                                <Ionicons name={stamp ? "ribbon" : "lock-closed"} size={14}
+                                <Ionicons name={stamp ? "ribbon" : "lock-closed"} size={12}
                                   color={stamp ? colors.primary.gold : colors.neutral.textSecondary} />
                               </View>
                             </View>
@@ -215,6 +207,11 @@ function PassportBook({ earned }: PassportBookProps) {
                   accessibilityLabel={`${s("memories", lang)} · ${t(stop.name, lang)}`} style={styles.memory}>
                   <Image source={getStopPhoto(stop.id)} style={StyleSheet.absoluteFill} contentFit="cover" />
                   <Souvenir key={file} file={file} />
+                  {stamps[stop.id].sharing === "private" && (
+                    <View className="absolute bottom-0 left-0 right-0 bg-card py-1">
+                      <Text className="caption text-center text-indigo">{s("sharePhoto", lang)}</Text>
+                    </View>
+                  )}
                 </PressableScale>;
               })}
             </ScrollView>
@@ -231,7 +228,6 @@ const styles = StyleSheet.create({
   nav: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   cover: { borderRadius: radius.card, padding: 7, overflow: "hidden" },
   trim: { borderColor: colors.primary.gold, borderWidth: 1, padding: 14, borderRadius: radius.panel },
-  logo: { width: 56, height: 56, borderRadius: 28 },
   brand: { fontFamily: fontFamily.bold, fontSize: 11, letterSpacing: 3, color: colors.primary.goldWash },
   total: { fontFamily: fontFamily.semiBold, fontSize: 12, color: colors.primary.goldWash },
   track: { height: 5, flex: 1, backgroundColor: colors.primary.indigoDeep, borderRadius: 4 },

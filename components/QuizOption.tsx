@@ -64,7 +64,7 @@ export function QuizOption({
         {judged ? (
           <Ionicons
             name={state === "correct" ? "checkmark" : "close"}
-            size={15}
+            size={13}
             color={colors.neutral.onDark}
           />
         ) : (

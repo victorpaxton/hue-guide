@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
 import { collections, getRouteOfStop, getStop, guideGroups } from "../lib/content";
+import { distanceM } from "../lib/geo";
 import { routes } from "../data/routes";
 import { daiNoiHue } from "../data/routes/dai-noi-hue";
 import { langMinhMang } from "../data/routes/lang-minh-mang";
@@ -18,8 +19,39 @@ for (const host of ["dantri.com.vn", "thanhnien.vn", "tuoitre.vn", "baogiaothong
   assert.equal(acceptedSource(`https://www.${host}/article`), false);
 }
 
-assert.equal(routes.length, 5);
-assert.deepEqual(collections.map(group => group.stops.length), [3, 7, 5, 7]);
+assert.equal(routes.length, 9);
+assert.equal(getStop("duong-no.am-ba"), undefined);
+assert.deepEqual(
+  routes.filter(route => route.id.startsWith("lang-")).map(route => route.id),
+  ["lang-gia-long", "lang-minh-mang", "lang-tu-duc", "lang-khai-dinh"],
+  "Royal tombs follow the emperors' reigns",
+);
+for (const [id, count] of [
+  ["lang-khai-dinh", 3], ["lang-gia-long", 4], ["cung-an-dinh", 2], ["duong-no", 2],
+] as const) {
+  const route = routes.find(item => item.id === id);
+  assert.ok(route, id);
+  assert.equal(route.stops.length, count, id);
+  route.stops.forEach((stop, i) => {
+    assert.equal(getRouteOfStop(stop.id), route);
+    assert.equal(getStop(stop.id), stop);
+    assert.equal(stop.order, i + 1);
+    assert.equal(stop.coordsVerified, false);
+    assert.ok(stop.triggerRadiusM > 0);
+    for (const other of route.stops.slice(i + 1)) {
+      assert.ok(distanceM(stop.coords, other.coords) > stop.triggerRadiusM + other.triggerRadiusM, stop.id);
+    }
+    assert.equal(stop.facts.length, 3);
+    assert.equal(stop.quiz.length, 6);
+    const first = drawAttempt(stop.quiz);
+    const retry = drawAttempt(stop.quiz, first.history);
+    assert.equal(new Set([...first.questions, ...retry.questions].map(q => q.id)).size, 6);
+  });
+}
+assert.deepEqual(collections.map(group => group.stops.length), [3, 9, 6, 7]);
+for (const id of ["food.banh-hue-ngay-tet", "food.tom-chua-hue", "arts.trong-lung-tung"]) {
+  assert.equal(getStop(id)?.quiz.length, 6, id);
+}
 for (const group of collections) {
   for (const story of group.stops) {
     assert.equal(getRouteOfStop(story.id), undefined);

@@ -1,8 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { Fragment, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { Community } from "@/components/Community";
 import { HeroImage } from "@/components/HeroImage";
 import { useNarration } from "@/components/NarrationProvider";
 import { NotFound } from "@/components/NotFound";
@@ -24,6 +25,8 @@ import {
 import { panoramaUrl } from "@/lib/panorama";
 import { getCollection, getStop, t } from "@/lib/content";
 import { canEarnStamp, useAppStore } from "@/store/appStore";
+import { useAccount } from "@/store/accountStore";
+import { record } from "@/store/learning";
 import type { Lang, Source } from "@/types/heritage";
 
 interface SourceLinkProps {
@@ -51,6 +54,7 @@ function SourceLink({ source, lang, compact }: SourceLinkProps) {
 export default function StopScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const lang = useAppStore((state) => state.lang);
+  const guest = useAccount(state => !state.member);
   const stamps = useAppStore((state) => state.stamps);
   const listenedStopIds = useAppStore((state) => state.listenedStopIds);
   const scroll = useRef<ScrollView>(null);
@@ -61,6 +65,16 @@ export default function StopScreen() {
   const canCheck = canEarnStamp(listenedStopIds, locationMode, id);
 
   const stop = getStop(id);
+  const entered = useRef(false);
+  useEffect(()=>{
+    if (entered.current || !stop) return;
+    entered.current=true;
+    if (!getCollection(id)) {
+      record({kind:"open",story:id,id:crypto.randomUUID()});
+      return;
+    }
+    if (narration.activeStopId!==id) narration.playStop(id);
+  },[id,stop,narration]);
   if (!stop) return <NotFound what="stop" id={id} />;
 
   const collection = getCollection(stop.id);
@@ -92,7 +106,7 @@ export default function StopScreen() {
             <>
               <View />
               <View style={styles.stampChip}>
-                <Ionicons name="ribbon" size={13} color={colors.neutral.onDark} />
+                <Ionicons name="ribbon" size={12} color={colors.neutral.onDark} />
                 <Text style={styles.stampChipLabel}>{s("stampEarned", lang)}</Text>
               </View>
             </>
@@ -125,7 +139,7 @@ export default function StopScreen() {
             router.push({ pathname: "/tour", params: { id: stop.id } });
           }}
         >
-          <Ionicons name="globe-outline" size={18} color={colors.primary.indigo} />
+          <Ionicons name="globe-outline" size={15} color={colors.primary.indigo} />
           <Text className="h4">{s("viewPanorama", lang)}</Text>
         </TouchableOpacity>
       )}
@@ -141,7 +155,7 @@ export default function StopScreen() {
         <View style={styles.playButton}>
           <Ionicons
             name={isPlaying ? "pause" : "play"}
-            size={23}
+            size={19}
             color={colors.primary.indigoDeep}
             // Optical centring: the play triangle's mass sits left of its box.
             style={isPlaying ? undefined : styles.playGlyph}
@@ -168,6 +182,17 @@ export default function StopScreen() {
         )}
       </TouchableOpacity>
 
+      {guest && (
+        <View className="gap-1">
+          <Text className="caption text-center">{s("practiceNotice", lang)}</Text>
+          <PrimaryButton
+            variant="ghost"
+            label={s("signInForStamp", lang)}
+            onPress={() => router.push({ pathname: "/check/[id]", params: { id: stop.id, earn: "1" } })}
+          />
+        </View>
+      )}
+      <Community key={stop.id} story={stop.id}/>
       <View onLayout={(event) => { storyTop.current = event.nativeEvent.layout.y; }}>
         <StoryText
           key={stop.id + lang}
@@ -199,7 +224,7 @@ export default function StopScreen() {
           <Text className="caption">{s("discussionOpenHint", lang)}</Text>
         </View>
 
-        <Ionicons name="chevron-forward" size={16} color={colors.neutral.textSecondary} />
+        <Ionicons name="chevron-forward" size={14} color={colors.neutral.textSecondary} />
       </TouchableOpacity>
 
       <View className="gap-2">
@@ -229,14 +254,14 @@ export default function StopScreen() {
 
       <View className="gap-3">
         <PrimaryButton
-          label={s(isStamped ? "alreadyStamped" : "startCheck", lang)}
-          icon={isStamped ? "checkmark-circle" : "ribbon"}
+          label={s(guest ? "practice" : isStamped ? "alreadyStamped" : "startCheck", lang)}
+          icon={guest ? "clipboard-outline" : isStamped ? "checkmark-circle" : "ribbon"}
           onPress={() => router.push(`/check/${stop.id}`)}
           disabled={isStamped || !canCheck}
         />
         {!canCheck && !isStamped && (
           <View style={styles.lockedNote}>
-            <Ionicons name="lock-closed" size={13} color={colors.neutral.textSecondary} />
+            <Ionicons name="lock-closed" size={12} color={colors.neutral.textSecondary} />
             <Text className="caption flex-1">{s("checkLocked", lang)}</Text>
           </View>
         )}

@@ -59,6 +59,7 @@ const missing: string[] = [];
 let grandTotal = 0;
 
 for (const route of routes) {
+  if (route.bundledOnly) continue;
   const files: ManifestFile[] = [];
 
   const hero = path.join(ROOT, "assets", "images", "routes", `${route.id}.jpg`);

@@ -29,7 +29,7 @@ export function TourViews({ lang, coverage, active, select }: TourViewsProps) {
         >
           <Ionicons
             name={i === 0 ? "map-outline" : i === 1 ? "cube-outline" : "globe-outline"}
-            size={17}
+            size={14}
             color={active === view ? colors.neutral.onDark : colors.primary.indigo}
           />
           <Text style={[styles.label, active === view && styles.light]}>

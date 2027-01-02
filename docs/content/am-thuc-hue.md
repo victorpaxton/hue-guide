@@ -1,5 +1,7 @@
 # Ẩm thực Huế — Hồ sơ khảo sát đầu tiên
 
+> Hồ sơ biên tập cũ, không còn dùng làm lời đọc. Xem [bản trích nguồn và bản dịch đang dùng](trich-doan.md).
+
 **Bản biên tập, chưa phát hành.** Đây là chuyên đề có thể nghe ở nhà. Không cần đến tận nơi, nhìn ảnh hay nếm thử để hiểu câu chuyện. Bốn bài nghiên cứu dưới đây cung cấp bằng chứng cho từng chi tiết cụ thể, không phải bộ tiêu chuẩn quốc gia về món Huế. Chưa có căn cứ để giới thiệu món nào trong hồ sơ này là di sản đã được ghi danh.
 
 ## Nghe thử · Đêm trong một bông sen
@@ -63,3 +65,5 @@ Chưa có ảnh nào được duyệt quyền sử dụng. Ghi tên người ch�
 ## Định hướng giọng kể cho các bài sau
 
 Bắt đầu bằng một việc đang xảy ra, theo đến cùng rồi mới gọi tên điều thú vị. Chỉ thêm nguồn thứ hai nếu nó giải đáp một câu hỏi mà mạch kể thực sự đặt ra. Để thông tin xuất bản nằm cạnh đoạn văn trong bản đọc, không đưa vào lời thu. Không mặc định người nghe đang cầm món ăn hay đứng trước quầy. Khi cần lời người làm nghề, xin phép và ghi đúng lời; không dựng nhân vật có vẻ là nhân chứng thật. Đọc thử riêng từng ngôn ngữ trước khi chọn câu hỏi và thu âm.
+
+Lời dẫn và nguồn bổ sung: [19–20: Bánh Huế ngày Tết và Tôm chua Huế](hue-bon-hanh-trinh.md).

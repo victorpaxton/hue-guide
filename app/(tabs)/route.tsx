@@ -28,6 +28,7 @@ import {
 import { useProximity } from "@/hooks/useProximity";
 import { getRoute, getStops, routeProgress, routes, t } from "@/lib/content";
 import { formatDistance } from "@/lib/geo";
+import { useAccount } from "@/store/accountStore";
 import { useAppStore } from "@/store/appStore";
 import type { Stop } from "@/types/heritage";
 
@@ -39,6 +40,8 @@ const STATUS_OVERLAP = 30;
 export default function RouteScreen() {
   const lang = useAppStore((state) => state.lang);
   const setLang = useAppStore((state) => state.setLang);
+  const guest = useAccount(state => !state.member);
+  const setLocationMode = useAppStore(state => state.setLocationMode);
   const locationMode = useAppStore((state) => state.locationMode);
   const stamps = useAppStore((state) => state.stamps);
   const listenedStopIds = useAppStore((state) => state.listenedStopIds);
@@ -274,7 +277,7 @@ export default function RouteScreen() {
               hitSlop={8}
               style={styles.backPill}
             >
-              <Ionicons name="chevron-back" size={15} color={colors.neutral.onDark} />
+              <Ionicons name="chevron-back" size={13} color={colors.neutral.onDark} />
               <Text style={styles.backLabel}>{s("destinations", lang)}</Text>
             </PressableScale>
 
@@ -292,7 +295,7 @@ export default function RouteScreen() {
                 scaleTo={0.92}
                 style={styles.iconPill}
               >
-                <Ionicons name="settings-outline" size={17} color={colors.neutral.onDark} />
+                <Ionicons name="settings-outline" size={14} color={colors.neutral.onDark} />
               </PressableScale>
             </View>
           </View>
@@ -328,7 +331,7 @@ export default function RouteScreen() {
           >
             <Ionicons
               name={status.icon}
-              size={17}
+              size={14}
               color={
                 status.tone === "live"
                   ? colors.primary.indigo
@@ -355,7 +358,7 @@ export default function RouteScreen() {
           >
             <Ionicons
               name={mapOpen ? "map" : "map-outline"}
-              size={19}
+              size={16}
               color={mapOpen ? colors.neutral.onDark : colors.neutral.textPrimary}
             />
           </TouchableOpacity>
@@ -376,6 +379,24 @@ export default function RouteScreen() {
           </View>
         )}
 
+        {guest && (
+          <View className="flex-row items-center gap-2">
+            {(["sofa", "real"] as const).map(mode => (
+              <TouchableOpacity
+                key={mode}
+                accessibilityRole="button"
+                accessibilityState={{ selected: locationMode === mode }}
+                onPress={() => setLocationMode(mode)}
+                style={{ flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center",
+                  borderBottomWidth: 2, borderColor: locationMode === mode ? colors.primary.indigo : colors.neutral.border }}
+              >
+                <Text className={locationMode === mode ? "body-sm text-indigo" : "body-sm"}>
+                  {s(mode === "real" ? "realGps" : "sofaMode", lang)}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
         {sofa && <SofaControls walk={sofa} stops={stops} lang={lang} />}
 
         <View className="gap-3">
@@ -387,6 +408,7 @@ export default function RouteScreen() {
               lang={lang}
               distanceM={proximities.find((p) => p.stop.id === stop.id)?.distanceM}
               isNearest={onSite && nearest?.stop.id === stop.id}
+              guest={guest}
               isListened={listenedStopIds.includes(stop.id)}
               isStamped={Boolean(stamps[stop.id])}
               onPress={() => openStop(stop)}

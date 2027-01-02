@@ -11,6 +11,44 @@ interface StoryPhoto {
 
 /** Bundled only. Contextual images are not evidence for the stories or quizzes. */
 export const storyPhotos: Partial<Record<string, StoryPhoto>> = {
+  "duong-no.dinh-lang": {
+    source: require("@/assets/images/preview/duong-no/dinh-lang.jpg"),
+    artist: "Darklight786",
+    url: "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_l%C6%B0u_ni%E1%BB%87m_B%C3%A1c_H%E1%BB%93_t%E1%BA%A1i_l%C3%A0ng_D%C6%B0%C6%A1ng_N%E1%BB%97.webp",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    caption: { vi: "Ảnh làng Dương Nỗ: cổng nhà lưu niệm, không phải đình làng.", en: "Dương Nỗ village: the memorial entrance, not the communal house." },
+  },
+  "duong-no.nha-luu-niem": {
+    source: require("@/assets/images/preview/duong-no/nha-luu-niem.jpg"),
+    artist: "Darklight786",
+    url: "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_l%C6%B0u_ni%E1%BB%87m_B%C3%A1c_H%E1%BB%93_t%E1%BA%A1i_l%C3%A0ng_D%C6%B0%C6%A1ng_N%E1%BB%97.webp",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  "food.banh-hue-ngay-tet": {
+    source: require("@/assets/images/preview/topics/food.banh-hue-ngay-tet.jpg"),
+    artist: "Lưu Ly",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    url: "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_in.JPG",
+    caption: { vi: "Bánh in", en: "Bánh in (moulded cakes)" },
+  },
+  "food.tom-chua-hue": {
+    source: require("@/assets/images/preview/topics/food.tom-chua-hue.jpg"),
+    artist: "Blemo25",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Mam_tom_chua_di_Can.jpg",
+    caption: { vi: "Một hũ tôm chua Huế", en: "A jar of Huế sour shrimp" },
+  },
+  "arts.trong-lung-tung": {
+    source: require("@/assets/images/preview/topics/arts.trong-lung-tung.jpg"),
+    artist: "Tường Vy · http://visithue.vn/",
+    license: "Visit Huế — source attribution notice",
+    url: "https://visithue.vn/%E2%80%9C-Me-Chieu-%E2%80%9D-ban-trong-lung-tung.html/?pid=MjA3MTV8Y3NkbGRs0",
+    caption: { vi: "Trống lung tung và con ve ve", en: "The lung tung drum and the ve ve toy cicada" },
+  },
   "nature.song-huong": {
     source: require("@/assets/images/preview/topics/nature.song-huong.jpg"),
     artist: "© CEphoto, Uwe Aranas",

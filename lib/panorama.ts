@@ -3,6 +3,27 @@ import type { Stop } from "../types/heritage";
 // Google Maps Share → Embed a map. Review the initial view, not just the pin:
 // the photographer may stand well outside the stop's arrival radius.
 const panoramas: Readonly<Partial<Record<string, string>>> = {
+  // Aerial view along the entrance stairs.
+  "lang-khai-dinh.cong-lang": "https://www.google.com/maps/embed?pb=!4v1798794603418!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0h3SkNzTVE.!2m2!1d16.39857317898289!2d107.5898923192612!3f0!4f-23!5f0.4000000000000002",
+  // Stele pavilion from the court.
+  "lang-khai-dinh.bi-dinh": "https://www.google.com/maps/embed?pb=!4v1798794603378!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREU3cV9tNFFF!2m2!1d16.3988867012871!2d107.5902299657341!3f0!4f0!5f0.4000000000000002",
+  // Thiên Định façade.
+  "lang-khai-dinh.cung-thien-dinh": "https://www.google.com/maps/embed?pb=!4v1798794604005!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHF2ZUt4Z1FF!2m2!1d16.39917517010851!2d107.5904659302086!3f32!4f12!5f0.4000000000000002",
+  // Court and terraces.
+  "lang-gia-long.san-chau": "https://www.google.com/maps/embed?pb=!4v1798794688180!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVqb3VRWWc.!2m2!1d16.36138627085984!2d107.5967316615229!3f6!4f4!5f0.4000000000000002",
+  // Entrance to the worship compound.
+  "lang-gia-long.dien-minh-thanh": "https://www.google.com/maps/embed?pb=!4v1798794615918!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE84dEhpaHdF!2m2!1d16.36167721677378!2d107.5960846185294!3f0!4f6!5f0.4000000000000002",
+  // Stele pavilion.
+  "lang-gia-long.bi-dinh": "https://www.google.com/maps/embed?pb=!4v1798794627496!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ3k5NkRWY0E.!2m2!1d16.36161172436156!2d107.5974749726961!3f82!4f0!5f0.4000000000000002",
+  // Aerial view of the gate and pavilion.
+  "cung-an-dinh.cong-chinh": "https://www.google.com/maps/embed?pb=!4v1798794627407!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGMwOG1QZEE.!2m2!1d16.45642024098638!2d107.5984209341623!3f324!4f-65!5f0.4000000000000002",
+  // Mural beside the staircase.
+  "cung-an-dinh.lau-khai-tuong": "https://www.google.com/maps/embed?pb=!4v1798794699804!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0V5S3pSTmc.!2m2!1d16.45661959220572!2d107.5982925180062!3f28!4f3!5f0.4000000000000002",
+  // Communal house from the yard.
+  "duong-no.dinh-lang": "https://www.google.com/maps/embed?pb=!4v1798794639052!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRDQ3TjY5RGc.!2m2!1d16.51231648219587!2d107.6003752694082!3f323!4f6!5f0.4000000000000002",
+  // Memorial house from its garden.
+  "duong-no.nha-luu-niem": "https://www.google.com/maps/embed?pb=!4v1798794712455!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGUwc2pWUEE.!2m2!1d16.51251593788745!2d107.6035279188395!3f52!4f3!5f0.4000000000000002",
+
   // Ngọ Môn, facing the entrance at 315°. Google displays photographer credit.
   "dai-noi-hue.ngo-mon": "https://www.google.com/maps/embed?pb=!4v1798422254148!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHFqY1A3LVFF!2m2!1d16.46719922566688!2d107.5795763800279!3f315!4f0!5f0.4000000000000002",
   "dai-noi-hue.cau-trung-dao":

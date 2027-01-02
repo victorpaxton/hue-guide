@@ -391,9 +391,9 @@ const styles = StyleSheet.create({
   },
 
   brandIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 30,
+    height: 30,
+    borderRadius: 9,
   },
 
   brandText: {

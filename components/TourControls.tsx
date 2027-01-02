@@ -23,7 +23,7 @@ export function TourControls({ lang, tour, hideToggle }: TourControlsProps) {
       >
         <Ionicons
           name={tour.tilted ? "map-outline" : "cube-outline"}
-          size={17}
+          size={14}
           color={tour.tilted ? colors.neutral.onDark : colors.primary.indigo}
         />
         <Text style={[styles.label, tour.tilted && styles.light]}>{tour.tilted ? "2D" : "3D"}</Text>
@@ -35,7 +35,7 @@ export function TourControls({ lang, tour, hideToggle }: TourControlsProps) {
           onPress={tour.recenter}
           style={[styles.button, shadow.card]}
         >
-          <Ionicons name="locate" size={20} color={colors.primary.indigo} />
+          <Ionicons name="locate" size={16} color={colors.primary.indigo} />
         </Pressable>
       )}
     </View>

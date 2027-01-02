@@ -1,5 +1,7 @@
 # Ẩm thực Huế · Sáu chuyện bên mâm cơm
 
+> Hồ sơ biên tập cũ, không còn dùng làm lời đọc. Xem [bản trích nguồn và bản dịch đang dùng](trich-doan.md).
+
 Bản đọc thử cho học sinh THCS, tiếp nối [Đêm trong một bông sen](am-thuc-hue.md). Mỗi chuyện nghe độc lập, không cần hình minh họa hay GPS. Chỉ đọc phần tiếng Việt hoặc tiếng Anh. Bảng đối chiếu, câu hỏi thử và đường dẫn dành cho nhóm biên tập. Cảnh gọi món là ví dụ minh họa, không phải lời phỏng vấn.
 
 ## 1. Bún bò Huế · Một nồi, ba tô bún

@@ -71,7 +71,9 @@ export const useDiscussionStore = create<DiscussionState>((set, get) => ({
       byKey: { ...state.byKey, [key]: { phase: "loading", fresh: true } },
     }));
 
+    const pending=get().byKey[key];
     const result = await generateDiscussion(stop, lang);
+    if(get().byKey[key]!==pending) return;
 
     set((state) => ({
       byKey: {
@@ -106,7 +108,9 @@ export const useDiscussionStore = create<DiscussionState>((set, get) => ({
       },
     }));
 
+    const pending=get().byKey[key];
     const result = await replyInDiscussion(stop, lang, entry.discussion.turns, question);
+    if(get().byKey[key]!==pending) return;
 
     set((state) => {
       const latest = state.byKey[key];

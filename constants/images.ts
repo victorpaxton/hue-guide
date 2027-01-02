@@ -25,7 +25,7 @@
  *   assets/images/preview/...                   bundled
  */
 import { storyPhotos } from "@/constants/storyPhotos";
-import { getCollection } from "@/lib/content";
+import { getCollection, getRoute } from "@/lib/content";
 import { localUri, rel } from "@/lib/assets/cache";
 
 /**
@@ -44,6 +44,10 @@ function split(stopId: string): { routeId: string; slug: string } {
 
 /** Bundled 800px hero per destination. */
 export const routePreviews: Partial<Record<string, BundledAsset>> = {
+  "lang-khai-dinh": require("@/assets/images/preview/routes/lang-khai-dinh.jpg"),
+  "lang-gia-long": require("@/assets/images/preview/routes/lang-gia-long.jpg"),
+  "cung-an-dinh": require("@/assets/images/preview/routes/cung-an-dinh.jpg"),
+  "duong-no": require("@/assets/images/preview/routes/duong-no.jpg"),
   "dai-noi-hue": require("@/assets/images/preview/routes/dai-noi-hue.jpg"),
   "le-loi-hue": require("@/assets/images/preview/routes/le-loi-hue.jpg"),
   "lang-tu-duc": require("@/assets/images/preview/routes/lang-tu-duc.jpg"),
@@ -53,6 +57,17 @@ export const routePreviews: Partial<Record<string, BundledAsset>> = {
 
 /** Bundled 480px photo per stop id. */
 export const stopPreviews: Partial<Record<string, BundledAsset>> = {
+  "lang-khai-dinh.cong-lang": require("@/assets/images/preview/lang-khai-dinh/cong-lang.jpg"),
+  "lang-khai-dinh.bi-dinh": require("@/assets/images/preview/lang-khai-dinh/bi-dinh.jpg"),
+  "lang-khai-dinh.cung-thien-dinh": require("@/assets/images/preview/lang-khai-dinh/cung-thien-dinh.jpg"),
+  "lang-gia-long.san-chau": require("@/assets/images/preview/lang-gia-long/san-chau.jpg"),
+  "lang-gia-long.buu-thanh": require("@/assets/images/preview/lang-gia-long/buu-thanh.jpg"),
+  "lang-gia-long.dien-minh-thanh": require("@/assets/images/preview/lang-gia-long/dien-minh-thanh.jpg"),
+  "lang-gia-long.bi-dinh": require("@/assets/images/preview/lang-gia-long/bi-dinh.jpg"),
+  "cung-an-dinh.cong-chinh": require("@/assets/images/preview/cung-an-dinh/cong-chinh.jpg"),
+  "cung-an-dinh.lau-khai-tuong": require("@/assets/images/preview/cung-an-dinh/lau-khai-tuong.jpg"),
+  "duong-no.dinh-lang": require("@/assets/images/preview/duong-no/dinh-lang.jpg"),
+  "duong-no.nha-luu-niem": require("@/assets/images/preview/duong-no/nha-luu-niem.jpg"),
 
   "dai-noi-hue.ngo-mon": require("@/assets/images/preview/dai-noi-hue/ngo-mon.jpg"),
   "dai-noi-hue.cau-trung-dao": require("@/assets/images/preview/dai-noi-hue/cau-trung-dao.jpg"),
@@ -104,6 +119,6 @@ export function getStopPhoto(stopId: string): AssetSource | undefined {
 /** Prefer downloaded Vietnamese readings, then stream. English uses device speech. */
 export function getStopAudio(stopId: string, lang: "vi" | "en"): AssetSource | undefined {
   const { routeId, slug } = split(stopId);
-  if (lang !== "vi" || getCollection(stopId)) return undefined;
+  if (lang !== "vi" || getCollection(stopId) || getRoute(routeId)?.bundledOnly) return undefined;
   return localUri(routeId, rel.audio(slug, lang));
 }

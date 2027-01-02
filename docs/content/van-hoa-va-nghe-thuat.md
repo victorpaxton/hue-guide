@@ -1,5 +1,7 @@
 # Văn hóa và Nghệ thuật · Năm chuyện để nghe ở nhà
 
+> Hồ sơ biên tập cũ, không còn dùng làm lời đọc. Xem [bản trích nguồn và bản dịch đang dùng](trich-doan.md).
+
 Bản thảo cho học sinh THCS. Mỗi bài nghe độc lập, không cần GPS, hình ảnh hay đoạn nhạc minh họa. Chỉ đọc phần tiếng Việt hoặc tiếng Anh. Không có lời thoại nào được gán cho nghệ nhân.
 
 ## 1. Ca Huế · Tiếng gõ dưới bàn chân
@@ -138,3 +140,5 @@ The hopes behind the celebration reach beyond the festival itself, to the days w
 - Với áo dài, xin phép người may và người mặc trước khi phỏng vấn. Chỉ thêm lời kể đã được đồng ý sử dụng.
 - Với lễ hội, kiểm tra tên gọi tại địa phương, ngày tổ chức và quyền ghi hình. Không biến mô tả trong địa chí thành chỉ dẫn GPS.
 - Thử nghe không hình với học sinh. Năm câu hỏi trên chỉ để thử độ rõ của lời kể, chưa phải ngân hàng câu hỏi nhận dấu. Không thay đổi lời thu, câu hỏi hay tiến độ của các tuyến cũ.
+
+Lời dẫn và nguồn bổ sung: [21: Trống lung tung và con ve ve](hue-bon-hanh-trinh.md).

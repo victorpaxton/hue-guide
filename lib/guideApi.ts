@@ -1,4 +1,5 @@
 import type { Lang } from "../types/heritage";
+import { accountHeaders } from "./accountApi";
 import type { GuideResult, GuideTurn } from "./assistant";
 import type { DiscussionResult, DiscussionTurn, ReplyResult } from "./discussion";
 
@@ -25,7 +26,7 @@ export async function requestGuide(body: Ask | Open | Reply): Promise<GuideResul
   try {
     const response = await fetch(`${base}/api/guide`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...accountHeaders() },
       body: JSON.stringify(body),
       signal: controller.signal,
     });

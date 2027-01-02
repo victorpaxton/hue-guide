@@ -1,5 +1,7 @@
 # Làng nghề truyền thống · Bảy chuyện từ đôi bàn tay
 
+> Hồ sơ biên tập cũ, không còn dùng làm lời đọc. Xem [bản trích nguồn và bản dịch đang dùng](trich-doan.md).
+
 Bản thảo nghe thử cho học sinh THCS. Mỗi bài có thể nghe riêng, không cần ảnh, hiện vật hay GPS. Chỉ thu phần kể của một ngôn ngữ mỗi lần. Những tình huống tưởng tượng không phải lời kể của nghệ nhân.
 
 ## 1. Hương Thủy Xuân · Hai lần ra nắng

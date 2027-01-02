@@ -1,6 +1,9 @@
 import type { Source } from "../../types/heritage";
 
 export const sources = {
+  B: { title: "Bánh Huế ngày tết", publisher: "Cổng thông tin điện tử thành phố Huế", url: "https://hue.gov.vn/Du-khach/Thong-tin-du-khach/Kham-pha-Hue/tb/Banh-Hue-ngay-tet-566876" },
+  S: { title: "Tôm chua Huế", publisher: "Dư địa chí thành phố Huế", url: "https://hue.gov.vn/Du-dia-chi/tb/Tom-chua-Hue-127032" },
+  H: { title: "“Mệ Chiều” bán trống lung tung – lời kể của Trương Thị Hường", publisher: "Sở Văn hóa, Thể thao và Du lịch thành phố Huế", url: "https://visithue.vn/%E2%80%9C-Me-Chieu-%E2%80%9D-ban-trong-lung-tung.html/?pid=MjA3MTV8Y3NkbGRs0" },
   aoDai: {
     title: "Quyết định 2320/QĐ-BVHTTDL – Tri thức may, mặc áo dài Huế",
     publisher: "Bộ Văn hóa, Thể thao và Du lịch",

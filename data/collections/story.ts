@@ -1,4 +1,4 @@
-import type { GuideStory, Localized, QuizQuestion, Source } from "../../types/heritage";
+import type { GuideStory, Localized, QuizQuestion, Route, Source, Stop } from "../../types/heritage";
 import { buildStory, cited, pair } from "../story";
 
 interface CheckPair {
@@ -16,6 +16,20 @@ interface StoryDraft {
   summary: Localized;
   paragraphs: [Localized, Source, ...Source[]][];
   checks: [CheckPair, CheckPair, CheckPair];
+}
+
+type WalkDraft = StoryDraft & Pick<Stop, "coords" | "triggerRadiusM">;
+
+/** A mapped draft shares its narration and check format with standalone stories. */
+export function walk(id: string, name: Localized, drafts: WalkDraft[]): Route {
+  const stories = collection(id, name, drafts);
+  return {
+    id, name, bundledOnly: true,
+    stops: stories.stops.map((story, index) => {
+      const { coords, triggerRadiusM } = drafts[index];
+      return { ...story, coords, triggerRadiusM, coordsVerified: false };
+    }),
+  };
 }
 
 const categories = ["history", "place", "meaning"] as const;

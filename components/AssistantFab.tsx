@@ -66,7 +66,7 @@ export function AssistantFab() {
       >
         <MaterialCommunityIcons
           name="robot-happy-outline"
-          size={26}
+          size={21}
           color={colors.neutral.onDark}
         />
       </PressableScale>

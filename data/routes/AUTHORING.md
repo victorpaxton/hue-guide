@@ -6,7 +6,7 @@ Use [the shared types](../../types/heritage.ts) as the schema. For a working exa
 
 For a topic that does not require a visit, use the existing examples in `data/collections/` instead of adding a walk or inventing coordinates. Keep the collection ID and story slug stable. Put exact publications in `sources.ts` and the reviewed allowlist in `scripts/source-policy.ts`. Each paragraph pairs the two spoken languages and lists its sources. The paragraph provides the evidence excerpt. The shared explanation for each pair also supplies one cited fact. Each of three check pairs has two distinct prompts with one-based evidence paragraph numbers. The first choice answers the first prompt; the second answers the second. The other choices must be wrong for both. Check every pairing in both languages and run the same quiz and assistant tests as for walks.
 
-The home cards and passport use symbols from `constants/storyIcons.ts` and the stories use device speech in both languages. Do not add these collections to the route media manifest. Keep editorial drafts in `docs/content/` in sync when changing narration.
+The home cards and passport use symbols from `constants/storyIcons.ts` and the stories use device speech in both languages. Do not add these collections to the route media manifest. Keep editorial drafts in `docs/content/` in sync when changing narration. For the [source readings](../../docs/content/trich-doan.md), use complete Vietnamese paragraphs or document entries without rewriting them. Pair each with its English translation and exact publication, and update the index. Keep editorial commentary out of these spoken excerpts.
 
 ## 1. Prepare the content
 
@@ -77,6 +77,8 @@ Capture latitude and longitude on site where the visitor will stand, with six de
 Use 35 m as a starting trigger radius. Aim to keep each pair of stops farther apart than the sum of their radii. Where paths double back or circles overlap, inspect the arrival sequence in `npm run simulate` and test on site. A passing simulation does not certify GPS accuracy.
 
 ## 4. Register and publish
+
+For walks with bundled photos or illustrations and device speech use `walk` in `data/collections/story.ts`. It accepts the same bilingual paragraph and check pairs as `collection`, plus the coordinates and radius of each stop. The helper marks map estimates unverified and sets `bundledOnly: true`. Register and credit the bundled previews as in step 2. No full-size media, recording, remote manifest or panorama is required in this mode. Only switch a walk to downloadable media after preparing the whole pack, including every Vietnamese recording. Check the simulated coverage expectations when adding panoramas. Do not change other walks’ availability when adding media.
 
 1. Create the stop and route modules in `data/routes/`. Register the route in `index.ts`. Update route expectations in `scripts/test-quiz.ts` and destination counts in the README.
 2. Put full photos in `assets/images/routes/<routeId>.jpg` and `assets/images/stops/<routeId>/<stopSlug>.jpg`. Place matching previews in `assets/images/preview/routes/` and `assets/images/preview/<routeId>/`. Register static imports in `routePreviews` and `stopPreviews` in `constants/images.ts`. Use the full stop ID for stop previews. Record author, origin, licence and edits in [photo credits](../../assets/images/stops/ATTRIBUTION.md).

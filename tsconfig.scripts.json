@@ -24,5 +24,5 @@
     // this file's directory without one.
     "paths": { "@/*": ["./*"] }
   },
-  "include": ["scripts/generate-quiz.ts", "scripts/test-quiz.ts", "scripts/test-assistant.ts", "scripts/simulate-walk.ts", "scripts/export-stories.ts", "scripts/export-earth.ts", "scripts/build-asset-manifest.ts", "scripts/upload-cloudinary.ts", "lib/arrival.ts", "lib/geo.ts", "data/**/*.ts", "types/heritage.ts"]
+  "include": ["scripts/moderate.ts", "scripts/generate-quiz.ts", "scripts/test-quiz.ts", "scripts/test-assistant.ts", "scripts/simulate-walk.ts", "scripts/export-stories.ts", "scripts/export-earth.ts", "scripts/build-asset-manifest.ts", "scripts/upload-cloudinary.ts", "lib/arrival.ts", "lib/geo.ts", "data/**/*.ts", "types/heritage.ts"]
 }

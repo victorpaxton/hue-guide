@@ -18,6 +18,7 @@ interface StopCardProps {
   isNearest: boolean;
   isListened: boolean;
   isStamped: boolean;
+  guest: boolean;
   /** Position in the list, used to stagger the entrance. */
   index?: number;
   onPress: () => void;
@@ -32,6 +33,7 @@ export function StopCard({
   isNearest,
   isListened,
   isStamped,
+  guest,
   index = 0,
   onPress,
   onImHere,
@@ -70,7 +72,7 @@ export function StopCard({
             ]}
           >
             {isStamped ? (
-              <Ionicons name="ribbon" size={13} color={colors.neutral.onDark} />
+              <Ionicons name="ribbon" size={12} color={colors.neutral.onDark} />
             ) : (
               <Text
                 style={[styles.orderText, isNearest && styles.orderTextOnDark]}
@@ -104,7 +106,7 @@ export function StopCard({
               <>
                 <Ionicons
                   name="navigate-outline"
-                  size={13}
+                  size={12}
                   color={colors.neutral.textSecondary}
                 />
                 <Text className="caption">{formatDistance(distanceM)}</Text>
@@ -115,7 +117,7 @@ export function StopCard({
 
         {isStamped ? (
           <View style={styles.doneRow}>
-            <Ionicons name="checkmark-circle" size={15} color={colors.primary.gold} />
+            <Ionicons name="checkmark-circle" size={13} color={colors.primary.gold} />
             <Text style={styles.doneText}>{s("stampEarned", lang)}</Text>
           </View>
         ) : stampReady ? (
@@ -126,9 +128,9 @@ export function StopCard({
             style={[styles.action, styles.actionPrimary]}
           >
             <Text style={[styles.actionText, styles.actionTextPrimary]}>
-              {s("startCheck", lang)}
+              {s(guest ? "practice" : "startCheck", lang)}
             </Text>
-            <Ionicons name="arrow-forward" size={13} color={colors.neutral.onDark} />
+            <Ionicons name="arrow-forward" size={12} color={colors.neutral.onDark} />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity

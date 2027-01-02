@@ -13,7 +13,9 @@ import {
 import { getStopAudio } from "@/constants/images";
 import { useSpeechNarration } from "@/hooks/useSpeechNarration";
 import { getRouteOfStop, getStop, t } from "@/lib/content";
+import { useAccount } from "@/store/accountStore";
 import { useAppStore } from "@/store/appStore";
+import { record } from "@/store/learning";
 
 /** Fraction of the story that counts as "listened" and unlocks the story check. */
 const LISTENED_THRESHOLD = 0.9;
@@ -54,8 +56,13 @@ const NarrationContext = createContext<Narration | null>(null);
  * sitting in a pocket with the screen off.
  */
 export function NarrationProvider({ children }: { children: ReactNode }) {
+  const id = useAccount((state) => state.member?.id);
+  return <Player key={id ?? "signed-out"}>{children}</Player>;
+}
+
+function Player({ children }: { children: ReactNode }) {
   const lang = useAppStore((state) => state.lang);
-  const markListened = useAppStore((state) => state.markListened);
+  const playback = useRef<{ id: string; story: string; start: number } | undefined>(undefined);
 
   const [activeStopId, setActiveStopId] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
@@ -65,7 +72,7 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
   // The lock screen names the destination as the "artist", so it has to be
   // looked up from the stop rather than assumed to be the app's only route.
   const routeOfStop = activeStopId ? getRouteOfStop(activeStopId) : undefined;
-  const recording = stop ? getStopAudio(stop.id, lang) ?? null : null;
+  const recording = stop ? (getStopAudio(stop.id, lang) ?? null) : null;
   const source: NarrationSource = recording ? "recording" : "speech";
 
   const player = useAudioPlayer(recording);
@@ -115,17 +122,26 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
   // The status hook can still hold the previous player's last event when
   // changing stops. Never transfer its progress or completion to the next one.
   const current = status.id === player.id;
-  const duration = current ? status.duration ?? 0 : 0;
+  const duration = current ? (status.duration ?? 0) : 0;
   const position = status.currentTime ?? 0;
-  const progress =
-    source === "recording" ? (duration > 0 ? position / duration : 0) : speech.progress;
+  const progress = source === "recording" ? (duration > 0 ? position / duration : 0) : speech.progress;
 
   const playing = source === "recording" ? current && status.playing : speech.speaking;
   const finished = source === "recording" ? current && status.didJustFinish : speech.progress === 1;
 
   useEffect(() => {
-    if (activeStopId && progress >= LISTENED_THRESHOLD) markListened(activeStopId);
-  }, [activeStopId, progress, markListened]);
+    const run = playback.current;
+    if (run && run.story === activeStopId && progress >= LISTENED_THRESHOLD) {
+      playback.current = undefined;
+      record({
+        kind: "listen",
+        story: run.story,
+        id: run.id,
+        progress: Math.min(progress, 1),
+        elapsed: (Date.now() - run.start) / 1000,
+      });
+    }
+  }, [activeStopId, progress]);
 
   // The story has been heard to start, so the gap is over. Progress counts as
   // well as `playing`: a story paused a second after it began has plainly
@@ -139,6 +155,14 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
 
   const playStop = useCallback(
     (stopId: string, restart = false) => {
+      const member = useAccount.getState().member;
+      if (member && member.expires <= Date.now()) return;
+      if (activeStopId !== stopId || restart || !playback.current) {
+        const id = crypto.randomUUID();
+        const heard = useAppStore.getState().listenedStopIds.includes(stopId);
+        playback.current = heard ? undefined : { id, story: stopId, start: Date.now() };
+        record({ kind: heard ? "open" : "start", id, story: stopId });
+      }
       setStarting(true);
 
       // Already loaded, so the source effect will not re-run — resume directly.
@@ -160,7 +184,7 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
       autoPlay.current = true;
       setActiveStopId(stopId);
     },
-    [activeStopId, recording, player, speech, stop, lang]
+    [activeStopId, recording, player, speech, stop, lang],
   );
 
   const toggle = useCallback(
@@ -176,12 +200,12 @@ export function NarrationProvider({ children }: { children: ReactNode }) {
       }
       playStop(stopId);
     },
-    [activeStopId, playing, recording, player, speech, playStop]
+    [activeStopId, playing, recording, player, speech, playStop],
   );
 
   const value = useMemo<Narration>(
     () => ({ activeStopId, source, playing, starting, progress, finished, playStop, toggle }),
-    [activeStopId, source, playing, starting, progress, finished, playStop, toggle]
+    [activeStopId, source, playing, starting, progress, finished, playStop, toggle],
   );
 
   return <NarrationContext.Provider value={value}>{children}</NarrationContext.Provider>;

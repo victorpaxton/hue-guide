@@ -139,6 +139,8 @@ export interface Stop extends GuideStory {
 }
 
 export interface Route {
+  /** Bundled stills and device speech; no remote asset pack. Web panoramas are separate. */
+  bundledOnly?: boolean;
   id: string;
   name: Localized;
   stops: Stop[];

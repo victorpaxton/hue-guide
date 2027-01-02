@@ -3,6 +3,7 @@ import { getStop } from "../../lib/content";
 import type { DiscussionTurn } from "../../lib/discussion";
 import { answer } from "../../server/assistant";
 import { discuss } from "../../server/discussion";
+import { authenticate, failure } from "../../server/session";
 
 // Netlify enforces this at the edge, across function instances.
 export const config = {
@@ -36,6 +37,15 @@ function isDiscussionTurn(turn: unknown): turn is DiscussionTurn {
 }
 
 export default async function guide(request: Request): Promise<Response> {
+  try {
+    await authenticate(request);
+    return handleGuide(request);
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+export async function handleGuide(request: Request): Promise<Response> {
   if (request.method !== "POST") return json({ ok: false }, 405);
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return json({ ok: false }, 415);

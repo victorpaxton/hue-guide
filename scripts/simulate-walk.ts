@@ -37,7 +37,17 @@ assert.equal(panoramaUrl("unknown.stop"), undefined);
 const mappedViews = new Set<string>();
 for (const route of routes) {
   const urls = route.stops.map(stop => panoramaUrl(stop.id)).filter(url => url !== undefined);
-  assert.ok(urls.length > 0, route.id);
+  const bundledCoverage: Record<string, number> = {
+    "lang-khai-dinh": 3, "lang-gia-long": 3, "cung-an-dinh": 2, "duong-no": 2,
+  };
+  assert.equal(!!route.bundledOnly, route.id in bundledCoverage, route.id);
+  if (route.bundledOnly) assert.equal(urls.length, bundledCoverage[route.id], route.id);
+  else assert.ok(urls.length > 0, route.id);
+  for (const stop of route.stops) {
+    if (stop.id === "lang-gia-long.buu-thanh") {
+      assert.deepEqual(tourScene(route.stops, stop.id, true), { stop, url: undefined });
+    }
+  }
   for (const url of urls) {
     assert.ok(url.startsWith("https://www.google.com/maps/embed?pb="));
     const panorama = url.match(/!1s([^!]+)/)?.[1];

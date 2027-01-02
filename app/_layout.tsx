@@ -11,16 +11,20 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { AccountGate } from "@/components/AccountGate";
 import { NarrationProvider } from "@/components/NarrationProvider";
 import { s } from "@/constants/strings";
 import { colors, fontFamily } from "@/constants/theme";
 import { routes } from "@/lib/content";
+import { bootAccount, useAccount } from "@/store/accountStore";
 import { useAppStore } from "@/store/appStore";
 import { useAssetStore } from "@/store/assetStore";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  useEffect(bootAccount, []);
+  const member = useAccount((state) => state.member);
   const lang = useAppStore((state) => state.lang);
   const hydrateAll = useAssetStore((state) => state.hydrateAll);
 
@@ -55,7 +59,17 @@ export default function RootLayout() {
   return (
     <NarrationProvider>
       <Stack
+        screenLayout={({ route, children }) =>
+          route.name === "index" || route.name === "landing" ? (
+            <>{children}</>
+          ) : (
+            <AccountGate allowGuest={["(tabs)", "tour", "stop/[id]", "check/[id]"].includes(route.name)}>
+              {children}
+            </AccountGate>
+          )
+        }
         screenOptions={{
+          headerShown: !!member,
           headerStyle: { backgroundColor: colors.neutral.background },
           headerTintColor: colors.primary.indigo,
           headerShadowVisible: false,
@@ -88,10 +102,11 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         {/* The stop screen carries its own title; the rest would otherwise
             present a blank header bar. */}
-        <Stack.Screen name="stop/[id]" options={{ title: "" }} />
-        <Stack.Screen name="check/[id]" options={{ title: s("checkTitle", lang) }} />
+        <Stack.Screen name="stop/[id]" options={{ headerShown: true, title: "" }} />
+        <Stack.Screen name="check/[id]" options={{ headerShown: true, title: s("checkTitle", lang) }} />
         <Stack.Screen name="discussion/[id]" options={{ title: s("discussionTitle", lang) }} />
-        <Stack.Screen name="photo/[id]" options={{ title: s("takePhoto", lang) }} />
+        <Stack.Screen name="gallery/[id]" options={{ title: s("throughEyes", lang) }} />
+        <Stack.Screen name="photo/[id]" options={{ title: s("addSouvenir", lang) }} />
         <Stack.Screen name="settings" options={{ title: s("settingsTitle", lang) }} />
         <Stack.Screen name="assistant" options={{ title: s("assistantTitle", lang) }} />
       </Stack>
