@@ -6,6 +6,7 @@ import { distanceM } from "@/lib/geo";
 import { RealLocationProvider } from "@/lib/location/realLocation";
 import { SofaLocationProvider } from "@/lib/location/sofaLocation";
 import type { Fix, LocationMode, LocationProvider } from "@/lib/location/types";
+import { record } from "@/store/learning";
 import type { Stop } from "@/types/heritage";
 
 export type { Proximity } from "@/lib/arrival";
@@ -111,8 +112,11 @@ export function useProximity(
   useEffect(() => {
     const { arrived, nowInside } = decideArrival(proximities, insideIds.current);
     insideIds.current = nowInside;
-    if (arrived) onArriveRef.current?.(arrived);
-  }, [proximities]);
+    if (arrived) {
+      record({id:crypto.randomUUID(),story:arrived.id,kind:mode==="real"?"arrival":"simulation"});
+      onArriveRef.current?.(arrived);
+    }
+  }, [proximities,mode]);
 
   const withSofa = useCallback((act: (provider: SofaLocationProvider) => void) => {
     const provider = providerRef.current;

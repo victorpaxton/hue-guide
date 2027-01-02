@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <circle cx="120" cy="120" r="119" fill="#FDFCF7" stroke="#E6DCC9" stroke-width="2"/>
+  <g stroke="#285D60" stroke-width="1.5">
+    <circle cx="120" cy="120" r="114"/>
+    <circle cx="120" cy="120" r="111" stroke-width="2"/>
+    <circle cx="120" cy="120" r="96"/>
+    <circle cx="120" cy="120" r="93" stroke-width="2.5"/>
+    <defs>
+      <g id="sprig" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M120 21q-7-5 0-10 7 5 0 10Zm-1 0q-9 1-10-7 8 0 10 7Zm2 0q9 1 10-7-8 0-10 7Z" fill="#A9D3D1"/>
+        <path d="M109 21q-5-5-9-4m31 4q5-5 9-4"/>
+        <circle cx="100" cy="17" r="1.6" fill="#285D60"/>
+        <circle cx="140" cy="17" r="1.6" fill="#285D60"/>
+      </g>
+    </defs>
+    <use xlink:href="#sprig" transform="rotate(0 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(22.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(45 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(67.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(90 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(112.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(135 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(157.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(180 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(202.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(225 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(247.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(270 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(292.5 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(315 120 120)"/>
+    <use xlink:href="#sprig" transform="rotate(337.5 120 120)"/>
+  </g>
+</svg>

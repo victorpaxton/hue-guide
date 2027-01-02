@@ -28,7 +28,7 @@ export function PrimaryButton({
 
   const inner = (
     <View style={styles.row}>
-      {icon ? <Ionicons name={icon} size={17} color={tint} /> : null}
+      {icon ? <Ionicons name={icon} size={14} color={tint} /> : null}
       <Text style={[styles.label, { color: tint }]}>{label}</Text>
     </View>
   );

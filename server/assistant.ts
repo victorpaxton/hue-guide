@@ -1,5 +1,5 @@
 import { s } from "../constants/strings";
-import { routes } from "../data/routes";
+import { guideGroups } from "../lib/content";
 import type { GuideTurn } from "../lib/assistant";
 import type { Lang } from "../types/heritage";
 import { complete } from "./gemini";
@@ -8,7 +8,7 @@ import { complete } from "./gemini";
 // paragraph intact so an interpretation or legend retains its qualification.
 function guideIndex(lang: Lang) {
   const passages: string[] = [];
-  const catalog = routes.flatMap((route) => route.stops.map((stop) => {
+  const catalog = guideGroups.flatMap((route) => route.stops.map((stop) => {
     const title = `${route.name[lang]} · ${stop.name[lang]}`;
     const entries = [
       stop.summary[lang],

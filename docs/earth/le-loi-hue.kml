@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hue Guide · Đường Lê Lợi, Huế / Le Loi Street, Hue</name>
+    <Placemark>
+      <name>1. Cầu Trường Tiền</name>
+      <description>&lt;b&gt;Trường Tiền Bridge&lt;/b&gt;&lt;p&gt;Lần theo dấu bến đò cũ trong thơ và địa chí triều Nguyễn.&lt;/p&gt;&lt;p&gt;Trace the old ferry landing through poetry and Nguyễn geography.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/le-loi-hue.cau-truong-tien"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.588858</longitude><latitude>16.468896</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.588858,16.468896,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>2. Khách sạn Saigon Morin</name>
+      <description>&lt;b&gt;Saigon Morin Hotel&lt;/b&gt;&lt;p&gt;Một địa chỉ từng đón cả khán giả xem phim, độc giả và người làm việc ở đại học.&lt;/p&gt;&lt;p&gt;One address for filmgoers, readers and university staff.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/le-loi-hue.saigon-morin"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5903</longitude><latitude>16.466576</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5903,16.466576,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>3. Trung tâm Nghệ thuật Điềm Phùng Thị</name>
+      <description>&lt;b&gt;Điềm Phùng Thị Art Centre&lt;/b&gt;&lt;p&gt;Thử nhìn dáng người qua những khối đất nung trong bài viết của Phan Thanh Bình.&lt;/p&gt;&lt;p&gt;Look for a human gesture in clay through Phan Thanh Bình’s reading of the sculptures.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/le-loi-hue.diem-phung-thi"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.58956</longitude><latitude>16.466972</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.58956,16.466972,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>4. Trường THPT Hai Bà Trưng</name>
+      <description>&lt;b&gt;Hai Bà Trưng High School&lt;/b&gt;&lt;p&gt;Tờ biểu văn đặt đá và câu chuyện trường nữ học Đồng Khánh.&lt;/p&gt;&lt;p&gt;A foundation document and the story of Đồng Khánh girls’ school.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/le-loi-hue.hai-ba-trung"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.58429</longitude><latitude>16.461867</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.58429,16.461867,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>5. Bia Quốc Học</name>
+      <description>&lt;b&gt;Quốc Học Memorial&lt;/b&gt;&lt;p&gt;Một bức bình phong bên sông và câu chuyện về những cái tên từng được ghi trên hai mặt.&lt;/p&gt;&lt;p&gt;A riverside screen wall and the names once inscribed on its two faces.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/le-loi-hue.bia-quoc-hoc"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.582534</longitude><latitude>16.460945</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.582534,16.460945,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>6. Trường Quốc Học Huế</name>
+      <description>&lt;b&gt;Quốc Học High School&lt;/b&gt;&lt;p&gt;Từ hai văn bản lập trường đến câu chuyện một học sinh niên khóa 1908–1909.&lt;/p&gt;&lt;p&gt;From two founding documents to a pupil of the 1908–1909 school year.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/le-loi-hue.quoc-hoc"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.58207</longitude><latitude>16.45998</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.58207,16.45998,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Thứ tự tham quan / Stop sequence</name>
+      <description>Sơ đồ minh họa, không dùng để chỉ đường. / Illustrative only, not for navigation.</description>
+      <Style><LineStyle><color>ff2d349d</color><width>4</width></LineStyle></Style>
+      <LineString><tessellate>1</tessellate><coordinates>107.588858,16.468896,0 107.5903,16.466576,0 107.58956,16.466972,0 107.58429,16.461867,0 107.582534,16.460945,0 107.58207,16.45998,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

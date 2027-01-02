@@ -4,6 +4,15 @@
 
 @import "nativewind/theme";
 
+@media screen {
+  #passport-sign-in input:focus {
+    outline: none;
+    border-bottom-color: var(--color-indigo);
+    box-shadow: inset 0 -1px var(--color-indigo);
+    caret-color: var(--color-indigo);
+  }
+}
+
 @theme {
   /* ==============================
      PRIMARY COLORS

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hue Guide · Lăng Vua Minh Mạng, Huế / Tomb of Minh Mang, Hue</name>
+    <Placemark>
+      <name>1. Đại Hồng Môn</name>
+      <description>&lt;b&gt;Đại Hồng Gate&lt;/b&gt;&lt;p&gt;Vì sao cổng chính của Hiếu Lăng lại đóng?&lt;/p&gt;&lt;p&gt;Why is the main gate of Hiếu Lăng closed?&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-minh-mang.dai-hong-mon"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.57072</longitude><latitude>16.38746</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.57072,16.38746,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>2. Bi Đình và sân Bái Đình</name>
+      <description>&lt;b&gt;Stele Pavilion and Ceremonial Court&lt;/b&gt;&lt;p&gt;Từ hai hàng tượng đá đến lời người con viết về vua cha.&lt;/p&gt;&lt;p&gt;From two rows of stone figures to a son’s account of his father.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-minh-mang.bi-dinh"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.57024</longitude><latitude>16.38753</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.57024,16.38753,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>3. Hiển Đức Môn và điện Sùng Ân</name>
+      <description>&lt;b&gt;Hiển Đức Gate and Sùng Ân Hall&lt;/b&gt;&lt;p&gt;Hai cổng, một ngôi điện và những cặp nhà đối xứng quanh sân.&lt;/p&gt;&lt;p&gt;Two gates frame a hall and pairs of buildings around its courtyards.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-minh-mang.hien-duc-mon"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5695</longitude><latitude>16.38761</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5695,16.38761,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>4. Minh Lâu</name>
+      <description>&lt;b&gt;Minh Lâu Pavilion&lt;/b&gt;&lt;p&gt;Nhìn Minh Lâu từ ba cây cầu và tìm hai trụ biểu phía sau.&lt;/p&gt;&lt;p&gt;View Minh Lâu from the three bridges and find the pillars behind it.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-minh-mang.minh-lau"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56828</longitude><latitude>16.38773</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56828,16.38773,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>5. Cầu Thông Minh Chính Trực và hồ Tân Nguyệt</name>
+      <description>&lt;b&gt;Thông Minh Chính Trực Bridge and Tân Nguyệt Lake&lt;/b&gt;&lt;p&gt;Một cây cầu thẳng giữa đường cong của hồ Tân Nguyệt.&lt;/p&gt;&lt;p&gt;A straight bridge across the curve of Tân Nguyệt Lake.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-minh-mang.cau-thong-minh-chinh-truc"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56766</longitude><latitude>16.38781</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56766,16.38781,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>6. Bửu Thành</name>
+      <description>&lt;b&gt;Bửu Thành Enclosure&lt;/b&gt;&lt;p&gt;Vòng tường tròn khép lại hành trình từ Đại Hồng Môn.&lt;/p&gt;&lt;p&gt;The circular enclosure at the end of the walk from Đại Hồng Gate.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-minh-mang.buu-thanh"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5668</longitude><latitude>16.38793</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5668,16.38793,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Thứ tự tham quan / Stop sequence</name>
+      <description>Sơ đồ minh họa, không dùng để chỉ đường. / Illustrative only, not for navigation.</description>
+      <Style><LineStyle><color>ff2d349d</color><width>4</width></LineStyle></Style>
+      <LineString><tessellate>1</tessellate><coordinates>107.57072,16.38746,0 107.57024,16.38753,0 107.5695,16.38761,0 107.56828,16.38773,0 107.56766,16.38781,0 107.5668,16.38793,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

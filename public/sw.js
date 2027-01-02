@@ -1,4 +1,4 @@
-const SHELL_CACHE = "shell-v2";
+const SHELL_CACHE = "shell-v3";
 const PRECACHE = [
   "/",
   "/manifest.json",
@@ -40,7 +40,8 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   // Leave cross-origin traffic (Cloudinary, map tiles, Gemini) to the network.
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/") ||
+      url.searchParams.has("neon_auth_session_verifier")) return;
 
   // Page loads: network first, fall back to the cached page, then the home page.
   if (request.mode === "navigate") {

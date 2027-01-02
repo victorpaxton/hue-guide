@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 8,
     left: 10,
-    maxWidth: "80%",
+    maxWidth: "66%",
     backgroundColor: colors.neutral.card,
     paddingHorizontal: 10,
     paddingVertical: 4,

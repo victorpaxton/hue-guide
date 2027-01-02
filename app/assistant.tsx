@@ -103,7 +103,9 @@ export default function AssistantScreen() {
     setError(null);
     setPending(true);
 
+    const sent = useAssistantStore.getState().turns;
     const result = await askAssistant(lang, next, stop?.id);
+    if (sent !== useAssistantStore.getState().turns) return;
     setPending(false);
 
     if (result.ok) setTurns([...next, { role: "assistant", text: result.text }]);
@@ -140,7 +142,7 @@ export default function AssistantScreen() {
           <View style={styles.avatar}>
             <MaterialCommunityIcons
               name="robot-outline"
-              size={19}
+              size={16}
               color={colors.primary.indigo}
             />
           </View>
@@ -160,7 +162,7 @@ export default function AssistantScreen() {
             >
               <Ionicons
                 name="trash-outline"
-                size={17}
+                size={14}
                 color={colors.neutral.textSecondary}
               />
             </TouchableOpacity>
@@ -169,7 +171,7 @@ export default function AssistantScreen() {
 
         {keyMissing && (
           <View style={styles.notice}>
-            <Ionicons name="key-outline" size={15} color={colors.neutral.textSecondary} />
+            <Ionicons name="key-outline" size={13} color={colors.neutral.textSecondary} />
             <Text className="caption flex-1">{s("assistantNoKey", lang)}</Text>
           </View>
         )}
@@ -179,7 +181,7 @@ export default function AssistantScreen() {
             <View style={styles.notice}>
               <Ionicons
                 name="information-circle-outline"
-                size={15}
+                size={13}
                 color={colors.primary.indigo}
               />
               <Text className="caption flex-1">{s("assistantIntro", lang)}</Text>
@@ -193,7 +195,7 @@ export default function AssistantScreen() {
                 style={styles.chip}
               >
                 <Text className="body-sm flex-1">{t(question, lang)}</Text>
-                <Ionicons name="arrow-forward" size={14} color={colors.primary.indigo} />
+                <Ionicons name="arrow-forward" size={12} color={colors.primary.indigo} />
               </TouchableOpacity>
             ))}
           </View>
@@ -234,7 +236,7 @@ export default function AssistantScreen() {
 
         {error && (
           <View style={styles.notice}>
-            <Ionicons name="cloud-offline-outline" size={15} color={colors.semantic.error} />
+            <Ionicons name="cloud-offline-outline" size={13} color={colors.semantic.error} />
             <Text className="caption flex-1">
               {s(error === "no-key" ? "assistantNoKey" : "assistantOffline", lang)}
             </Text>
@@ -269,7 +271,7 @@ export default function AssistantScreen() {
           accessibilityLabel={s("send", lang)}
           style={[styles.send, !canSend && styles.sendDisabled]}
         >
-          <Ionicons name="arrow-up" size={20} color={colors.neutral.onDark} />
+          <Ionicons name="arrow-up" size={16} color={colors.neutral.onDark} />
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>

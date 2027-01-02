@@ -1,12 +1,14 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Tabs, usePathname } from "expo-router";
 import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AssistantFab } from "@/components/AssistantFab";
 import { MiniPlayer } from "@/components/MiniPlayer";
+import { PassportIcon } from "@/components/PassportIcon";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, radius, shadow, tabBar } from "@/constants/theme";
+import { useAccount } from "@/store/accountStore";
 import { useAppStore } from "@/store/appStore";
 
 /**
@@ -23,6 +25,8 @@ import { useAppStore } from "@/store/appStore";
 export default function TabsLayout() {
   const lang = useAppStore((state) => state.lang);
   const insets = useSafeAreaInsets();
+  const member = useAccount(state => state.member);
+  const passport = usePathname() === "/passport";
 
 const barBottom = insets.bottom + tabBar.gap;
 const isWeb = Platform.OS === "web";
@@ -63,7 +67,7 @@ tabBarStyle: {
               <Ionicons
                 name={focused ? "footsteps" : "footsteps-outline"}
                 color={color}
-                size={21}
+                size={17}
               />
             ),
           }}
@@ -72,8 +76,9 @@ tabBarStyle: {
           name="passport"
           options={{
             title: s("passportTitle", lang),
-            tabBarIcon: ({ color, focused }) => (
-              <Ionicons name={focused ? "ribbon" : "ribbon-outline"} color={color} size={21} />
+            ...(!member && { tabBarStyle: { display: "none" as const } }),
+            tabBarIcon: ({ focused }) => (
+              <PassportIcon size={19} color={focused ? colors.primary.indigo : colors.neutral.textSecondary} />
             ),
           }}
         />
@@ -92,10 +97,12 @@ tabBarStyle: {
         ]}
         pointerEvents="box-none"
       >
-        <View style={styles.fabRow} pointerEvents="box-none">
-          <AssistantFab />
-        </View>
-        <MiniPlayer />
+        {!passport && (
+          <View style={styles.fabRow} pointerEvents="box-none">
+            <AssistantFab />
+          </View>
+        )}
+        {(!passport || member) && <MiniPlayer />}
       </View>
     </View>
   );

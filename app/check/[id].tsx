@@ -3,39 +3,57 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
+import Animated, { FadeInDown, Keyframe, useReducedMotion } from "react-native-reanimated";
 
+import { Community } from "@/components/Community";
 import { useNarration } from "@/components/NarrationProvider";
 import { NotFound } from "@/components/NotFound";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { QuizOption, type OptionState } from "@/components/QuizOption";
 import { s } from "@/constants/strings";
 import { colors, fontFamily, gradients, motion, radius, shadow } from "@/constants/theme";
-import { getStop, t } from "@/lib/content";
+import { getCollection, getStop, t } from "@/lib/content";
 import { drawAttempt } from "@/lib/storyCheck";
 import { canEarnStamp, useAppStore } from "@/store/appStore";
-import type { Stop } from "@/types/heritage";
+import { AccountGate } from "@/components/AccountGate";
+import { useAccount } from "@/store/accountStore";
+import { record } from "@/store/learning";
+import type { GuideStory } from "@/types/heritage";
+
+// A quick downward press leaves the seal at rest, like ink on paper.
+const stampPress = new Keyframe({
+  0: { opacity: 0, transform: [{ scale: 1.38 }, { rotate: "-8deg" }] },
+  60: { opacity: 1, transform: [{ scale: 0.94 }, { rotate: "-2deg" }] },
+  100: { opacity: 1, transform: [{ scale: 1 }, { rotate: "0deg" }] },
+}).duration(360);
 
 export default function StoryCheckScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, earn } = useLocalSearchParams<{ id: string; earn?: string }>();
   const stop = getStop(id);
   const unlocked = useAppStore((state) =>
     Boolean(state.stamps[id]) || canEarnStamp(state.listenedStopIds, state.locationMode, id)
   );
   if (!stop) return <NotFound what="stop" id={id} />;
+  if (earn === "1") return <AccountGate><Redirect href={`/stop/${stop.id}`} /></AccountGate>;
   if (!unlocked) return <Redirect href={`/stop/${stop.id}`} />;
   return <StoryCheck key={stop.id} stop={stop} />;
 }
 
 interface StoryCheckProps {
-  stop: Stop;
+  stop: GuideStory;
 }
 
 function StoryCheck({ stop }: StoryCheckProps) {
   const lang = useAppStore((state) => state.lang);
-  const earnStamp = useAppStore((state) => state.earnStamp);
-  const stamped = useAppStore((state) => Boolean(state.stamps[stop.id]));
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const fromTour = from === "tour" && router.canGoBack();
+  const standalone = Boolean(getCollection(stop.id));
+  const guest = useAccount(state => !state.member);
+  const syncError = useAppStore((state) => state.syncError);
+  const stamp = useAppStore((state) => state.stamps[stop.id]);
+  const stamped = Boolean(stamp);
   const narration = useNarration();
+  const reduced = useReducedMotion();
   const [attempt, setAttempt] = useState(() => drawAttempt(stop.quiz));
   const { questions } = attempt;
 
@@ -46,7 +64,7 @@ function StoryCheck({ stop }: StoryCheckProps) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<"passed" | "failed" | null>(null);
 
-  const settled = stamped ? "passed" : result;
+  const settled = result;
   const question = questions[index];
   const isLast = index === questions.length - 1;
   const correctCount = answers.filter((a, i) => a === questions[i].correctIndex).length;
@@ -71,8 +89,12 @@ function StoryCheck({ stop }: StoryCheckProps) {
       return;
     }
 
+    if (!guest) record({kind:"quiz",id:crypto.randomUUID(),story:stop.id,answers:questions.map((q,i)=>({
+      question:q.id,
+      // drawAttempt shuffles references; send original bank indices, never a score.
+      option:stop.quiz.find(original=>original.id===q.id)!.options.indexOf(q.options[committed[i]]),
+    }))});
     if (committed.every((a, i) => a === questions[i].correctIndex)) {
-      earnStamp(stop.id);
       setResult("passed");
     } else {
       setResult("failed");
@@ -100,7 +122,7 @@ function StoryCheck({ stop }: StoryCheckProps) {
             <View className="flex-row items-center gap-2">
               <Ionicons
                 name={right ? "checkmark-circle" : "close-circle"}
-                size={17}
+                size={14}
                 color={right ? colors.semantic.success : colors.semantic.error}
               />
               <Text
@@ -161,12 +183,8 @@ function StoryCheck({ stop }: StoryCheckProps) {
         showsVerticalScrollIndicator={false}
       >
         {passed ? (
-          // The one moment in the app that is purely a reward, so it is the one
-          // place the motion is allowed to overshoot.
           <Animated.View
-            entering={ZoomIn.springify()
-              .damping(motion.spring.pop.damping)
-              .stiffness(motion.spring.pop.stiffness)}
+            entering={reduced || result !== "passed" ? undefined : stampPress}
             style={shadow.raised}
           >
             <LinearGradient
@@ -175,18 +193,20 @@ function StoryCheck({ stop }: StoryCheckProps) {
               end={{ x: 1, y: 1 }}
               style={styles.medal}
             >
-              <Ionicons name="ribbon" size={54} color={colors.neutral.onDark} />
+              <Ionicons name={guest ? "checkmark" : "ribbon"} size={44} color={colors.neutral.onDark} />
             </LinearGradient>
           </Animated.View>
         ) : (
           <View style={[styles.medalEmpty, shadow.card]}>
-            <Ionicons name="ribbon-outline" size={50} color={colors.neutral.textSecondary} />
+            <Ionicons name="ribbon-outline" size={40} color={colors.neutral.textSecondary} />
           </View>
         )}
 
         <Animated.View entering={FadeInDown.delay(140).duration(motion.duration.base)}>
           <Text className="h1 text-center mt-6">
-            {s(passed ? "checkPassed" : "checkFailed", lang)}
+            {s(guest
+              ? passed ? "practicePassed" : "practiceFailed"
+              : passed ? stamped ? "checkPassed" : syncError ? "replaySync" : "pendingStamp" : "checkFailed", lang)}
           </Text>
           <Text className="body-md text-text-secondary text-center mt-1">
             {t(stop.name, lang)}
@@ -205,7 +225,16 @@ function StoryCheck({ stop }: StoryCheckProps) {
           </View>
         )}
 
-        {!passed && (
+        {guest && passed && (
+          <View className="w-full gap-3 mt-4">
+            <Text className="body-sm text-center">{s("practiceReplay", lang)}</Text>
+            <PrimaryButton
+              label={s("signInForStamp", lang)}
+              onPress={() => router.push({ pathname: "/check/[id]", params: { id: stop.id, earn: "1" } })}
+            />
+          </View>
+        )}
+        {!guest && !passed && (
           <Text className="body-md text-text-secondary text-center mt-4">
             {s("checkFailedBody", lang)}
           </Text>
@@ -223,25 +252,26 @@ function StoryCheck({ stop }: StoryCheckProps) {
                 variant="outline"
                 onPress={() => {
                   narration.playStop(stop.id, true);
-                  router.dismissTo(`/stop/${stop.id}`);
+                  if (fromTour) router.back();
+                  else router.dismissTo(`/stop/${stop.id}`);
                 }}
               />
             </>
           )}
-          {passed && (
+          {passed && stamped && (
             <PrimaryButton
-              label={s("takePhoto", lang)}
+              label={s(stamp?.photoFile ? "myPhoto" : "addSouvenir", lang)}
               icon="camera"
               onPress={() => router.push(`/photo/${stop.id}`)}
             />
           )}
+          {passed && stamped && !stamp?.photoFile && <Text className="caption text-center">{s("stampKept", lang)}</Text>}
+          {stamped && <Community story={stop.id} />}
           <PrimaryButton
-            label={s("backToRoute", lang)}
+            label={s(fromTour ? "backToTour" : standalone ? "backToExplore" : "backToRoute", lang)}
             variant="ghost"
-            // Not dismissAll: the first screen in the stack is Destinations, so
-            // that would send someone who just earned a stamp back to the home
-            // list rather than to the route they are walking.
-            onPress={() => router.dismissTo("/route")}
+            // A standalone story has no walking route. Keep the selected topic on return.
+            onPress={() => fromTour ? router.back() : router.dismissTo(standalone ? "/" : "/route")}
           />
         </View>
       </ScrollView>
@@ -256,6 +286,7 @@ function StoryCheck({ stop }: StoryCheckProps) {
       showsVerticalScrollIndicator={false}
     >
       <View>
+        {guest && <Text className="body-sm text-indigo mb-3">{s("practiceNotice", lang)}</Text>}
         {/* A dot per question, filled as each is committed. Uniformly indigo:
             colouring them by correctness would leak the result this whole
             screen is built to withhold. */}
@@ -279,7 +310,7 @@ function StoryCheck({ stop }: StoryCheckProps) {
             they are facing or they will hunt through their memory for it. */}
         {question.kind === "observation" ? (
           <View style={styles.lookRow}>
-            <Ionicons name="eye" size={15} color={colors.primary.indigo} />
+            <Ionicons name="eye" size={13} color={colors.primary.indigo} />
             <Text style={styles.lookLabel}>{s("lookAround", lang)}</Text>
           </View>
         ) : (
@@ -303,7 +334,7 @@ function StoryCheck({ stop }: StoryCheckProps) {
       {/* Says plainly that nothing is being marked yet. Without it, silence
           after a tap reads as the app having failed to register it. */}
       <View style={styles.lockedNote}>
-        <Ionicons name="eye-off-outline" size={14} color={colors.neutral.textSecondary} />
+        <Ionicons name="eye-off-outline" size={12} color={colors.neutral.textSecondary} />
         <Text className="caption flex-1">{s("answerLocked", lang)}</Text>
       </View>
 

@@ -15,7 +15,7 @@ interface NotFoundProps {
 export function NotFound({ what, id }: NotFoundProps) {
   return (
     <View style={styles.screen}>
-      <Ionicons name="compass-outline" size={44} color={colors.neutral.textSecondary} />
+      <Ionicons name="compass-outline" size={36} color={colors.neutral.textSecondary} />
       <Text className="h3 mt-3">Unknown {what}</Text>
       <Text className="caption mt-1">{id}</Text>
     </View>

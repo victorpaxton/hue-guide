@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hue Guide · Đại Nội Huế / Hue Imperial City</name>
+    <Placemark>
+      <name>1. Ngọ Môn</name>
+      <description>&lt;b&gt;Ngọ Môn (Meridian Gate)&lt;/b&gt;&lt;p&gt;Cổng chính phía Nam của Hoàng thành, nơi vua Bảo Đại thoái vị năm 1945.&lt;/p&gt;&lt;p&gt;The main southern gate of the Imperial City, where Emperor Bảo Đại abdicated in 1945.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.ngo-mon"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5791741</longitude><latitude>16.4676928</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5791741,16.4676928,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>2. Cầu Trung Đạo &amp; Sân Đại Triều Nghi</name>
+      <description>&lt;b&gt;Trung Đạo Bridge &amp;amp; the Great Court of Ceremonies&lt;/b&gt;&lt;p&gt;Qua cầu Trung Đạo, tìm hiểu cách các quan tìm chỗ đứng trong sân chầu trước điện Thái Hòa.&lt;/p&gt;&lt;p&gt;Cross Trung Đạo Bridge and discover how officials found their places in the courtyard of Thái Hòa Palace.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.cau-trung-dao"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5787931</longitude><latitude>16.4681838</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5787931,16.4681838,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>3. Điện Thái Hòa</name>
+      <description>&lt;b&gt;Thái Hòa Palace&lt;/b&gt;&lt;p&gt;Hai nếp nhà nối thành một ngôi điện, nơi các vua Nguyễn thiết triều.&lt;/p&gt;&lt;p&gt;Two joined halls form the palace where the Nguyễn emperors held court.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.dien-thai-hoa"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.578412</longitude><latitude>16.4686747</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.578412,16.4686747,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>4. Đại Cung Môn &amp; Tử Cấm Thành</name>
+      <description>&lt;b&gt;Đại Cung Môn &amp;amp; the Forbidden Purple City&lt;/b&gt;&lt;p&gt;Lần theo trục hoàng cung từ sân đại lễ đến nơi vua ở và làm việc.&lt;/p&gt;&lt;p&gt;Follow the palace axis from the ceremonial grounds to where emperors lived and worked.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.dai-cung-mon"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5781268</longitude><latitude>16.4690411</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5781268,16.4690411,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>5. Điện Kiến Trung</name>
+      <description>&lt;b&gt;Kiến Trung Palace&lt;/b&gt;&lt;p&gt;Từ đường nét cửa vòm đến những mảnh men màu, nhìn lại Kiến Trung thời Khải Định.&lt;/p&gt;&lt;p&gt;From arched openings to coloured ceramics, explore Kiến Trung under Khải Định.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.dien-kien-trung"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5765559</longitude><latitude>16.4710479</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5765559,16.4710479,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>6. Thế Miếu</name>
+      <description>&lt;b&gt;Thế Miếu (Dynastic Temple)&lt;/b&gt;&lt;p&gt;Từ gian giữa thờ vua Gia Long, lần theo những án thờ đối diện các đỉnh đồng.&lt;/p&gt;&lt;p&gt;Follow the imperial altars from Gia Long’s central bay to the bronze urns opposite.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.the-mieu"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5767333</longitude><latitude>16.4671621</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5767333,16.4671621,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>7. Hiển Lâm Các &amp; Cửu Đỉnh</name>
+      <description>&lt;b&gt;Hiển Lâm Pavilion &amp;amp; the Nine Dynastic Urns&lt;/b&gt;&lt;p&gt;Từ bốn cột xuyên tầng đến mặt trời, mặt trăng và hạt thóc trên đỉnh đồng.&lt;/p&gt;&lt;p&gt;From four soaring columns to the sun, moon and rice grains on the bronze urns.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.hien-lam-cac-cuu-dinh"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5770756</longitude><latitude>16.4666919</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5770756,16.4666919,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>8. Cung Diên Thọ</name>
+      <description>&lt;b&gt;Diên Thọ Palace&lt;/b&gt;&lt;p&gt;Từ cửa Thọ Chỉ đến mái tạ trên hồ, tìm hiểu nơi ở của các bà Hoàng thái hậu.&lt;/p&gt;&lt;p&gt;From Thọ Chỉ Gate to a lakeside pavilion, explore the home of the empress dowagers.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/dai-noi-hue.cung-dien-tho"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5753417</longitude><latitude>16.4688556</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5753417,16.4688556,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Thứ tự tham quan / Stop sequence</name>
+      <description>Sơ đồ minh họa, không dùng để chỉ đường. / Illustrative only, not for navigation.</description>
+      <Style><LineStyle><color>ff2d349d</color><width>4</width></LineStyle></Style>
+      <LineString><tessellate>1</tessellate><coordinates>107.5791741,16.4676928,0 107.5787931,16.4681838,0 107.578412,16.4686747,0 107.5781268,16.4690411,0 107.5765559,16.4710479,0 107.5767333,16.4671621,0 107.5770756,16.4666919,0 107.5753417,16.4688556,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

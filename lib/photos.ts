@@ -26,8 +26,10 @@ function passportDirectory(): Directory {
 export async function savePassportPhoto(
   stopId: string,
   capturedUri: string,
-  previous?: string
+  previous?: string,
+  consent?: "instant",
 ): Promise<string> {
+  if (consent) throw new Error("Community submission requires the web app");
   const dir = passportDirectory();
   if (!dir.exists) dir.create({ intermediates: true });
 

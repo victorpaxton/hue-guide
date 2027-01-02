@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hue Guide · Lăng Vua Tự Đức, Huế / Tomb of Tu Duc, Hue</name>
+    <Placemark>
+      <name>1. Chí Khiêm Đường</name>
+      <description>&lt;b&gt;Chí Khiêm Hall&lt;/b&gt;&lt;p&gt;Từ nơi thờ các bà vợ vua, lần theo ba tên gọi của khu lăng.&lt;/p&gt;&lt;p&gt;Start at the hall honouring the emperor’s wives and trace the three names of the complex.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.chi-khiem-duong"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56636</longitude><latitude>16.43184</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56636,16.43184,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>2. Xung Khiêm Tạ và hồ Lưu Khiêm</name>
+      <description>&lt;b&gt;Xung Khiêm Pavilion and Lưu Khiêm Lake&lt;/b&gt;&lt;p&gt;Từ dòng suối nhỏ đến mặt hồ chung của cả hai khu lăng.&lt;/p&gt;&lt;p&gt;Follow a small stream’s transformation into a lake shared by both precincts.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.xung-khiem-ta"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56695</longitude><latitude>16.43278</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56695,16.43278,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>3. Khiêm Cung Môn</name>
+      <description>&lt;b&gt;Khiêm Cung Gate&lt;/b&gt;&lt;p&gt;Qua cổng hai tầng, tìm nơi vua làm việc và nơi ông nghỉ.&lt;/p&gt;&lt;p&gt;Beyond the two-storey gate, find where the emperor worked and rested.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.khiem-cung-mon"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56627</longitude><latitude>16.43252</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56627,16.43252,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>4. Minh Khiêm Đường</name>
+      <description>&lt;b&gt;Minh Khiêm Theatre&lt;/b&gt;&lt;p&gt;Từ khoảng trống giữa hàng cột đến những vì sao trên trần nhà hát.&lt;/p&gt;&lt;p&gt;From a gap in the columns to the stars on the theatre ceiling.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.minh-khiem-duong"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56571</longitude><latitude>16.43272</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56571,16.43272,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>5. Bi Đình</name>
+      <description>&lt;b&gt;The Stele Pavilion&lt;/b&gt;&lt;p&gt;Đọc lời tự thuật của Tự Đức và tìm những chi tiết khác nhau trên hai mặt bia.&lt;/p&gt;&lt;p&gt;Explore Tự Đức’s own account and compare the two faces of the stele.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.bi-dinh"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.5654</longitude><latitude>16.43319</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.5654,16.43319,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>6. Bửu Thành</name>
+      <description>&lt;b&gt;Bửu Thành Enclosure&lt;/b&gt;&lt;p&gt;Phân biệt hai hồ nước và nghe cách vua Tự Đức tả thế đất quanh lăng.&lt;/p&gt;&lt;p&gt;Distinguish the two lakes and hear how Tự Đức described the wider landscape.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.buu-thanh"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56456</longitude><latitude>16.43308</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56456,16.43308,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>7. Lăng Hoàng hậu Lệ Thiên Anh</name>
+      <description>&lt;b&gt;Tomb of Empress Lệ Thiên Anh&lt;/b&gt;&lt;p&gt;Theo con đường lát gạch đến lăng hoàng hậu và tìm hiểu đợt ghi hình năm 2018.&lt;/p&gt;&lt;p&gt;Follow the brick path to the empress’s tomb and explore the 2018 survey.&lt;/p&gt;&lt;a href="https://hue-guide.netlify.app/stop/lang-tu-duc.lang-khiem-tho"&gt;Hue Guide · Nghe câu chuyện / Listen&lt;/a&gt;</description>
+      <LookAt><longitude>107.56512</longitude><latitude>16.43435</latitude><tilt>55</tilt><range>240</range></LookAt>
+      <Point><coordinates>107.56512,16.43435,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Thứ tự tham quan / Stop sequence</name>
+      <description>Sơ đồ minh họa, không dùng để chỉ đường. / Illustrative only, not for navigation.</description>
+      <Style><LineStyle><color>ff2d349d</color><width>4</width></LineStyle></Style>
+      <LineString><tessellate>1</tessellate><coordinates>107.56636,16.43184,0 107.56695,16.43278,0 107.56627,16.43252,0 107.56571,16.43272,0 107.5654,16.43319,0 107.56456,16.43308,0 107.56512,16.43435,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

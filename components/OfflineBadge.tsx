@@ -53,7 +53,7 @@ export function OfflineBadge({
   if (state.phase === "ready") {
     return (
       <View style={styles.row}>
-        <Ionicons name="checkmark-circle" size={16} color={colors.semantic.success} />
+        <Ionicons name="checkmark-circle" size={14} color={colors.semantic.success} />
         <Text style={[styles.label, styles.labelReady]}>
           {s("availableOffline", lang)} · {mb(state.bytes)}
         </Text>
@@ -70,14 +70,14 @@ export function OfflineBadge({
     <TouchableOpacity activeOpacity={0.8} onPress={onDownload} style={styles.row}>
       <Ionicons
         name={failed ? "alert-circle-outline" : "arrow-down-circle-outline"}
-        size={16}
+        size={14}
         color={failed ? colors.semantic.error : colors.primary.indigo}
       />
       <Text style={[styles.label, failed ? styles.labelFailed : styles.labelAction]}>
         {failed ? s("downloadFailed", lang) : s("downloadOffline", lang)}
         {estimateBytes ? ` · ${mb(estimateBytes)}` : ""}
       </Text>
-      <Ionicons name="chevron-forward" size={14} color={colors.neutral.textSecondary} />
+      <Ionicons name="chevron-forward" size={12} color={colors.neutral.textSecondary} />
     </TouchableOpacity>
   );
 }

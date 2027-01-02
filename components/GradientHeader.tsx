@@ -1,7 +1,8 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { StyleSheet, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { AssetSource } from "@/constants/images";
@@ -9,6 +10,7 @@ import { gradients, radius } from "@/constants/theme";
 
 interface GradientHeaderProps {
   children: ReactNode;
+  animateCover?: boolean;
   /**
    * Extra room at the bottom for a card that overlaps the header's edge. Pass
    * roughly half the overlapping card's height.
@@ -35,21 +37,23 @@ interface GradientHeaderProps {
  * It runs to the physical top edge and pads itself for the status bar, so the
  * colour goes behind the clock rather than stopping in a band beneath it.
  */
-export function GradientHeader({ children, overlap = 0, source }: GradientHeaderProps) {
+export function GradientHeader({ children, overlap = 0, source, animateCover = false }: GradientHeaderProps) {
   const insets = useSafeAreaInsets();
   const hasCover = source !== undefined;
+  const scale = useSharedValue(animateCover ? 1.08 : 1);
+  useEffect(() => {
+    scale.value = animateCover ? withTiming(1, { duration: 3200 }) : 1;
+  }, [animateCover, scale]);
+  const coverStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   return (
     <View
       style={[styles.header, { paddingTop: insets.top + 14, paddingBottom: 20 + overlap }]}
     >
       {hasCover && (
-        <Image
-          source={source}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          transition={250}
-        />
+        <Animated.View style={[StyleSheet.absoluteFill, coverStyle]}>
+          <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
+        </Animated.View>
       )}
 
       {/* Vertical over a photograph so the darkening tracks the content rows;

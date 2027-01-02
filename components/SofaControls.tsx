@@ -26,7 +26,7 @@ export function SofaControls({ walk, stops, lang }: SofaControlsProps) {
             says why it is waiting. */}
         {walk.blocked ? (
           <View className="flex-row items-center gap-1.5 flex-1">
-            <Ionicons name="hourglass-outline" size={13} color={colors.primary.indigo} />
+            <Ionicons name="hourglass-outline" size={12} color={colors.primary.indigo} />
             <Text style={styles.waiting}>{s("sofaWaiting", lang)}</Text>
           </View>
         ) : (
@@ -36,7 +36,7 @@ export function SofaControls({ walk, stops, lang }: SofaControlsProps) {
         <TouchableOpacity activeOpacity={0.8} onPress={walk.toggle} style={styles.action}>
           <Ionicons
             name={walk.running ? "pause" : "play"}
-            size={13}
+            size={12}
             color={colors.neutral.textPrimary}
           />
           <Text style={styles.actionLabel}>
@@ -45,7 +45,7 @@ export function SofaControls({ walk, stops, lang }: SofaControlsProps) {
         </TouchableOpacity>
 
         <TouchableOpacity activeOpacity={0.8} onPress={walk.restart} style={styles.action}>
-          <Ionicons name="refresh" size={13} color={colors.neutral.textPrimary} />
+          <Ionicons name="refresh" size={12} color={colors.neutral.textPrimary} />
           <Text style={styles.actionLabel}>{s("sofaRestart", lang)}</Text>
         </TouchableOpacity>
       </View>

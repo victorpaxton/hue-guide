@@ -164,7 +164,7 @@ export default function DiscussionScreen() {
         </View>
 
         <View style={styles.notice}>
-          <Ionicons name="sparkles-outline" size={14} color={colors.primary.indigo} />
+          <Ionicons name="sparkles-outline" size={12} color={colors.primary.indigo} />
           <View className="flex-1 gap-0.5">
             <Text style={styles.noticeLabel}>{s("discussionLabel", lang)}</Text>
             <Text className="caption">{s("discussionGrounded", lang)}</Text>
@@ -174,7 +174,7 @@ export default function DiscussionScreen() {
         {failed ? (
           <View className="gap-3">
             <View style={styles.errorBox}>
-              <Ionicons name="cloud-offline-outline" size={16} color={colors.semantic.error} />
+              <Ionicons name="cloud-offline-outline" size={14} color={colors.semantic.error} />
               <Text className="caption flex-1">
                 {keyMissing ? s("assistantNoKey", lang) : s("discussionFailed", lang)}
               </Text>
@@ -257,7 +257,7 @@ export default function DiscussionScreen() {
             style={[styles.send, (!draft.trim() || entry?.asking) && styles.sendOff]}
             accessibilityLabel={s("send", lang)}
           >
-            <Ionicons name="arrow-up" size={18} color={colors.neutral.onDark} />
+            <Ionicons name="arrow-up" size={15} color={colors.neutral.onDark} />
           </TouchableOpacity>
         </View>
       )}

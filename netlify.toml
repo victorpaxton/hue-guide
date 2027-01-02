@@ -2,7 +2,34 @@
   command = "npx expo export --platform web"
   publish = "dist"
 
+# Direct story links from Google Earth need the Expo dynamic route template.
+[[redirects]]
+  from = "/stop/:id"
+  to = "/stop/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/check/:id"
+  to = "/check/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery/:id"
+  to = "/gallery/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/photo/:id"
+  to = "/photo/[id].html"
+  status = 200
+
+[[redirects]]
+  from = "/discussion/:id"
+  to = "/discussion/[id].html"
+  status = 200
+
 [functions]
+  external_node_modules = ["sharp", "pg"]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 

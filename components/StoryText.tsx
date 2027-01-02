@@ -45,7 +45,7 @@ export function StoryText({ story, citations = [], lang, onCollapse }: StoryText
   return (
     <Animated.View layout={LinearTransition.duration(motion.duration.base)} style={{ overflow: "hidden" }}>
       <View className="flex-row items-center gap-2 mb-2">
-        <Ionicons name="headset-outline" size={16} color={colors.neutral.textSecondary} />
+        <Ionicons name="headset-outline" size={14} color={colors.neutral.textSecondary} />
         <Text className="caption">≈ {minutes} {s("minutes", lang)}</Text>
       </View>
       <Text className="body-lg text-justify" numberOfLines={expanded ? undefined : 6}>{content}</Text>
@@ -59,7 +59,7 @@ export function StoryText({ story, citations = [], lang, onCollapse }: StoryText
       >
         <View className="flex-row items-center justify-center gap-2 py-3">
           <Text className="body-md text-indigo">{s(expanded ? "collapseStory" : "expandStory", lang)}</Text>
-          <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={16} color={colors.primary.indigo} />
+          <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={14} color={colors.primary.indigo} />
         </View>
       </Pressable>
     </Animated.View>

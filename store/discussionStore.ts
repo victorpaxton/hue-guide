@@ -6,7 +6,7 @@ import {
   type Discussion,
   type DiscussionTurn,
 } from "@/lib/discussion";
-import type { Lang, Stop } from "@/types/heritage";
+import type { Lang, GuideStory } from "@/types/heritage";
 
 /**
  * One generated discussion per stop, per language, for as long as the app runs.
@@ -47,8 +47,8 @@ export interface DiscussionEntry {
 
 interface DiscussionState {
   byKey: Record<string, DiscussionEntry>;
-  load: (stop: Stop, lang: Lang) => Promise<void>;
-  ask: (stop: Stop, lang: Lang, question: string) => Promise<void>;
+  load: (stop: GuideStory, lang: Lang) => Promise<void>;
+  ask: (stop: GuideStory, lang: Lang, question: string) => Promise<void>;
   markPlayed: (stopId: string, lang: Lang) => void;
   clear: () => void;
 }
@@ -71,7 +71,9 @@ export const useDiscussionStore = create<DiscussionState>((set, get) => ({
       byKey: { ...state.byKey, [key]: { phase: "loading", fresh: true } },
     }));
 
+    const pending=get().byKey[key];
     const result = await generateDiscussion(stop, lang);
+    if(get().byKey[key]!==pending) return;
 
     set((state) => ({
       byKey: {
@@ -106,7 +108,9 @@ export const useDiscussionStore = create<DiscussionState>((set, get) => ({
       },
     }));
 
+    const pending=get().byKey[key];
     const result = await replyInDiscussion(stop, lang, entry.discussion.turns, question);
+    if(get().byKey[key]!==pending) return;
 
     set((state) => {
       const latest = state.byKey[key];

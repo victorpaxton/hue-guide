@@ -53,6 +53,23 @@ const labelPaint = {
   "text-halo-width": 1.5,
 };
 
+// Only raise mapped structures with height data. Keep the flat footprints
+// beneath them, including buildings with no usable height.
+export const tourBuildings = {
+  id: "tour-buildings",
+  source,
+  type: "fill-extrusion",
+  "source-layer": "building",
+  minzoom: 14,
+  filter: ["all", ["has", "render_height"], ["!=", ["get", "hide_3d"], true]],
+  paint: {
+    "fill-extrusion-color": map.sandstone,
+    "fill-extrusion-height": ["to-number", ["get", "render_height"], 0],
+    "fill-extrusion-base": ["to-number", ["get", "render_min_height"], 0],
+    "fill-extrusion-opacity": 0.89,
+  },
+} satisfies LayerSpecification;
+
 // The style ships with the app. OpenFreeMap still supplies tiles, attribution and
 // Vietnamese-capable glyphs. Keep local names so visitors can match street signs.
 export const heritageMap = {

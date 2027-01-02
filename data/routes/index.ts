@@ -1,5 +1,9 @@
 import type { Route } from "@/types/heritage";
 
+import { langKhaiDinh } from "./lang-khai-dinh";
+import { langGiaLong } from "./lang-gia-long";
+import { cungAnDinh } from "./cung-an-dinh";
+import { duongNo } from "./duong-no";
 import { daiNoiHue } from "./dai-noi-hue";
 import { langMinhMang } from "./lang-minh-mang";
 import { langTuDuc } from "./lang-tu-duc";
@@ -18,6 +22,10 @@ export const routes: Route[] = [
   daiNoiHue,
   leLoiHue,
   thienMuHue,
-  langTuDuc,
+  langGiaLong,
   langMinhMang,
+  langTuDuc,
+  langKhaiDinh,
+  cungAnDinh,
+  duongNo,
 ];

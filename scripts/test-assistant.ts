@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 
 import { s } from "../constants/strings";
-import { routes } from "../data/routes";
+import { allStories, collections, guideGroups } from "../lib/content";
 import { askAssistant } from "../lib/assistant";
 import { generateDiscussion, replyInDiscussion } from "../lib/discussion";
-import guide, { config } from "../netlify/functions/guide";
+import { handleGuide as guide, config } from "../netlify/functions/guide";
 
 async function test() {
   process.env.GEMINI_API_KEY = "server-only-test-key";
@@ -15,7 +15,7 @@ async function test() {
   const post = (body: unknown) => guide(new Request(endpoint, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   }));
-  const stops = routes.flatMap((route) => route.stops);
+  const stops = allStories;
   let output = "[]";
   let prompt = "";
   let input = "";
@@ -52,7 +52,7 @@ async function test() {
     output = JSON.stringify([id, id]);
     const result = await ask();
     assert.ok(result.ok);
-    assert.equal(result.text, passage + "\n— " + routes[routes.length - 1].name[lang] + " · " + last.name[lang]);
+    assert.equal(result.text, passage + "\n— " + guideGroups[guideGroups.length - 1].name[lang] + " · " + last.name[lang]);
   }
   const stop = stops[0];
   const open = { action: "open", lang: "vi", stopId: stop.id };
@@ -80,6 +80,11 @@ async function test() {
   const reply = await replyInDiscussion(stop, "vi", start.discussion.turns, "Question?");
   assert.deepEqual(reply, { ok: true, turns: [{ speaker: "vy", text: "Answer" }] });
   assert.ok(input.includes("Question?") && !prompt.includes("Question?"));
+  const topic = collections[1].stops[0];
+  const conversation = await generateDiscussion(topic, "en");
+  assert.ok(conversation.ok);
+  assert.ok(input.includes(topic.story.en));
+  assert.ok(!input.includes(stop.story.en) && !input.includes("OTHER STOPS ON THIS ROUTE"));
   outage = true;
   const failure = await post(open);
   assert.equal(failure.status, 502);
